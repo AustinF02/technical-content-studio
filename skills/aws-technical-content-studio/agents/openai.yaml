@@ -1,0 +1,9 @@
+interface:
+  display_name: AWS Technical Content Studio
+  short_description: AWS記事の公式調査・校閲とはてな／Qiita／Medium出力、LTへの変換
+  default_prompt: Use $aws-technical-content-studio to research and fact-check these
+    AWS notes, then turn them into a publication-ready blog post.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

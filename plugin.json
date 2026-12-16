@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Contributors"
+  },
+  "description": "AWS technical writing and editor-in-chief review, with Japanese Hatena HTML/CSS, Qiita Markdown, American English Medium Markdown, and requested presentation conversion.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "指定したAWSテーマを調査して記事を執筆し、ブログ編集長の視点で校閲した最終本文だけを出してください。",
+          "このドラフトを校閲し、修正後の全文・主な修正ポイント3〜5点・約120文字のメタディスクリプションを出してください。",
+          "この記事を社内発表向けの3分LT原稿に変換してください。"
+        ],
+        "developerName": "Contributors",
+        "displayName": "AWS Technical Content Studio",
+        "logo": "./assets/icon.svg",
+        "longDescription": "AWS公式情報で調査・確認し、エンジニアとしての執筆→IT会社のブログ編集長としてのセルフ校閲→最終本文のみの順で記事を完成させます。はてな日本語HTML＋CSS、Qiita Markdown、Medium英語Markdownに対応。校閲単独では修正全文、3〜5点のフィードバック、約120文字のメタディスクリプションを返します。依頼時はスライド構成や3分LT原稿へ変換します。",
+        "shortDescription": "AWS記事の執筆・公式調査・校閲"
+      }
+    }
+  },
+  "name": "aws-technical-content-studio",
+  "version": "0.1.11"
+}

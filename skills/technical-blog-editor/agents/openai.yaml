@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Blog Editor"
+  short_description: "技術ブログの全文校閲、SEO改善、修正ポイントとメタ説明の作成"
+  default_prompt: "Use $technical-blog-editor to edit this technical draft and return the revised full article, 3–5 key changes, and a meta description."

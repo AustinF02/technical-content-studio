@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "write-good": true,
+    "terminology": {
+      "defaultTerms": false,
+      "terms": "./dictionaries/aws-terms.json"
+    },
+    "en-capitalization": true,
+    "common-misspellings": true
+  }
+}

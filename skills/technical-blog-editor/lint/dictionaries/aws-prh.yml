@@ -1,0 +1,12 @@
+version: 1
+rules:
+  - expected: AWS Lambda
+    patterns: /\bAWS Lambda\b/i
+  - expected: Amazon S3
+    patterns: /\bAmazon S3\b/i
+  - expected: Amazon DynamoDB
+    patterns: /\bAmazon DynamoDB\b/i
+  - expected: Amazon CloudWatch
+    patterns: /\bAmazon CloudWatch\b/i
+  - expected: Amazon API Gateway
+    patterns: /\bAmazon API Gateway\b/i
