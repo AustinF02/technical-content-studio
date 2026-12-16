@@ -1,0 +1,9 @@
+.env*
+*.pem
+*.key
+.aws/
+credentials*
+node_modules/
+.DS_Store
+.blocklist
+*.log
