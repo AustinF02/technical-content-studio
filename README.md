@@ -43,14 +43,14 @@ scripts/check.sh                  コミット前の検査(秘密情報、禁止
 ### セットアップ
 
 このリポジトリは private です。クローンできるよう、GitHub で招待を受けてください。
-次のプロンプトの `<REPO_URL>` は、リポジトリのURLに置き換えます。
+リポジトリのURLは次のとおりです: https://github.com/AustinF02/tech-blog
 
 #### Codex(CLI / IDE / ChatGPT デスクトップアプリ内の Codex)
 
 Codex にそのまま貼ります。
 
 ```
-<REPO_URL> を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、$HOME/.agents/skills/ にコピーしてください。
+https://github.com/AustinF02/tech-blog を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、$HOME/.agents/skills/ にコピーしてください。
 - 2つは同じ階層に並べてください(互いに ../ で参照します)。
 - 同名のフォルダがすでにある場合は、上書きせず、私に確認してください。
 - 認証情報や個人情報を、ファイルに書かないでください。
@@ -62,7 +62,7 @@ Codex にそのまま貼ります。
 Claude Code にそのまま貼ります。
 
 ```
-<REPO_URL> を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、~/.claude/skills/ にコピーしてください。
+https://github.com/AustinF02/tech-blog を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、~/.claude/skills/ にコピーしてください。
 - 2つは同じ階層に並べてください(互いに ../ で参照します)。
 - 同名のフォルダがすでにある場合は、上書きせず、私に確認してください。
 - コピー後に /reload-skills を実行して、2つのスキルが一覧に出るか確認してください。出なければ「未確認」と報告してください。
@@ -154,14 +154,14 @@ The two skills reference each other's files through `../`. **Install them side b
 ### Setup
 
 This repository is private. Ask for a GitHub invitation so you can clone it.
-Replace `<REPO_URL>` in the prompts below with the repository URL.
+Repository URL: https://github.com/AustinF02/tech-blog
 
 #### Codex (CLI, IDE, or Codex in the ChatGPT desktop app)
 
 Paste this into Codex.
 
 ```
-Clone <REPO_URL> into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into $HOME/.agents/skills/.
+Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into $HOME/.agents/skills/.
 - Keep the two folders side by side (they reference each other through ../).
 - If a folder with the same name already exists, do not overwrite it. Ask me first.
 - Do not write credentials or personal information into any file.
@@ -173,7 +173,7 @@ Clone <REPO_URL> into a temporary directory. Copy the two folders aws-technical-
 Paste this into Claude Code.
 
 ```
-Clone <REPO_URL> into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into ~/.claude/skills/.
+Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into ~/.claude/skills/.
 - Keep the two folders side by side (they reference each other through ../).
 - If a folder with the same name already exists, do not overwrite it. Ask me first.
 - After copying, run /reload-skills and check that both skills are listed. If they are not, report it as "unverified".
