@@ -28,6 +28,12 @@ An AI skill set for researching, writing, proofreading and fact-checking AWS tec
 - 公開前に、認証情報、AWSアカウントID、社内情報が含まれていないか確認します。
 - 公開は、明示的な依頼があるときだけ行います。
 
+### 記事の出力（0.1.13）
+
+初稿が完成してから技術レビュー、校閲・修正、最終確認・機密チェックの順に進みます。通常はチャットに本文、校閲結果、半角スペース区切りのタグ5個、推薦理由を各1文添えたタイトル3案を順に返します。Google Docs・Word・PDF は明示指定時のみ作成します。
+
+はてなは HTML で冒頭の aws-box と長いコード用の aws-code-details を使います。挨拶には公開可能な会社名・部署名・氏名を指定してください。Qiita と Medium は Markdown です。[媒体別の書式](skills/aws-technical-content-studio/references/platforms.md)と[執筆・校閲の方針](skills/aws-technical-content-studio/references/editorial-preferences.md)を参照してください。
+
 ### 構成
 
 ```
@@ -138,6 +144,10 @@ Key rules:
 - Articles stay within ±10% of their original length. Code semantics are not changed unless requested.
 - Before publication, the skill checks for credentials, AWS account IDs and confidential information.
 - Publishing happens only on an explicit request.
+
+### Article delivery (0.1.13)
+
+Technical review starts after the draft is complete. Editing follows review, then final verification and confidentiality checks. Chat output separates the body, review notes, five space-separated tags and three title options with one reason each. Google Docs, Word and PDF require an explicit request. See [platform formats](skills/aws-technical-content-studio/references/platforms.md).
 
 ### Layout
 
