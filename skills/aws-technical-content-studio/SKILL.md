@@ -1,6 +1,6 @@
 ---
 name: aws-technical-content-studio
-description: Research, fact-check, edit, and finish AWS technical blog posts from rough ideas, implementation notes, architecture drafts, or event recaps. Use for AWS article authoring, proofreading, SEO, Hatena Blog Japanese HTML with CSS, Qiita Markdown, or Medium American English Markdown; also use when asked to convert AWS material into internal presentation outlines or timed LT scripts. Prioritize blog completion and run presentation conversion only on request.
+description: Research, fact-check, edit, and finish AWS technical blog posts from rough ideas, implementation notes, architecture drafts, or event recaps. Use for AWS article authoring, proofreading, SEO, Hatena Blog Japanese HTML with CSS, Qiita Markdown, or Medium American English Markdown; also use when asked to convert AWS material into presentation outlines, editable PowerPoint decks, slide redesigns or timed LT scripts. Prioritize blog completion and run presentation conversion only on request.
 ---
  
 # AWS Technical Content Studio
@@ -81,4 +81,4 @@ Count description characters including spaces and punctuation, excluding the lab
 
 ## Presentations
 
-Only on a slide or LT request, read [presentations.md](references/presentations.md). Reuse verified facts and supplied observations, refreshing load-bearing claims where needed. Adapt to the audience and allotted time. For a Japanese 3-minute script, target 750–950 spoken characters and report the measured count. Runtime remains an estimate until rehearsal. Keep blog HTML/CSS and metadata out of presentation deliverables unless also requested.
+Only on a presentation, PowerPoint design, slide or LT request, read [presentations.md](references/presentations.md). For decks and redesigns apply its PowerPoint design section, including the Morandi palette, evidence layouts and final deck review. Reuse verified facts and supplied observations, refreshing load-bearing claims where needed. Adapt to the audience and allotted time. For a Japanese 3-minute script, target 750–950 spoken characters and report the measured count. Runtime remains an estimate until rehearsal. Keep blog HTML/CSS and metadata out of presentation deliverables unless also requested.
