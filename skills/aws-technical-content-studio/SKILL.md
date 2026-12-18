@@ -1,6 +1,6 @@
 ---
 name: aws-technical-content-studio
-description: Research, fact-check, edit, and finish AWS technical blog posts from rough ideas, implementation notes, architecture drafts, or event recaps. Use for AWS article authoring, proofreading, SEO, Hatena Blog Japanese HTML with CSS, Qiita Markdown, or Medium American English Markdown; also use when asked to convert AWS material into internal presentation outlines or timed LT scripts. Prioritize blog completion and run presentation conversion only on request.
+description: Research, fact-check, edit, and finish AWS technical blog posts from rough ideas, implementation notes, architecture drafts, or event recaps. Use for AWS article authoring, proofreading, SEO, Hatena Blog Japanese HTML with CSS, Qiita Markdown, or Medium American English Markdown; also use when asked to convert AWS material into presentation outlines, editable PowerPoint decks, slide redesigns or timed LT scripts. Prioritize blog completion and run presentation conversion only on request.
 ---
  
 # AWS Technical Content Studio
@@ -9,24 +9,27 @@ Research, write and edit for the user's Cloud/Data/BI engineering audience. Use 
 
 ## Routing and output
 
+Use the Editorial priorities in references/editorial-preferences.md throughout drafting and review. Adapt them to implementation guides (architecture, integrations, configurations, failure modes and trade-offs), conceptual explanations (model and example), and event recaps (observations and takeaways). Include only material that supports the article.
+For routine partial edits return the requested passage, for standalone proofreading follow the editor's full review workflow, and for format conversion follow Localizing or editing. Do not expand these tasks into new articles. Use the host's artifact-saving workflow for explicitly requested files only, subject to Delivery.
+
 1. Read the supplied notes, article, code and references. Identify authoring, proofreading, narrow editing, localization, slide outline or timed script. Honor explicit language, platform, length and format. Ask only for consequential missing information.
 2. When Qiita is specified, use copy-ready Markdown in the requested language and follow the Qiita section of platforms.md, including its Japanese punctuation/emphasis rule. For unspecified platforms, use Hatena Japanese HTML/CSS for Japanese and Medium American English Markdown for English. For mixed input, follow the main instruction language. Ask for a platform when unclear. Read [platforms.md](references/platforms.md) and [editorial-preferences.md](references/editorial-preferences.md). Retrieve a named past chat/file when needed, without claiming access before retrieval.
 3. Research using the policy below. Read and enforce [references-policy.md](references/references-policy.md) for all article authoring and proofreading.
-4. Draft with overview → details → synthesis. Explain unfamiliar terms at first use. Adapt the structure to implementation, conceptual explanation or event recap. Use architecture, integration, configurations, failure modes and trade-offs where relevant to the actual material.
-5. For new articles, use the three-subagent workflow below when the current host permits delegation. When delegation is unavailable, use the existing sequential workflow: draft → silent edit → final article. When bundled with technical-blog-editor, read [the editor](../technical-blog-editor/SKILL.md) and apply its review rules in either path. For routine edits, standalone proofreading, and format conversions, use the existing workflow. Standalone proofreading uses the editor's article, Key changes and meta-description output. Narrow edits return the requested passage.
-6. Before delivering publication content, read [publication-hygiene.md](references/publication-hygiene.md). Check format and references, and use the environment's artifact-saving workflow for requested files. Publication to external platforms requires an explicit user request.
+4. Plan around the author's question and available evidence. When investigating a hypothesis, actively seek and evaluate counterevidence before drafting. Write a complete first draft including every section, code, figures or placement notes and references. Do not start review on an outline or partial draft.
+5. For new articles run the three-subagent workflow below when allowed. In sequential mode use identical gates. For full proofreading treat the supplied complete article as the draft. Read [the editor](../technical-blog-editor/SKILL.md). Finish technical review of the entire unchanged draft and record findings before proofreading, lint-driven edits or corrections. Then revise, recheck affected claims and preserve the editor's ±10% and code protections. Resolve essential evidence gaps before delivery.
+6. After revision, check final facts, links, figures, formatting and metadata, then run [publication hygiene](references/publication-hygiene.md) including confidentiality on the final version. Repeat after any change. External publication requires explicit authorization.
 
-The paired new-article workflow returns only the final article, including its title, selected formatting, relevant figure placeholders and final reference section. Keep drafts, editorial feedback, counts, tags and descriptions internal unless requested. Preserve the editor's ±10% guard for the internal draft and its code-protection rules. Resolve essential evidence gaps with the user before final delivery. Do not silently qualify unchecked factual claims.
-
-Without the paired editor, ordinary studio posts include five topical keywords/tags and a 120–150-character description/story preview as separate metadata outside the article. Explicit requests override these defaults. Do not attach full-post metadata to narrow edits, slides or scripts.
+Use [Delivery](references/platforms.md#delivery) for direct chat output, export restrictions, separated body and review, five tags and three final title options. Apply even without delegation. Never deliver an internal draft as the final answer.
 
 ## Three-subagent article workflow
+
+If delegation is unavailable or requires a direct request that was not given, run the same stages sequentially. After the editor's revision, the main chat proofreads and corrects the final article for clarity, facts, citations, code preservation and platform compliance before the final confidentiality check. Recheck affected passages after edits. Never silently qualify, delete or rewrite an unchecked factual claim. Flag it separately and obtain essential evidence before delivery.
 
 The main chat coordinates the work. Delegate to three distinct subagents when available for a request to write a new article:
 
 1. **Official-source researcher.** Open current AWS product documentation, API/SDK references, release notes and pricing as relevant. Use AWS documentation MCP tools when available and official web sources otherwise. Pass the editor and main chat a claim-to-source record with URLs, verification dates, applicable scope and unresolved claims.
-2. **Writer and editor.** Prepare the outline while research runs, then write the first draft using the research findings and the article brief. Apply the selected platform and the paired editor's instructions. Revise the same draft after the technical reviewer returns feedback. Resolve factual and structural issues against the sources and report any unresolved issue to the main chat.
-3. **Independent senior cloud engineer reviewer.** Once the first draft is ready, inspect it against the evidence and the intended audience. Challenge technical claims, architecture, operational assumptions, scope and omissions. Apply the consistency check in Technical Blog Editor's "Edit and verify" step 4. Return actionable findings to the writer/editor and main chat, classified by severity. Leave draft edits to the writer/editor.
+2. **Writer and editor.** Prepare the outline while research runs, then write the first draft using the research findings and the article brief. Use the selected platform. Wait for the completed technical review before acting as editor. Revise the same draft after the technical reviewer returns feedback. Resolve factual and structural issues against the sources and report any unresolved issue to the main chat.
+3. **Independent senior cloud engineer reviewer.** Once the first draft is ready, inspect it against the evidence and the intended audience. Challenge technical claims, architecture, operational assumptions, scope and omissions. Apply the consistency check in Technical Blog Editor's "Edit and verify" step 2. Return actionable findings to the writer/editor and main chat, classified by severity. Leave draft edits to the writer/editor.
 
 - P0 — Exposed credentials, confidential information or dangerous procedures.
 - P1 — Incorrect technical claims, broken implementations, or hands-on results stated without TESTED evidence.
@@ -37,11 +40,11 @@ Only unresolved P0 and P1 findings block publication. Correct P0 issues immediat
 
 Allow at most two revision–review cycles after the initial review. Stop earlier when resolved. After two cycles, stop rewriting and report unresolved disagreements to the user. Apply the same limits in sequential mode.
 
-Wait for the editor's revision, if needed, before the main chat proofreads and fixes the final article. Check clarity, factual accuracy, citations, code preservation and the selected platform format. Deliver the final article under the existing output rules. If delegation is unavailable or the host requires a direct request and none was given, finish using the sequential workflow.
+The main chat waits for revision and completes the final checks in Routing and output. Use the same sequence without subagents.
 
 ## Research and accuracy
 
-For new writing, research the technical claims needed to support the article. For proofreading, verify only load-bearing claims: prices, limits/quotas, dates, GA/preview status, API/SDK behavior, version numbers, and claims affecting the article's correctness or safety, such as permissions, data handling, availability and supported integrations. Preserve other unchecked factual claims and record them in unverified-claims feedback. In the silent pipeline, keep that record internal, resolving essential gaps before delivery.
+For new writing, research the technical claims needed to support the article. For proofreading, verify only load-bearing claims: prices, limits/quotas, dates, GA/preview status, API/SDK behavior, version numbers, and claims affecting the article's correctness or safety, such as permissions, data handling, availability and supported integrations. Preserve other unchecked factual claims and record them in unverified-claims feedback. Resolve essential gaps before delivery.
 
 Use opened primary sources, preferably current official AWS documentation, API/SDK references, Architecture Center, What's New, AWS Blogs and pricing pages. Exclude Wikipedia. Reuse relevant sources already opened in the task without claiming a new check. Use dated announcements for historical behavior. If browsing fails or sources conflict, disclose what is unverified in feedback or ask for essential evidence.
 
@@ -60,7 +63,7 @@ Preserve necessary factual qualifications. Never report an unperformed measureme
 
 Preserve official branding and capitalization, including current QuickSight-related names. Distinguish display names from API identifiers, IAM actions, SDK names and ARN namespaces. Verify name changes rather than deriving identifiers.
 
-State verification date and assumptions when material. Distinguish service charges from requests, storage and data transfer. Support free-usage claims with scoped evidence. Explain control plane/data plane and managed/self-managed distinctions where they affect the argument.
+State verification date and assumptions when material. Distinguish service charges from requests, storage and data transfer. Support free-usage claims with scoped evidence. Explain control plane/data plane and managed/self-managed distinctions where they affect the argument. When discussing pricing, always give verified numerical rates with currency, unit, region, date and applicable tiers or assumptions. Separate an estimate from actual billed totals. If unavailable, seek evidence before claiming a price. Never invent a number.
 
 For API Gateway CORS, determine REST API versus HTTP API and inspect preflight, actual responses, integration, authentication, origins and credentials. For Translate/Polly, check each service's language codes and voice/engine/region compatibility separately. Preserve supplied routes such as /translate and /speak.
 
@@ -78,4 +81,4 @@ Count description characters including spaces and punctuation, excluding the lab
 
 ## Presentations
 
-Only on a slide or LT request, read [presentations.md](references/presentations.md). Reuse verified facts and supplied observations, refreshing load-bearing claims where needed. Adapt to the audience and allotted time. For a Japanese 3-minute script, target 750–950 spoken characters and report the measured count. Runtime remains an estimate until rehearsal. Keep blog HTML/CSS and metadata out of presentation deliverables unless also requested.
+Only on a presentation, PowerPoint design, slide or LT request, read [presentations.md](references/presentations.md). For decks and redesigns apply its PowerPoint design section, including the Morandi palette, evidence layouts and final deck review. Reuse verified facts and supplied observations, refreshing load-bearing claims where needed. Adapt to the audience and allotted time. For a Japanese 3-minute script, target 750–950 spoken characters and report the measured count. Runtime remains an estimate until rehearsal. Keep blog HTML/CSS and metadata out of presentation deliverables unless also requested.
