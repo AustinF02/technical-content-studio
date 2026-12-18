@@ -20,11 +20,11 @@
         "developerName": "Contributors",
         "displayName": "AWS Technical Content Studio",
         "logo": "./assets/icon.svg",
-        "longDescription": "AWS 公式情報を調べ、初稿完成後に技術レビュー、校閲・修正、最終確認と機密チェックを行います。チャットに本文、校閲結果、タグ5個、理由付きタイトル3案を分けて出力します。はてな HTML、Qiita・Medium Markdown、単独校閲、発表資料の構成案、モランディ配色の PowerPoint 資料、LT 原稿に対応します。",
+        "longDescription": "AWS 公式情報を調べ、初稿完成後に技術レビュー、校閲・修正、最終確認と機密チェックを行います。チャットに本文、校閲結果、タグ5個、理由付きタイトル3案を分けて出力します。はてな HTML、Qiita・Medium Markdown、単独校閲、発表資料の構成案、希望の配色を確認して作成する PowerPoint 資料、LT 原稿に対応します。",
         "shortDescription": "AWS記事の執筆・公式調査・校閲"
       }
     }
   },
   "name": "aws-technical-content-studio",
-  "version": "0.1.15"
+  "version": "0.1.16"
 }

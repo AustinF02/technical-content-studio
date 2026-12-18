@@ -1,6 +1,6 @@
 # AWS Technical Content Studio
 
-[![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-3C5A57?style=for-the-badge)](#日本語) [![English](https://img.shields.io/badge/English-3C5A57?style=for-the-badge)](#english)
+[![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-24292F?style=for-the-badge)](#日本語) [![English](https://img.shields.io/badge/English-24292F?style=for-the-badge)](#english)
 
 ## 日本語
 
@@ -75,13 +75,14 @@ flowchart TD
     B --> C{"依頼した形式"}
     C -->|構成案| D["各スライドの要点・図・秒数"]
     C -->|LT 原稿| E["持ち時間に合わせた原稿と所要時間の目安"]
-    C -->|PowerPoint| F["結果や具体例に合う図表を選択"]
+    C -->|PowerPoint| P["希望の配色を確認"]
+    P --> F["結果や具体例に合う図表を選択"]
     F --> G["編集可能なスライドを作成"]
     G --> H["数値・出典・機密情報・レイアウトを確認"]
     H --> I["資料を納品"]
 ```
 
-ブログを先に書く必要はありません。検証メモをそのまま使えます。[スライドのデザイン](skills/aws-technical-content-studio/references/presentations.md#powerpoint-design)は白背景にモランディ配色が標準です。主な結果は大きな数値で示し、具体例には編集可能な表を使います。
+ブログを先に書く必要はありません。検証メモをそのまま使えます。[スライドのデザイン](skills/aws-technical-content-studio/references/presentations.md#powerpoint-design)は作成時に希望の配色を確認します。色やテンプレートを指定済みなら、そのまま使います。「おまかせ」も選べます。構成案や LT 原稿のみの場合、配色の確認はありません。主な結果は大きな数値で示し、具体例には編集可能な表を使います。
 
 **LT 原稿は希望の持ち時間に合わせて作成できます。** 5分、7分、10分など、発表時間を指定してください。指定がない場合は3分を目安にします。
 
@@ -240,13 +241,14 @@ flowchart TD
     B --> C{"Requested format"}
     C -->|Outline| D["Key points, visuals and seconds per slide"]
     C -->|Talk script| E["Script tailored to your time slot"]
-    C -->|PowerPoint| F["Choose an exhibit for each finding"]
+    C -->|PowerPoint| P["Confirm color preference"]
+    P --> F["Choose an exhibit for each finding"]
     F --> G["Build editable slides"]
     G --> H["Check figures, sources, confidentiality and layout"]
     H --> I["Deliver the deck"]
 ```
 
-You can start directly from notes. The default [slide design](skills/aws-technical-content-studio/references/presentations.md#powerpoint-design) uses a white background and a Morandi palette. It highlights a key result with a large number or explains a worked example with an editable table.
+You can start directly from notes. For [slide design](skills/aws-technical-content-studio/references/presentations.md#powerpoint-design), Studio asks for your preferred colors before creating slides unless you already specified a palette or template. You can also let Studio choose. Outline and script requests skip this step. Studio highlights a key result with a large number or explains a worked example with an editable table.
 
 **You can request any talk length.** Specify your time slot, such as 5, 7 or 10 minutes. Studio defaults to three minutes if you leave the duration open.
 

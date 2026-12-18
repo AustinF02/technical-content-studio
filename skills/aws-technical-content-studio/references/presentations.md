@@ -8,7 +8,7 @@ Return a concise Markdown table with slide number, title, one key message, up to
 
 ## PowerPoint design
 
-Use this design by default for requested decks and slide redesigns, including technical talks and internal AWS presentations. Follow explicit design requests or a supplied template first. An outline or script request alone does not trigger deck creation. For a deck request, produce the editable presentation through the host's authoring tools. These defaults work without a separate design plugin.
+Use the following workflow for requested decks and slide redesigns, including technical talks and internal AWS presentations. Follow explicit design requests or a supplied template first. An outline or script request alone does not trigger deck creation. For a deck request, produce the editable presentation through the host's authoring tools. These defaults work without a separate design plugin.
 
 ### Argument and evidence
 
@@ -16,23 +16,23 @@ Use this design by default for requested decks and slide redesigns, including te
 - Use one exhibit per finding. Choose a number for magnitude, a table for exact matches, a chart for comparisons or trends, or an architecture diagram for service interactions. Explain the implication on the same slide. Respect the requested slide count. A two-slide sample can go straight from finding to worked example without extra cover or reference slides.
 - Apply Studio's Claim evidence rules. Put a concise source at the lower left for borrowed facts, data and visuals. Distinguish reported figures, derived estimates and fictional examples. Put full citations in the available notes or a references slide before the conclusion when space permits. End on the supported conclusion or next step.
 
-### Morandi palette and layout
+### Runtime palette check and layout
 
-Use a white 16:9 canvas. At 1280 × 720, start the title and exhibit at x=72, place the title near y=65 and reserve the bottom source line near y=625. Scale proportionally. Keep margins at least 0.5 inch. Use whitespace instead of decorative images, gradients, title rules or dashboard cards.
+Before designing a new deck or redesigning slides, confirm the color scheme for this request. There is no fixed palette. If the user explicitly chose colors, requested a template or asked to keep the existing theme, honor that choice without asking again. Otherwise ask once in the user's language and wait for an answer before styling or generating slides. Do not infer consent from silence or carry over another user's palette.
 
-| Color | Function |
-| --- | --- |
-| #3C5A57 | Dark teal titles, body, numbers, labels and table header backgrounds with white type |
-| #73908C | Muted teal chart series and table borders |
-| #B9C8C4 | Mist teal row headers and restrained highlights with dark text |
-| #C0A062 | Gold emphasis on a large multiplication sign, result or key marker |
+- Japanese example: 「スライドの配色はどうしますか？ コーポレートカラー、既存のテンプレート、好きな色（カラーコードも可）、おまかせから選べます。」
+- English example: “What colors should I use for the slides? You can share brand colors, a template, specific colors or hex codes, or let me choose.”
+- If the user delegates the choice, select a readable palette suited to the audience. If a requested brand guide or template is missing, ask for it or the relevant colors. Reuse the confirmed choice for revisions to this deck unless the user changes it.
+- Skip the color question for outlines, scripts, reviews and content-only edits that preserve the design.
 
-Keep gold off small text. Check contrast on the actual background and reinforce emphasis with position, labels or weight. Use one sans serif throughout, Arial for English or a Japanese-capable family such as Noto Sans JP for Japanese. Left-align title and prose. Set action titles in 24–28 pt bold, subheads in 20–22 pt bold, body in 20 pt or larger, exhibit labels in 16–18 pt and sources in 12–14 pt. Keep body text near 40 English words or a similarly concise Japanese passage. Cut excess copy before reducing type.
+Use a 16:9 canvas unless the template or request specifies another format. At 1280 × 720, start the title and exhibit at x=72, place the title near y=65 and reserve the bottom source line near y=625. Scale proportionally. Keep margins at least 0.5 inch. Use whitespace instead of decorative images, gradients, title rules or dashboard cards.
+
+Map the chosen colors to the background, primary text, secondary details and accent. Use a readable text color for small labels. Check contrast on the actual background and reinforce emphasis with position, labels or weight. Use one sans serif throughout, Arial for English or a Japanese-capable family such as Noto Sans JP for Japanese. Left-align title and prose. Set action titles in 24–28 pt bold, subheads in 20–22 pt bold, body in 20 pt or larger, exhibit labels in 16–18 pt and sources in 12–14 pt. Keep body text near 40 English words or a similarly concise Japanese passage. Cut excess copy before reducing type.
 
 ### Two sample layouts
 
-1. **Key finding.** Put the dominant metric on the left in about 90–104 pt bold with a short units or comparison caption below. Use gold on the decisive symbol and dark teal on the number. In the right column, give a short heading and a plain explanation of the cause or implication. Leave a clear gutter. State the denominator and mark rounded ratios as approximate.
-2. **Worked example.** Place a native editable table on the left under a descriptive label. Use dark teal column headers, mist teal row labels, white data cells and thin muted teal borders. Center short pair labels and right-align comparable numbers. On the right, show the equation at about 45 pt, highlight its result in gold and add a brief interpretation followed by a bold practical action. For example, two rows matching three rows on one key produce six pairs. Use only the current source material for real claims.
+1. **Key finding.** Put the dominant metric on the left in about 90–104 pt bold with a short units or comparison caption below. Use the chosen accent on the decisive symbol and the primary text color on the number. In the right column, give a short heading and a plain explanation of the cause or implication. Leave a clear gutter. State the denominator and mark rounded ratios as approximate.
+2. **Worked example.** Place a native editable table on the left under a descriptive label. Use high-contrast column headers, lightly shaded row labels, uncluttered data cells and thin secondary borders from the selected theme. Center short pair labels and right-align comparable numbers. On the right, show the equation at about 45 pt, highlight its result with the selected accent and add a brief interpretation followed by a bold practical action. For example, two rows matching three rows on one key produce six pairs. Use only the current source material for real claims.
 
 Adapt the layout to the evidence. Do not force a numeric claim or table onto a conceptual slide. Keep titles, text, tables and charts editable where supported. Use source visuals only when relevant and never present a placeholder as a completed diagram.
 
