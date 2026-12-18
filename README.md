@@ -31,6 +31,17 @@ https://github.com/AustinF02/tech-blog を一時ディレクトリにクロー�
 - コピー後に /reload-skills を実行して、2つのスキルが一覧に出るか確認してください。出なければ「未確認」と報告してください。
 ```
 
+#### Kiro
+
+```
+https://github.com/AustinF02/tech-blog を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、~/.kiro/skills/ にコピーしてください。
+- 2つは同じ階層に並べてください(互いに ../ で参照します)。
+- 同名のフォルダがすでにある場合は、上書きせず、私に確認してください。
+- コピー後に、2つのスキルが使える状態か確認してください。確認できなければ「未確認」と報告し、Kiro の再起動を案内してください。
+```
+
+このリポジトリでの Kiro への取り込みは未検証です。
+
 #### ChatGPT
 
 ChatGPT のスキルは、Codex と同じ形式(`SKILL.md` を含むフォルダ)です。スキルの追加方法は、お使いのプランと画面によって異なります。OpenAI の公式ドキュメントで、現在の手順を確認してください。このリポジトリでは、ChatGPT への取り込みは未検証です。
@@ -141,6 +152,7 @@ skills/
   aws-technical-content-studio/   SKILL.md、references/、assets/、scripts/
   technical-blog-editor/          SKILL.md、lint/(textlint設定)、scripts/
 plugin.json, .codex-plugin/       プラグインとして配布するときの設定
+.kiro/steering/                   Kiro 用の steering(AGENTS.md と2つのスキルを参照)
 scripts/check.sh                  コミット前の検査(秘密情報、禁止語)
 ```
 
@@ -196,6 +208,17 @@ Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy th
 - If a folder with the same name already exists, do not overwrite it. Ask me first.
 - After copying, run /reload-skills and check that both skills are listed. If they are not, report it as "unverified".
 ```
+
+#### Kiro
+
+```
+Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into ~/.kiro/skills/.
+- Keep the two folders side by side (they reference each other through ../).
+- If a folder with the same name already exists, do not overwrite it. Ask me first.
+- After copying, check that both skills are available. If you cannot confirm it, report it as "unverified" and tell me to restart Kiro.
+```
+
+Importing into Kiro is unverified in this repository.
 
 #### ChatGPT
 
@@ -307,6 +330,7 @@ skills/
   aws-technical-content-studio/   SKILL.md, references/, assets/, scripts/
   technical-blog-editor/          SKILL.md, lint/ (textlint config), scripts/
 plugin.json, .codex-plugin/       Plugin manifests for distribution
+.kiro/steering/                   Kiro steering file (references AGENTS.md and the two skills)
 scripts/check.sh                  Pre-commit check (secrets, blocked words)
 ```
 
