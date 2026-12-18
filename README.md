@@ -97,6 +97,10 @@ flowchart TD
 
 **LT 原稿は希望の持ち時間に合わせて作成できます。** 5分、7分、10分など、発表時間を指定してください。指定がない場合は3分を目安にします。
 
+**スライド作成例（モランディ配色）**
+
+![架空のビルド時間の比較。依存関係のキャッシュにより、40分から10分に短縮した例。](assets/sample-slide-ja.png)
+
 #### 技術レビューと公開前の確認
 
 - 重要な技術的主張に、`DOCUMENTED` / `TESTED` / `INFERRED` / `UNVERIFIED` の証拠ラベルを内部で付けます。公式の仕様と、自分の環境での実測を、別の文で書きます。
@@ -274,6 +278,10 @@ flowchart TD
 You can start directly from notes. For [slide design](skills/aws-technical-content-studio/references/presentations.md#powerpoint-design), Studio asks for your preferred colors before creating slides unless you already specified a palette or template. You can also let Studio choose. Outline and script requests skip this step. Studio highlights a key result with a large number or explains a worked example with an editable table.
 
 **You can request any talk length.** Specify your time slot, such as 5, 7 or 10 minutes. Studio defaults to three minutes if you leave the duration open.
+
+**Sample slide (Morandi palette)**
+
+![Illustrative build times. Caching dependencies cuts build time from 40 to 10 minutes.](assets/sample-slide-en.png)
 
 #### Technical review and publication checks
 
