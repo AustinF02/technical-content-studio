@@ -1,4 +1,4 @@
-# AWS Technical Content Studio
+# Technical Content Studio
 
 [![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-24292F?style=for-the-badge)](#日本語) [![English](https://img.shields.io/badge/English-24292F?style=for-the-badge)](#english)
 
@@ -6,7 +6,7 @@
 
 ### 概要
 
-AWS の検証メモから技術記事や PowerPoint 資料を作成できます。書きかけの記事があれば、原稿の校閲から始められます。
+技術の検証メモから技術記事や PowerPoint 資料を作成できます。書きかけの記事があれば、原稿の校閲から始められます。
 
 ### セットアップ
 
