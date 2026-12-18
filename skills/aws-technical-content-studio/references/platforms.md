@@ -13,6 +13,8 @@ For each full article, including standalone editing, deliver in this order in th
 3. タグ — exactly five unique, article-specific SEO tags on one copyable line, single ASCII spaces only, no commas, hashes or spaces within tags. Select precise service, feature, problem and task terms matching search intent.
 4. タイトル案 — finish with exactly three distinct numbered SEO titles, each on its own line followed by one sentence explaining the recommendation for that audience or search intent. Use supported keywords naturally, avoid hype and invented outcomes. Nothing follows the third reason. Check counts and order before sending.
 
+Description rules for section 2 only, outside the article: include a 120–150 character description for a full Studio post without the paired editor. When producing a full Hatena metadata set, include a Japanese description of 120–150 characters. For full Medium posts with metadata include a 120–150 character English story preview. The default full delivery with tags and titles counts as metadata. For standalone proofreading use the editor's meta description instead of duplicating it, applying 120–150 for Hatena and Medium and the editor's usual range otherwise. Honor explicit length or body-only requests.
+
 ## Figures
 
 Place each figure immediately after the paragraph explaining it, never directly under a heading. When visuals apply, keep the lead compact and put the first useful figure in the opening viewport where feasible, before a long text-only scroll. Pair related wide images side by side in a single legible composite with labels and alt text. Do not stretch one across the page, duplicate a lone image or invent a missing companion. Use a constrained width or specify the missing panel if necessary. For updates keep the problem and resolved state in separate figures at their respective narrative points, even when wide. Pair panels only within the same stage. Distinguish actual composites from placeholders.
@@ -20,6 +22,8 @@ Place each figure immediately after the paragraph explaining it, never directly 
 Keep publication artifacts portable: use ordinary HTML anchors or Markdown links with real URLs. Do not place chat-only citation markers, tool reference IDs, or internal analysis in copy-ready HTML/Markdown. If the environment requires tool-backed citations in the chat response, put them in a brief verification note outside the publication artifact or copy-ready block.
 
 ## Hatena Blog
+
+Use AWS-inspired styling for Hatena headings, boxes, tables and code. The bundled CSS is the default implementation, not a claim of recovering a historical stylesheet. Do not add a competing theme for fold controls. For short code or configuration examples use `<div class="aws-code"><code>...</code></div>` where suitable. For long code set the class to `language-` plus the actual language, retaining the required collapsible wrapper below.
 
 For **every Hatena Blog article**, return a copy-ready HTML fragment with the complete default `<style>` block from `assets/hatena-style.html` at the top. This is the required house style for Hatena output and should be used consistently across new articles, full rewrites, and edited drafts unless the user explicitly asks to use a different CSS for that specific article. Do not silently redesign, replace, modernize, or omit this CSS. If an existing Hatena draft contains another generated/default style, normalize it to `assets/hatena-style.html` unless the user explicitly asks to preserve the existing style.
 
@@ -73,7 +77,18 @@ Qiita syntax reference: [Markdown記法 チートシート](https://qiita.com/Qi
 
 ## Medium
 
-Return American English Markdown without custom HTML/CSS, HTML tables or details. Open with the actual problem or observation. Select descriptive headings grounded in the material. Use [Insert Diagram: specific description] for a missing visual and label fenced code with the actual language. Prefer short lists over wide tables. Supply a 120–150 character story preview when requested. Do not promise direct import.
+Return American English Markdown without custom HTML/CSS, HTML tables or details. Open with the actual problem or observation. Select descriptive headings grounded in the material. Use [Insert Diagram: specific description] for a missing visual and label fenced code with the actual language. Prefer short lists over wide tables. Apply the story preview rules in Delivery. Do not promise direct import.
+
+Use this adaptable Medium outline. Select only relevant sections and write specific headings. Keep the title separate. Open with a one-sentence blockquote hook about the actual problem or observation, without repeating it in the next paragraph.
+
+- Introduction & Why This Matters — motivation, target scenario and what readers can understand or build.
+- Architecture Overview — service interactions, request and data flows and boundaries. Place the architecture diagram immediately after its explanatory paragraph.
+- Core Implementation Details — key settings, minimal code and relevant IAM, API and data-model decisions.
+- Gotchas & Real-World Pitfalls — applicable edge cases, quotas, compatibility and failure modes.
+- Lessons Learned & Key Takeaways — evidence-based evaluation, limitations and practical next steps without recapping each section.
+- References — finish with sources used, including relevant official AWS links.
+
+Use code fence labels such as `python`, `json`, `yaml` and `bash`. Use `aws` only for an AWS-specific snippet without another language when explicitly requested.
 
 ## Localizing or editing
 

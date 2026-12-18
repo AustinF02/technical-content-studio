@@ -17,7 +17,7 @@
     "shortDescription": "AWS記事の執筆・公式調査・校閲"
   },
   "name": "aws-technical-content-studio",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "AWS technical writing and editor-in-chief review, with Japanese Hatena HTML/CSS, Qiita Markdown, American English Medium Markdown, and requested presentation conversion.",
   "author": {
     "name": "Contributors"
