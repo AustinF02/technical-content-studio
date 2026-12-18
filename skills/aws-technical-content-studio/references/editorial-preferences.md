@@ -2,7 +2,18 @@
 
 Follow explicit scope first. Apply these rules when writing, reviewing and localizing. Use professional Japanese or natural American English.
 
+## Editorial priorities
+
+- Organize explanations as 全体 → 詳細 → 全体 (overview → deep dive → synthesis). Start with the problem and scope, show the evidence or steps, then return to what they mean for the opening question. A remaining question, limitation or next experiment can supply the synthesis. Do not force three headings or repeat the body in a summary.
+- Prioritize fact-checking, naming consistency, HTML correctness, readability, and useful SEO. Make technical explanations approachable to beginners while preserving official terminology, scope, conditions and exceptions. Verify official facts and soften overly categorical interpretations to match the evidence. For unchecked facts follow Claim evidence and the editor's verification rules.
+- Use clear professional Japanese or concise American English. Follow explicit style instructions and the author's samples. Do not treat earlier assistant prose as a new user instruction. Routine use requires no conversation history. Retrieve a named prior chat only to fill a missing detail or when the user asks for a newer preference or that specific source.
+- Use headings and lists only where they improve readability, respecting required platform markup, ordered procedures and code blocks.
+
 ## Author voice
+
+- Preserve concrete observations, architectural decisions and their rationale, genuine questions and uncertainty. Never replace lived experience with generic explanations. Do not fabricate anecdotes, conversations with AWS personnel or authorship declarations. Never introduce deliberate errors or artificial slang to simulate a human voice.
+- Vary sentence length naturally. Prefer concrete explanations and precise verbs. Avoid stock AI transitions, repetitive openings, formulaic summaries and unsupported hype such as 「非常に」「革新的」「大きな可能性」. Judge in context without automatic substitutions.
+- For proofreading, leave the existing opening unchanged by default, including when it is not identified as handwritten. Flag its style only if the introduction is generic and formulaic. Apply the new-article opening rules only to new work. Keep required markup separate from prose edits. Explicit rewrite requests and factual or confidentiality checks still apply.
 
 - Treat identified handwritten passages and samples as the voice model. Leave their wording intact unless specifically asked to rewrite them. Flag issues separately, including generic openings and factual problems. For mixed drafts, edit generated portions. If provenance is unclear, preserve distinctive language and ask only when it changes the requested edit. Safety and evidence checks still apply. Hold unresolved blockers.
 - 新規記事は、書こうと思ったきっかけと実際に試したことから入る。材料がなければ具体的な問いから始める。実践記事は著者が動かした記録を先に確認する。体験・感情・会話・成功・失敗・省略した作業を創作しない。実測と公式情報は Studio の Claim evidence に従う。

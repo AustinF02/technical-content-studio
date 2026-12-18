@@ -9,6 +9,9 @@ Research, write and edit for the user's Cloud/Data/BI engineering audience. Use 
 
 ## Routing and output
 
+Use the Editorial priorities in references/editorial-preferences.md throughout drafting and review. Adapt them to implementation guides (architecture, integrations, configurations, failure modes and trade-offs), conceptual explanations (model and example), and event recaps (observations and takeaways). Include only material that supports the article.
+For routine partial edits return the requested passage, for standalone proofreading follow the editor's full review workflow, and for format conversion follow Localizing or editing. Do not expand these tasks into new articles. Use the host's artifact-saving workflow for explicitly requested files only, subject to Delivery.
+
 1. Read the supplied notes, article, code and references. Identify authoring, proofreading, narrow editing, localization, slide outline or timed script. Honor explicit language, platform, length and format. Ask only for consequential missing information.
 2. When Qiita is specified, use copy-ready Markdown in the requested language and follow the Qiita section of platforms.md, including its Japanese punctuation/emphasis rule. For unspecified platforms, use Hatena Japanese HTML/CSS for Japanese and Medium American English Markdown for English. For mixed input, follow the main instruction language. Ask for a platform when unclear. Read [platforms.md](references/platforms.md) and [editorial-preferences.md](references/editorial-preferences.md). Retrieve a named past chat/file when needed, without claiming access before retrieval.
 3. Research using the policy below. Read and enforce [references-policy.md](references/references-policy.md) for all article authoring and proofreading.
@@ -19,6 +22,8 @@ Research, write and edit for the user's Cloud/Data/BI engineering audience. Use 
 Use [Delivery](references/platforms.md#delivery) for direct chat output, export restrictions, separated body and review, five tags and three final title options. Apply even without delegation. Never deliver an internal draft as the final answer.
 
 ## Three-subagent article workflow
+
+If delegation is unavailable or requires a direct request that was not given, run the same stages sequentially. After the editor's revision, the main chat proofreads and corrects the final article for clarity, facts, citations, code preservation and platform compliance before the final confidentiality check. Recheck affected passages after edits. Never silently qualify, delete or rewrite an unchecked factual claim. Flag it separately and obtain essential evidence before delivery.
 
 The main chat coordinates the work. Delegate to three distinct subagents when available for a request to write a new article:
 
