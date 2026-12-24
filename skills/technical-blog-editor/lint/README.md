@@ -15,7 +15,7 @@ cd ..
 ```
 
 直接依存は package.json の7件に固定しています。ロックファイルがないため間接依存は変動します。
-Markdown解析には textlint の間接依存 @textlint/markdown-to-ast を用います。テスト時は16.1.4でした。
+Markdown解析には textlint の間接依存 @textlint/markdown-to-ast を用います。テスト時は16.2.1でした。
 npm は間接依存 glob 13.0.7 に非推奨・脆弱性の警告を出しました。依存関係は導入前に確認してください。
 
 ## 実行
