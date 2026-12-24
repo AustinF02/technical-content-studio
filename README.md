@@ -10,12 +10,12 @@
 
 ### セットアップ
 
-[リポジトリ](https://github.com/AustinF02/tech-blog)の読み取り権限を確認し、使うツールに合わせて下のプロンプトを貼り付けてください。
+[リポジトリ](https://github.com/AustinF02/technical-content-studio)の読み取り権限を確認し、使うツールに合わせて下のプロンプトを貼り付けてください。
 
 #### Codex (CLI / IDE / ChatGPT デスクトップアプリ内の Codex)
 
 ```
-https://github.com/AustinF02/tech-blog を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、$HOME/.agents/skills/ にコピーしてください。
+https://github.com/AustinF02/technical-content-studio を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、$HOME/.agents/skills/ にコピーしてください。
 - 2つは同じ階層に並べてください(互いに ../ で参照します)。
 - 同名のフォルダがすでにある場合は、上書きせず、私に確認してください。
 - 認証情報や個人情報を、ファイルに書かないでください。
@@ -25,7 +25,7 @@ https://github.com/AustinF02/tech-blog を一時ディレクトリにクロー�
 #### Claude Code
 
 ```
-https://github.com/AustinF02/tech-blog を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、~/.claude/skills/ にコピーしてください。
+https://github.com/AustinF02/technical-content-studio を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、~/.claude/skills/ にコピーしてください。
 - 2つは同じ階層に並べてください(互いに ../ で参照します)。
 - 同名のフォルダがすでにある場合は、上書きせず、私に確認してください。
 - コピー後に /reload-skills を実行して、2つのスキルが一覧に出るか確認してください。出なければ「未確認」と報告してください。
@@ -34,7 +34,7 @@ https://github.com/AustinF02/tech-blog を一時ディレクトリにクロー�
 #### Kiro
 
 ```
-https://github.com/AustinF02/tech-blog を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、~/.kiro/skills/ にコピーしてください。
+https://github.com/AustinF02/technical-content-studio を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、~/.kiro/skills/ にコピーしてください。
 - 2つは同じ階層に並べてください(互いに ../ で参照します)。
 - 同名のフォルダがすでにある場合は、上書きせず、私に確認してください。
 - コピー後に、2つのスキルが使える状態か確認してください。確認できなければ「未確認」と報告し、Kiro の再起動を案内してください。
@@ -45,6 +45,34 @@ https://github.com/AustinF02/tech-blog を一時ディレクトリにクロー�
 #### ChatGPT
 
 ChatGPT のスキルは、Codex と同じ形式(`SKILL.md` を含むフォルダ)です。スキルの追加方法は、お使いのプランと画面によって異なります。OpenAI の公式ドキュメントで、現在の手順を確認してください。このリポジトリでは、ChatGPT への取り込みは未検証です。
+
+#### Quick (Web 版)
+
+Quick の Web 版に2つのスキルを保存し、実際にブログ記事の作成に使いました。以下はその手順をもとにまとめたプロンプトです。すでに両方のスキルを利用できる場合は、再登録は不要です。
+
+```
+https://github.com/AustinF02/technical-content-studio の skills/ にある aws-technical-content-studio と technical-blog-editor を、私のスキルとして保存してください。
+- 同名のスキルがある場合は、上書きせず、私に確認してください。
+- 両方の SKILL.md と、references/・assets/ 内の全ファイルを取得し、内容が途中で切れていないか確認してください。
+- 保存前に認証情報や個人情報が含まれていないか確認し、ファイルには書き込まないでください。
+- Web 版では ../ に依存しないように、各スキルに必要な参照ファイルを同梱してください。相手の SKILL.md への参照は、そのスキルを名前で読み込む指示に置き換えてください。
+- 保存形式に必要な見出しは追加し、参照の調整以外は元の本文を変更しないでください。
+- scripts/ と textlint は取り込み対象から外してください。ほかに取り込めなかったものも含めて、何が使えないか、記事作成や校閲にどう影響するかを報告してください。
+- 保存後に2つのスキルをそれぞれ読み込み、結果を報告してください。確認できないものは「未確認」としてください。
+- 私が指示するまで、公開・共有はしないでください。
+```
+
+#### Quick (デスクトップアプリ・参考)
+
+フォルダのコピーで取り込めるかどうかと、保存先は未確認です。アプリの設定でローカルのスキル用フォルダを確認できた場合に限り、`【Quick のスキル用フォルダ】` を実際のパスに置き換えてください。
+
+```
+https://github.com/AustinF02/technical-content-studio を一時ディレクトリにクローンし、skills/ の中の aws-technical-content-studio と technical-blog-editor の2つのフォルダを、【Quick のスキル用フォルダ】 にコピーしてください。
+- 2つは同じ階層に並べてください(互いに ../ で参照します)。
+- 同名のフォルダがすでにある場合は、上書きせず、私に確認してください。
+- 認証情報や個人情報を、ファイルに書かないでください。
+- コピー後に、2つのスキルが使える状態か確認してください。確認できなければ「未確認」と報告し、Quick の再起動を案内してください。
+```
 
 ### 2つのスキルの使い分け
 
@@ -160,7 +188,7 @@ plugin.json, .codex-plugin/       プラグインとして配布するときの�
 scripts/check.sh                  コミット前の検査(秘密情報、禁止語)
 ```
 
-2つのスキルは、互いのファイルを `../` で参照します。**必ず同じ階層に並べて入れてください。**
+2つのスキルは、互いのファイルを `../` で参照します。ローカルにコピーする場合は、**2つのフォルダを同じ階層に置いてください。**
 
 ### textlint(任意)
 
@@ -192,12 +220,12 @@ Turn AWS test notes into a technical article or an editable PowerPoint deck. If 
 
 ### Setup
 
-You need read access to this [private repository](https://github.com/AustinF02/tech-blog). Paste the matching prompt into your tool.
+You need read access to this [repository](https://github.com/AustinF02/technical-content-studio). Paste the matching prompt into your tool.
 
 #### Codex (CLI, IDE, or Codex in the ChatGPT desktop app)
 
 ```
-Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into $HOME/.agents/skills/.
+Clone https://github.com/AustinF02/technical-content-studio into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into $HOME/.agents/skills/.
 - Keep the two folders side by side (they reference each other through ../).
 - If a folder with the same name already exists, do not overwrite it. Ask me first.
 - Do not write credentials or personal information into any file.
@@ -207,7 +235,7 @@ Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy th
 #### Claude Code
 
 ```
-Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into ~/.claude/skills/.
+Clone https://github.com/AustinF02/technical-content-studio into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into ~/.claude/skills/.
 - Keep the two folders side by side (they reference each other through ../).
 - If a folder with the same name already exists, do not overwrite it. Ask me first.
 - After copying, run /reload-skills and check that both skills are listed. If they are not, report it as "unverified".
@@ -216,7 +244,7 @@ Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy th
 #### Kiro
 
 ```
-Clone https://github.com/AustinF02/tech-blog into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into ~/.kiro/skills/.
+Clone https://github.com/AustinF02/technical-content-studio into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into ~/.kiro/skills/.
 - Keep the two folders side by side (they reference each other through ../).
 - If a folder with the same name already exists, do not overwrite it. Ask me first.
 - After copying, check that both skills are available. If you cannot confirm it, report it as "unverified" and tell me to restart Kiro.
@@ -227,6 +255,34 @@ Importing into Kiro is unverified in this repository.
 #### ChatGPT
 
 ChatGPT skills use the same format as Codex (a folder containing `SKILL.md`). How to add a skill depends on your plan and screen. Check OpenAI's current documentation. Importing into ChatGPT is untested in this repository.
+
+#### Quick (web)
+
+I saved both skills in the Quick web app and used them to write a blog post. This prompt summarizes the steps I took. Skip setup if both skills are already available to you.
+
+```
+Save aws-technical-content-studio and technical-blog-editor from the skills/ directory of https://github.com/AustinF02/technical-content-studio as my personal skills.
+- If either name already exists, ask me before overwriting it.
+- Retrieve both SKILL.md files and every file under references/ and assets/. Check that nothing was truncated.
+- Check for credentials and personal information before saving. Do not write either to any file.
+- Avoid relying on ../ in the web app. Bundle the reference files each skill needs with that skill. Replace links to the other SKILL.md with instructions to load that skill by name.
+- Add headings if required by the storage format. Apart from the reference changes, preserve the original text.
+- Exclude scripts/ and textlint. List these and any other omissions, and explain how they affect writing and review.
+- After saving, load each skill and report the result. Mark anything you cannot verify as "unverified".
+- Do not publish or share either skill until I ask.
+```
+
+#### Quick (desktop app, untested)
+
+I haven't verified whether the desktop app can load skills from local folders or where it looks for them. Use this example only if you can confirm the skills directory in the app settings. Replace `<Quick skills directory>` with the actual path.
+
+```
+Clone https://github.com/AustinF02/technical-content-studio into a temporary directory. Copy the two folders aws-technical-content-studio and technical-blog-editor from skills/ into <Quick skills directory>.
+- Keep the two folders side by side (they reference each other through ../).
+- If a folder with the same name already exists, do not overwrite it. Ask me first.
+- Do not write credentials or personal information into any file.
+- After copying, check that both skills are available. If you cannot confirm it, report it as "unverified" and tell me to restart Quick.
+```
 
 ### Which skill should I use?
 
@@ -342,7 +398,7 @@ plugin.json, .codex-plugin/       Plugin manifests for distribution
 scripts/check.sh                  Pre-commit check (secrets, blocked words)
 ```
 
-The two skills reference each other's files through `../`. **Install them side by side in the same directory.**
+The two skills reference each other's files through `../`. For local installs, **keep both folders in the same directory.**
 
 ### textlint (optional)
 
