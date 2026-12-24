@@ -1,6 +1,6 @@
 # Technical Content Studio
 
-[![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-24292F?style=for-the-badge)](#日本語) [![English](https://img.shields.io/badge/English-24292F?style=for-the-badge)](#english)
+[![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-24292F?style=for-the-badge)](#日本語) [![English](https://img.shields.io/badge/English-24292F?style=for-the-badge)](#english) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## 日本語
 
