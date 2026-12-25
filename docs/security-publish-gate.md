@@ -23,6 +23,23 @@ previous metadata policy. Metadata still receives blocklist, credential, private
 key, access-key and account checks. Only the approved blocklist metadata fields
 are excepted. Binary blobs are scanned without executing them.
 
+Annotated tag objects are scanned before peeling, including nested tags, tagger
+names/emails, tag headers and complete messages/signatures. Tagger identity uses
+the same metadata pattern categories, with no tagger baseline. Every published
+ref and actual pre-push object ID retains its tag chain; a raw object refspec
+cannot hide a tag message. Non-tag/commit roots, target type mismatches, duplicate
+tag headers, malformed identities, cycles, more than 64 tag levels, and structured
+commit/tag objects larger than 8 MiB fail closed. Parse errors never fall back to
+a peeled commit-only scan.
+
+Commit identities are parsed from raw headers rather than formatted Git log
+output. Only the four exact approved identity fields can be excepted. Every
+other raw header, including structural headers, encoding, custom fields,
+signature headers and embedded mergetags, is scanned. Continuations are scanned
+both as lines and in unfolded forms. Unknown well-formed headers get no exception;
+malformed headers, duplicate/missing required fields and unsupported identities
+fail closed. These checks also apply when verifying the nine inherited commits.
+
 Host-only commits reachable exclusively through `refs/orca/*` are scanned and all
 their findings are emitted separately. Findings shared with published history
 are emitted in publish scope and remain blocking unless they are exact approved
@@ -33,7 +50,7 @@ working/index contract; stage intended publication content before checking.
 
 `bash scripts/check.sh` is the publish decision. `bash scripts/check.sh audit`
 also returns failure for unresolved inherited or host-only findings. Both emit
-deterministic JSON lines, with commit IDs, field names, path hashes and line
+deterministic JSON lines, with object IDs, field names, path hashes and line
 numbers, never match values, original paths, identities or blocklist terms.
 Do not describe a publish pass as a clean full-history audit.
 
@@ -60,7 +77,7 @@ set, not a template to regenerate from findings.
 | `ebc86101c405` | AUTHOR_NAME, COMMITTER_NAME |
 | `f41e93dfb87c` | AUTHOR_NAME |
 
-The independently verified bootstrap semantic digest is:
+The independently verified bootstrap raw-byte AND semantic digest is:
 
 ```text
 67355aea54f957eda64ef81d7ab25041f940ba8e4a20d600ffa6597cea42fdf8
@@ -69,8 +86,10 @@ The independently verified bootstrap semantic digest is:
 Canonical encoding is UTF-8 JSON, sorted keys, compact comma/colon separators,
 no trailing newline, commit-sorted entries and sorted unique fields. Duplicate
 JSON keys, extra keys, non-string IDs/fields, unknown fields, wrong counts,
-missing/deleted/changed/extra entries and staged/working mismatches fail. Each
-baseline commit must still be remote-ref reachable and reclassify as exactly
+missing/deleted/changed/extra entries and staged/working mismatches fail. Both raw
+bytes and canonical semantics must match the external digest: even a whitespace
+or trailing-newline edit fails, including staged edits with a restored worktree.
+Each baseline commit must still be remote-ref reachable and reclassify as exactly
 the approved metadata fields, with zero blocked message/content/pattern findings.
 Remote reachability is a local consistency check, not fresh proof of server state.
 
@@ -156,6 +175,30 @@ staged baseline tampering, both verifier/baseline changes, missing trust,
 non-commit tags, all existing pattern categories, and actual Git pre-push
 invocations to offline bare remotes. Actual mirror, explicit Orca-to-ordinary
 refspec, and raw checkpoint-object pushes leave the receiver without any refs.
+
+The first independent review required corrections for unscanned annotated tags,
+formatted-log omission of raw headers, and semantic-only baseline digest checks.
+Targeted RED commands against that first candidate were:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/security_gate -v -k tag
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/security_gate -v -k headers
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/security_gate -v -k whitespace
+```
+
+The tag reproduction observed check 0, guarded push 0 and a created receiver tag
+for blocked synthetic content; crafted raw headers and a whitespace-only baseline
+mutation also passed. The correction adds raw tag/header inspection and exact
+baseline-byte checks. The corrected suite has 30 tests, covering those failures,
+clean annotated/nested tag pushes, tagger findings, real raw tag-object pre-push
+rejection, malformed/type/depth/size/cycle rejection, raw signature/custom/header
+continuations, duplicate identities, and baseline-header assurance. Cycle handling
+uses a mocked invalid graph; the other object/transport cases use disposable
+local Git repositories and bare remotes. Receiver refs remain unchanged on rejected
+tag pushes. No network publication is used for regressions. The final correction
+run passed all 30 tests in 44.085 seconds. Its staged publish check exited 0;
+the separate full-history audit exited 1, with 14 inherited metadata fields and
+18 host-only findings at that snapshot. These remain unresolved, not clean.
 
 The real pre-staging check reported 21 publishable commits, 14 approved metadata
 fields across nine commits, zero blocking publish findings, and two unresolved

@@ -17,6 +17,9 @@ FIELDS = ("AUTHOR_NAME", "AUTHOR_EMAIL", "COMMITTER_NAME", "COMMITTER_EMAIL")
 COUNTS = {"AUTHOR_NAME": 7, "AUTHOR_EMAIL": 2, "COMMITTER_NAME": 3, "COMMITTER_EMAIL": 2}
 OID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+IDENTITY = re.compile(rb"([^\x00\r\n<>]*) <([^\x00\r\n<>]*)> (-?[0-9]+ [+-][0-9]{4})\Z")
+MAX_TAG_DEPTH = 64
+MAX_STRUCTURED_OBJECT_BYTES = 8 * 1024 * 1024
 PATTERNS = (
     ("access-key", re.compile(rb"(?:AKIA|ASIA)[A-Z0-9]{16}", re.I)),
     ("credential", re.compile(rb'''(?:aws_secret_access_key|secret_key|api_key|token|password)["']?\s*[:=]\s*["']?[!#-&(-~]{16,}''', re.I)),
@@ -43,6 +46,47 @@ def git(*args, input=None, optional=False):
 
 def canonical(data):
     return json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+
+
+def structured_object(oid, kind):
+    if int(git("cat-file", "-s", oid)) > MAX_STRUCTURED_OBJECT_BYTES:
+        raise Rejected("structured-object-size-limit")
+    raw = git("cat-file", kind, oid)
+    if git("hash-object", "-t", kind, "--stdin", input=raw).decode().strip() != oid:
+        raise Rejected("structured-object-hash-mismatch")
+    if b"\0" in raw or b"\n\n" not in raw:
+        raise Rejected("malformed-structured-object")
+    head, message = raw.split(b"\n\n", 1)
+    headers = []
+    for line in head.split(b"\n"):
+        if b"\r" in line:
+            raise Rejected("unsupported-header-newline")
+        if line.startswith(b" "):
+            if not headers:
+                raise Rejected("orphan-header-continuation")
+            key, value = headers[-1]
+            headers[-1] = (key, value + b"\n" + line[1:])
+        else:
+            key, sep, value = line.partition(b" ")
+            if not sep or not re.fullmatch(rb"[A-Za-z0-9-]+", key):
+                raise Rejected("malformed-object-header")
+            headers.append((key, value))
+    return headers, message
+
+
+def tag_object(oid):
+    headers, message = structured_object(oid, "tag")
+    values = dict(headers)
+    if (len(values) != len(headers) or not {b"object", b"type", b"tag"} <= set(values)
+            or set(values) - {b"object", b"type", b"tag", b"tagger"}
+            or any(b"\n" in value or not value for value in values.values())
+            or not OID.fullmatch(values[b"object"].decode("ascii"))
+            or values[b"type"] not in (b"tag", b"commit")):
+        raise Rejected("unsupported-or-malformed-tag")
+    target = values[b"object"].decode()
+    if git("cat-file", "-t", target).strip() != values[b"type"]:
+        raise Rejected("tag-target-type-mismatch")
+    return target, headers, message
 
 
 def unique_object(pairs):
@@ -101,19 +145,27 @@ def policy_trust(require_policy=False):
                 raise Rejected("working-policy-differs-from-trusted-commit")
             if git("show", f":{name}", optional=True) != expected:
                 raise Rejected("index-policy-differs-from-trusted-commit")
-        data, _ = parse_baseline(git("show", f"{trusted}:{BASELINE}"))
+        trusted_raw = git("show", f"{trusted}:{BASELINE}")
+        data, _ = parse_baseline(trusted_raw)
         expected_digest = hashlib.sha256(canonical(data)).hexdigest()
+        if hashlib.sha256(trusted_raw).hexdigest() != expected_digest:
+            raise Rejected("trusted-baseline-not-exact-canonical-bytes")
     elif not require_policy and DIGEST.fullmatch(bootstrap):
         expected_digest = bootstrap
     else:
         raise Rejected("external-reviewed-policy-or-bootstrap-trust-required")
     if Path(BASELINE).is_symlink():
         raise Rejected("baseline-must-be-regular-file")
-    data, entries = parse_baseline(Path(BASELINE).read_bytes())
+    raw = Path(BASELINE).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_digest:
+        raise Rejected("baseline-bytes-differ-from-external-approval")
+    data, entries = parse_baseline(raw)
     if hashlib.sha256(canonical(data)).hexdigest() != expected_digest:
         raise Rejected("baseline-differs-from-external-approval")
     staged = git("show", f":{BASELINE}", optional=True)
     if staged is not None:
+        if hashlib.sha256(staged).hexdigest() != expected_digest:
+            raise Rejected("staged-baseline-bytes-differ-from-external-approval")
         staged_data, _ = parse_baseline(staged)
         if hashlib.sha256(canonical(staged_data)).hexdigest() != expected_digest:
             raise Rejected("staged-baseline-differs-from-external-approval")
@@ -135,6 +187,7 @@ class Scanner:
         self.baseline = baseline
         self.blobs = {}
         self.commits = {}
+        self.tags = {}
 
     def categories(self, value, metadata=False):
         hits = [kind for kind, pattern in PATTERNS
@@ -154,21 +207,63 @@ class Scanner:
             self.blobs[oid] = self.content(git("cat-file", "blob", oid))
         return self.blobs[oid]
 
+    def raw_header(self, oid, key, value):
+        raw = key + b" " + value
+        hits = set(self.content(raw))
+        # Scan both raw continuation lines and unfolded representations.
+        for joined in (raw.replace(b"\n", b""), raw.replace(b"\n", b" ")):
+            hits.update((1, category) for category in self.categories(joined))
+        return [{"commit": oid, "field": "RAW_HEADER", "line": line, "category": category}
+                for line, category in sorted(hits)]
+
+    def identity(self, oid, value, name_field, email_field):
+        match = IDENTITY.fullmatch(value)
+        if not match:
+            raise Rejected("unsupported-or-malformed-identity")
+        findings = []
+        for field, part in zip((name_field, email_field), match.groups()[:2]):
+            for category in self.categories(part, metadata=True):
+                findings.append({"commit": oid, "field": field, "category": category,
+                                 "fingerprint": hashlib.sha256((oid + "\0" + field).encode()).hexdigest()})
+        findings.extend(self.raw_header(oid, b"identity-time", match[3]))
+        return findings
+
+    def object(self, oid):
+        kind = git("cat-file", "-t", oid).strip()
+        if kind == b"commit":
+            return self.commit(oid)
+        if kind != b"tag":
+            raise Rejected("unsupported-publication-object")
+        if oid not in self.tags:
+            target, headers, message = tag_object(oid)
+            findings = []
+            for key, value in headers:
+                if key == b"tagger":
+                    findings.extend(self.identity(oid, value, "TAGGER_NAME", "TAGGER_EMAIL"))
+                else:
+                    findings.extend(self.raw_header(oid, key, value))
+            findings.extend({"commit": oid, "field": "TAG_MESSAGE", "line": line, "category": category}
+                            for line, category in self.content(message))
+            self.tags[oid] = findings
+        return self.tags[oid]
+
     def commit(self, oid):
         if oid in self.commits:
             return self.commits[oid]
         findings = []
-        raw = git("cat-file", "commit", oid)
-        if git("hash-object", "-t", "commit", "--stdin", input=raw).decode().strip() != oid:
-            raise Rejected("commit-object-mismatch")
-        values = git("show", "-s", "--format=%an%x00%ae%x00%cn%x00%ce%x00%B", oid).split(b"\0", 4)
-        if len(values) != 5:
-            raise Rejected("malformed-commit-metadata")
-        for field, value in zip(FIELDS, values[:4]):
-            for kind in self.categories(value, metadata=True):
-                findings.append({"commit": oid, "field": field, "category": kind,
-                                 "fingerprint": hashlib.sha256((oid + "\0" + field).encode()).hexdigest()})
-        for line, kind in self.content(values[4]):
+        headers, message = structured_object(oid, "commit")
+        counts = collections.Counter(key for key, value in headers)
+        if any(counts[key] != 1 for key in (b"tree", b"author", b"committer")):
+            raise Rejected("missing-or-duplicate-commit-header")
+        for key, value in headers:
+            if key in (b"author", b"committer"):
+                prefix = "AUTHOR" if key == b"author" else "COMMITTER"
+                findings.extend(self.identity(oid, value, prefix + "_NAME", prefix + "_EMAIL"))
+            else:
+                if key in (b"tree", b"parent") and not OID.fullmatch(value.decode("ascii")):
+                    raise Rejected("malformed-structural-commit-header")
+                findings.extend(self.raw_header(oid, key, value))
+        for line, kind in self.content(message):
             findings.append({"commit": oid, "field": "MESSAGE", "line": line, "category": kind})
         for record in git("ls-tree", "-r", "-z", oid).split(b"\0"):
             if not record:
@@ -224,10 +319,21 @@ class Scanner:
 def reachable(refs):
     if not refs:
         return set()
+    tags, roots = set(), []
     for ref in refs:
-        # A tag/ref pointing directly at a tree/blob must never evade history scanning.
-        git("rev-parse", "--verify", ref + "^{commit}")
-    return set(git("rev-list", "--stdin", input=("\n".join(refs) + "\n").encode()).decode().splitlines())
+        oid = git("rev-parse", "--verify", ref).decode().strip()
+        chain = set()
+        while git("cat-file", "-t", oid).strip() == b"tag":
+            if oid in chain or len(chain) >= MAX_TAG_DEPTH:
+                raise Rejected("tag-cycle-or-depth-limit")
+            chain.add(oid)
+            tags.add(oid)
+            oid, headers, message = tag_object(oid)
+        if git("cat-file", "-t", oid).strip() != b"commit":
+            raise Rejected("unsupported-publication-object")
+        roots.append(oid)
+    commits = git("rev-list", "--stdin", input=("\n".join(roots) + "\n").encode()).decode().splitlines()
+    return set(commits) | tags
 
 
 def run(mode="check"):
@@ -265,7 +371,7 @@ def run(mode="check"):
     blocking, inherited, host_findings = len(current), 0, 0
     for scope, commits in (("publish", published), ("host-only", host)):
         for oid in sorted(commits):
-            for finding in scanner.commit(oid):
+            for finding in scanner.object(oid):
                 accepted = (finding.get("field") in FIELDS and finding["category"] == "blocklist"
                             and (oid, finding.get("field")) in baseline)
                 if scope == "host-only":
@@ -281,8 +387,9 @@ def run(mode="check"):
     unresolved = blocking + inherited + host_findings
     emit(result="blocked" if blocking or (mode == "audit" and unresolved) else "publish-gate-passed",
          blocking=blocking, inherited_metadata=inherited, host_only_findings=host_findings,
-         all_history="unresolved" if unresolved else "no-findings", published_commits=len(published),
-         host_only_commits=len(host), mode=mode)
+         all_history="unresolved" if unresolved else "no-findings",
+         published_commits=len(published - scanner.tags.keys()), published_tags=len(published & scanner.tags.keys()),
+         host_only_commits=len(host - scanner.tags.keys()), host_only_tags=len(host & scanner.tags.keys()), mode=mode)
     return int(bool(blocking or (mode == "audit" and unresolved)))
 
 

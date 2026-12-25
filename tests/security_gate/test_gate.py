@@ -2,11 +2,14 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
+import importlib.util
 
 
 SOURCE = Path(__file__).resolve().parents[2]
@@ -61,9 +64,9 @@ class GateTests(unittest.TestCase):
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
 
-    def git(self, *args, env=None, ok=True):
+    def git(self, *args, env=None, ok=True, input=None):
         p = subprocess.run(["git", *args], cwd=self.root, env={**self.env, **(env or {})},
-                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                           input=input, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         if ok:
             self.assertEqual(p.returncode, 0, p.stderr.decode())
         return p
@@ -89,6 +92,159 @@ class GateTests(unittest.TestCase):
 
     def test_missing_trust_fails(self):
         self.assert_gate(1, trust={})
+
+    def test_whitespace_only_baseline_mutation_fails(self):
+        original = self.baseline.read_bytes()
+        self.baseline.write_bytes(original + b"\n")
+        self.assert_gate(1)
+        self.git("add", "scripts/security/metadata-baseline.json")
+        self.baseline.write_bytes(original)
+        self.assert_gate(1)
+
+    def raw_tag(self, target, name, message=b"clean", tagger=b"fixture <fixture.invalid>", kind=b"commit", literal=False):
+        raw = (b"object " + target.encode() + b"\ntype " + kind + b"\ntag " + name.encode()
+               + b"\ntagger " + tagger + b" 978307200 +0000\n\n" + message + b"\n")
+        args = ("--literally",) if literal else ()
+        return self.git("hash-object", "-t", "tag", "-w", "--stdin", *args, input=raw).stdout.decode().strip()
+
+    def test_annotated_tag_message_blocks_gate_and_guard(self):
+        remote = Path(self.tmp.name) / "remote.git"
+        self.git("init", "--bare", "-q", str(remote))
+        self.git("remote", "add", "target", str(remote))
+        trust = self.freeze()
+        self.git("tag", "-a", "blocked", "-m", "restricted-marker")
+        gate = self.run_gate(trust=trust)
+        p = self.push("target", "refs/tags/blocked:refs/tags/blocked", trust=trust)
+        received = self.git("--git-dir", str(remote), "for-each-ref").stdout
+        self.assertEqual((gate.returncode, p.returncode, bool(received)), (1, 1, False))
+        self.assertNotIn(b"restricted-marker", p.stdout + p.stderr)
+        self.assertEqual(self.git("--git-dir", str(remote), "for-each-ref").stdout, b"")
+
+    def test_clean_annotated_and_nested_tags_pass_gate_and_guard(self):
+        remote = Path(self.tmp.name) / "remote.git"
+        self.git("init", "--bare", "-q", str(remote))
+        self.git("remote", "add", "target", str(remote))
+        trust = self.freeze()
+        self.git("tag", "-a", "inner", "-m", "clean inner")
+        self.git("tag", "-a", "outer", "inner", "-m", "clean outer")
+        self.assert_gate(0, trust=trust)
+        p = self.push("target", "refs/tags/outer:refs/tags/outer", trust=trust)
+        self.assertEqual(p.returncode, 0, p.stdout.decode())
+        self.assertEqual(self.git("--git-dir", str(remote), "for-each-ref", "--format=%(refname)").stdout.strip(),
+                         b"refs/tags/outer")
+
+    def test_nested_tag_and_tagger_matches_block_without_values(self):
+        head = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        inner = self.raw_tag(head, "inner", tagger=b"restricted-marker <fixture.invalid>")
+        outer = self.raw_tag(inner, "outer", kind=b"tag")
+        self.git("update-ref", "refs/tags/outer", outer)
+        result = self.assert_gate(1)
+        self.assertIn(inner.encode(), result.stdout)
+
+    def test_tag_depth_limit_and_malformed_type_fail_closed(self):
+        target = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        kind = b"commit"
+        for i in range(65):
+            target = self.raw_tag(target, f"depth-{i}", kind=kind)
+            kind = b"tag"
+        self.git("update-ref", "refs/tags/deep", target)
+        result = self.assert_gate(1)
+        self.assertIn(b"tag-cycle-or-depth-limit", result.stdout)
+
+    def test_tag_cycle_detection_fails_closed(self):
+        spec = importlib.util.spec_from_file_location("reviewed_gate", GATE)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        oid = "a" * 40
+        def fake_git(*args, **kwargs):
+            return (oid + "\n").encode() if args[0] == "rev-parse" else b"tag\n"
+        with mock.patch.object(module, "git", side_effect=fake_git), mock.patch.object(
+                module, "tag_object", return_value=(oid, [], b"")):
+            with self.assertRaises(module.Rejected):
+                module.reachable(["refs/tags/cycle"])
+
+    def test_tag_object_size_limit_fails_closed(self):
+        head = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        oid = self.raw_tag(head, "oversized", message=b"x" * (8 * 1024 * 1024))
+        self.git("update-ref", "refs/tags/oversized", oid)
+        result = self.assert_gate(1)
+        self.assertIn(b"structured-object-size-limit", result.stdout)
+
+    def test_tag_wrong_target_type_and_malformed_identity_fail_closed(self):
+        head = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        for kind, tagger in ((b"tag", b"fixture <fixture.invalid>"), (b"commit", b"malformed")):
+            oid = self.raw_tag(head, "invalid", kind=kind, tagger=tagger, literal=True)
+            self.git("update-ref", "refs/tags/invalid", oid)
+            self.assert_gate(1)
+
+    def test_raw_tag_object_pre_push_rejected_receiver_unchanged(self):
+        remote = Path(self.tmp.name) / "remote.git"
+        self.git("init", "--bare", "-q", str(remote))
+        self.git("remote", "add", "target", str(remote))
+        trust = self.freeze()
+        head = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        oid = self.raw_tag(head, "hidden", message=b"restricted-marker")
+        self.git("update-ref", "refs/orca/hidden-tag", oid)
+        self.assert_gate(0, trust=trust)
+        hooks = Path(self.tmp.name) / "hooks"
+        hooks.mkdir(mode=0o700)
+        scanner = hooks / "security_gate.py"
+        scanner.write_bytes(GATE.read_bytes())
+        scanner.chmod(0o600)
+        hook = hooks / "pre-push"
+        hook.write_bytes((SOURCE / "scripts/security-hooks/pre-push").read_bytes())
+        hook.chmod(0o700)
+        result = self.git("-c", f"core.hooksPath={hooks}", "push", "target", oid + ":refs/tags/export",
+                          env={**trust, "TCS_REVIEWED_GATE": str(scanner)}, ok=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn(b"restricted-marker", result.stdout + result.stderr)
+        findings = [json.loads(line) for line in result.stdout.splitlines() if line.startswith(b"{")]
+        self.assertTrue(any(f.get("commit") == oid and f.get("field") == "TAG_MESSAGE"
+                            and f.get("scope") == "publish" and f.get("disposition") == "blocking"
+                            for f in findings))
+        self.assertEqual(self.git("--git-dir", str(remote), "for-each-ref").stdout, b"")
+
+    def crafted_commit(self, header, preserve_metadata=False):
+        head = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        raw = self.git("cat-file", "commit", head).stdout
+        headers, message = raw.split(b"\n\n", 1)
+        if not preserve_metadata:
+            headers = re.sub(rb"^(author|committer) .*?$",
+                             rb"\1 fixture <fixture.invalid> 978307200 +0000", headers, flags=re.M)
+        crafted = headers + b"\n" + header + b"\n\n" + message
+        oid = self.git("hash-object", "-t", "commit", "-w", "--stdin", input=crafted).stdout.decode().strip()
+        self.git("update-ref", "refs/heads/crafted", oid)
+        return oid
+
+    def test_nonstandard_commit_headers_cannot_hide_matches(self):
+        head = self.git("rev-parse", "HEAD").stdout.decode().strip().encode()
+        mergetag = (b"mergetag object " + head + b"\n type commit\n tag merged\n"
+                    b" tagger fixture <fixture.invalid> 978307200 +0000\n \n restricted-marker")
+        for header in (mergetag, b"gpgsig clean\n restricted-marker",
+                       b"custom restricted-marker", b"custom restricted-\n marker"):
+            with self.subTest(header_type=header.split(b" ")[0].decode()):
+                self.crafted_commit(header)
+                self.assert_gate(1)
+
+    def test_clean_raw_headers_pass_and_duplicate_author_fails_closed(self):
+        for header in (b"gpgsig clean\n clean signature", b"custom clean"):
+            self.crafted_commit(header)
+            self.assert_gate(0)
+        self.crafted_commit(b"author fixture <fixture.invalid> 978307200 +0000")
+        self.assert_gate(1)
+
+    def test_baseline_commit_headers_are_not_excepted(self):
+        oid = self.crafted_commit(b"custom restricted-marker", preserve_metadata=True)
+        data = json.loads(self.baseline.read_bytes())
+        old = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        for entry in data["entries"]:
+            if entry["commit"] == old:
+                entry["commit"] = oid
+        data["entries"].sort(key=lambda e: e["commit"])
+        self.baseline.write_text(json.dumps(data, sort_keys=True, separators=(",", ":")))
+        digest = hashlib.sha256(self.baseline.read_bytes()).hexdigest()
+        self.git("update-ref", "refs/remotes/origin/crafted", oid)
+        self.assert_gate(1, trust={"TCS_BOOTSTRAP_BASELINE_SHA256": digest})
 
     def test_modified_deleted_extra_and_duplicate_baseline_fail(self):
         original = self.baseline.read_bytes()
