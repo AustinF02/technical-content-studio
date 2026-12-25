@@ -1,0 +1,255 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "defaults": {
+      "$ref": "#/$defs/preferences"
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/preferences"
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/preferences"
+      }
+    },
+    "projects": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/preferences"
+      }
+    },
+    "samples": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "document",
+              "url"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "approved": {
+            "type": "boolean",
+            "const": true
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "content_type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "platform": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source_kind",
+          "source_ref",
+          "approved"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version"
+  ],
+  "$defs": {
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "content_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "tone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "first_person": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "experience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "editing_intensity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "structure": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "citations": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "formatting": {
+          "type": "object",
+          "properties": {
+            "heading_style": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "spacing": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "additionalProperties": false
+        },
+        "presentation": {
+          "type": "object",
+          "properties": {
+            "palette": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "design": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "density": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "reuse": {
+              "type": "string",
+              "enum": [
+                "current",
+                "default",
+                "ask"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "current_only",
+                "suggest",
+                "explicit"
+              ]
+            },
+            "candidate_threshold": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "approval_prompt_threshold": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          },
+          "additionalProperties": false
+        },
+        "required_expressions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "excluded_expressions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "protected_terms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
