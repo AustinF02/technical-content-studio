@@ -1,5 +1,18 @@
 # Scoped publication security prerequisite
 
+Material delta pending renewed independent review: account-number classification
+distinguishes interior decimal runs in exact 64-hex SHA256 values. Only explicitly
+typed `sha256`/`*_sha256` values and whole-line scalar digests qualify, with at
+least one hexadecimal letter. Near-length, untyped and ambiguous values retain
+the original account rule. Only numeric runs fully inside the recognized value
+are classified as digest bytes; every other account run and all credential and
+blocklist patterns still scan the original line. No path/content exception or
+baseline change is introduced. This is lexical classification, not proof that
+arbitrary bytes labelled SHA256 are authentic; concealed data remains a review
+risk. The prior trusted policy remains immutable until independent delta review
+and explicit selection of a new full policy SHA. No publication uses this delta
+before that selection.
+
 Owner item 78 approved ten mandatory conditions for this repository only. The
 exception accepts an independently classified set of nine already-public commits
 for inherited author/committer blocklist matches. It accepts no message, source,

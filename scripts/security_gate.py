@@ -20,6 +20,25 @@ DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 IDENTITY = re.compile(rb"([^\x00\r\n<>]*) <([^\x00\r\n<>]*)> (-?[0-9]+ [+-][0-9]{4})\Z")
 MAX_TAG_DEPTH = 64
 MAX_STRUCTURED_OBJECT_BYTES = 8 * 1024 * 1024
+SHA256_VALUE = rb'(?:"(?P<quoted>[a-f0-9]{64})"|(?P<bare>[a-f0-9]{64})(?![a-z0-9_]))'
+TYPED_SHA256 = re.compile(
+    rb'(?<![a-z0-9_])(?:"(?:[a-z][a-z0-9_]*_)?sha256"|(?:[a-z][a-z0-9_]*_)?sha256)\s*[:=]\s*'
+    + SHA256_VALUE, re.I)
+SCALAR_SHA256 = re.compile(rb'\A\s*' + SHA256_VALUE + rb'\s*,?\s*\Z', re.I)
+
+
+def account_runs(value):
+    """Classify decimal runs without treating the interior of a typed digest as an account."""
+    spans = []
+    for pattern in (TYPED_SHA256, SCALAR_SHA256):
+        for match in pattern.finditer(value):
+            group = "quoted" if match.group("quoted") is not None else "bare"
+            # An all-decimal value is ambiguous, even when labelled as a digest.
+            if re.search(rb"[a-f]", match.group(group), re.I):
+                spans.append(match.span(group))
+    for match in re.finditer(rb"[0-9]+", value):
+        if not any(start <= match.start() and match.end() <= end for start, end in spans):
+            yield match.group()
 PATTERNS = (
     ("access-key", re.compile(rb"(?:AKIA|ASIA)[A-Z0-9]{16}", re.I)),
     ("credential", re.compile(rb'''(?:aws_secret_access_key|secret_key|api_key|token|password)["']?\s*[:=]\s*["']?[!#-&(-~]{16,}''', re.I)),
@@ -195,7 +214,7 @@ class Scanner:
         if any(word in value.lower() for word in self.words):
             hits.append("blocklist")
         if any(len(n) == 12 and n not in (b"123456789012", b"000000000000")
-               for n in re.findall(rb"[0-9]+", value)):
+               for n in account_runs(value)):
             hits.append("account")
         return hits
 

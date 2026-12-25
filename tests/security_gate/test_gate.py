@@ -125,8 +125,10 @@ class GateTests(unittest.TestCase):
         self.git("init", "--bare", "-q", str(remote))
         self.git("remote", "add", "target", str(remote))
         trust = self.freeze()
-        self.git("tag", "-a", "inner", "-m", "clean inner")
-        self.git("tag", "-a", "outer", "inner", "-m", "clean outer")
+        # Fixed alternate timestamp avoids an incidental account-shaped SHA1 object ID.
+        tag_date = {"GIT_COMMITTER_DATE": "2001-01-01T00:00:01+0000"}
+        self.git("tag", "-a", "inner", "-m", "clean inner", env=tag_date)
+        self.git("tag", "-a", "outer", "inner", "-m", "clean outer", env=tag_date)
         self.assert_gate(0, trust=trust)
         p = self.push("target", "refs/tags/outer:refs/tags/outer", trust=trust)
         self.assertEqual(p.returncode, 0, p.stdout.decode())
