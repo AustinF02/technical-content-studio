@@ -1,0 +1,726 @@
+{
+  "catalog_version": 1,
+  "description": "Instructional question catalog; not an executable planner or author profile.",
+  "questions": [
+    {
+      "id": "Q1",
+      "title": "Writing tone / 文体",
+      "en": {
+        "prompt": "What writing tone do you prefer?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Professional and objective."
+          },
+          {
+            "id": "B",
+            "text": "Conversational and experience-driven."
+          },
+          {
+            "id": "C",
+            "text": "Match my existing writing samples."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "文体はどうしますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "専門的で客観的。"
+          },
+          {
+            "id": "B",
+            "text": "会話調で体験を重視。"
+          },
+          {
+            "id": "C",
+            "text": "既存の文例に合わせる。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q2",
+      "title": "Personal experience / 体験",
+      "en": {
+        "prompt": "How should personal experience feature?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Experience-first."
+          },
+          {
+            "id": "B",
+            "text": "Balanced personal and technical explanation."
+          },
+          {
+            "id": "C",
+            "text": "Technical-first."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "個人の体験をどの程度前面に出しますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "体験を先に。"
+          },
+          {
+            "id": "B",
+            "text": "個人の体験と技術説明をバランスよく。"
+          },
+          {
+            "id": "C",
+            "text": "技術説明を先に。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q3",
+      "title": "First-person style / 一人称",
+      "en": {
+        "prompt": "What first-person style do you prefer?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "I"
+          },
+          {
+            "id": "B",
+            "text": "We, only when genuinely appropriate."
+          },
+          {
+            "id": "C",
+            "text": "Neutral or minimal first-person expressions."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "一人称はどうしますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "私"
+          },
+          {
+            "id": "B",
+            "text": "僕"
+          },
+          {
+            "id": "C",
+            "text": "一人称の表現を最小限にする。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q4",
+      "title": "Primary audience / 主な読者",
+      "en": {
+        "prompt": "Who is the primary audience?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Beginners."
+          },
+          {
+            "id": "B",
+            "text": "Practicing engineers."
+          },
+          {
+            "id": "C",
+            "text": "Experienced professionals and architects."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "主な読者は誰ですか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "初学者。"
+          },
+          {
+            "id": "B",
+            "text": "実務に携わるエンジニア。"
+          },
+          {
+            "id": "C",
+            "text": "経験豊富な専門家・アーキテクト。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q5",
+      "title": "Editing intensity / 編集の強さ",
+      "en": {
+        "prompt": "How much editing would you like?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Light proofreading."
+          },
+          {
+            "id": "B",
+            "text": "Balanced editing."
+          },
+          {
+            "id": "C",
+            "text": "Comprehensive restructuring."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "編集の強さはどうしますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "軽い校正。"
+          },
+          {
+            "id": "B",
+            "text": "バランスの取れた編集。"
+          },
+          {
+            "id": "C",
+            "text": "構成からの全面的な編集。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q6",
+      "title": "Article structure / 記事構成",
+      "en": {
+        "prompt": "What article structure do you prefer?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Story-driven."
+          },
+          {
+            "id": "B",
+            "text": "Overview, details and takeaways."
+          },
+          {
+            "id": "C",
+            "text": "Step-by-step tutorial."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "記事構成はどうしますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "ストーリーを軸に。"
+          },
+          {
+            "id": "B",
+            "text": "全体像・詳細・持ち帰る知見。"
+          },
+          {
+            "id": "C",
+            "text": "手順に沿ったチュートリアル。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q7",
+      "title": "Emoji usage / 絵文字",
+      "en": {
+        "prompt": "How should emojis be used?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Avoid unless explicitly requested."
+          },
+          {
+            "id": "B",
+            "text": "Use sparingly."
+          },
+          {
+            "id": "C",
+            "text": "Adapt to the publishing platform."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "絵文字はどう使いますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "明示的な依頼がない限り使わない。"
+          },
+          {
+            "id": "B",
+            "text": "控えめに使う。"
+          },
+          {
+            "id": "C",
+            "text": "掲載媒体に合わせる。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q8",
+      "title": "Reference presentation / 参考資料の配置",
+      "en": {
+        "prompt": "How should references be presented?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Inline references."
+          },
+          {
+            "id": "B",
+            "text": "Consolidated reference section."
+          },
+          {
+            "id": "C",
+            "text": "Both inline and consolidated references."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "参考資料はどこに置きますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "本文内のリンク。"
+          },
+          {
+            "id": "B",
+            "text": "末尾にまとめた参考資料。"
+          },
+          {
+            "id": "C",
+            "text": "本文内と末尾の両方。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q9",
+      "title": "Publishing platform / 掲載媒体",
+      "en": {
+        "prompt": "Where will this be published?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Hatena Blog."
+          },
+          {
+            "id": "B",
+            "text": "Qiita."
+          },
+          {
+            "id": "C",
+            "text": "Medium."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "掲載媒体はどこですか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "はてなブログ。"
+          },
+          {
+            "id": "B",
+            "text": "Qiita。"
+          },
+          {
+            "id": "C",
+            "text": "Medium。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "Q10",
+      "title": "Future correction handling / 今後の訂正",
+      "en": {
+        "prompt": "How should future corrections be handled?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Apply corrections only to the current request."
+          },
+          {
+            "id": "B",
+            "text": "Suggest recurring preferences for approval."
+          },
+          {
+            "id": "C",
+            "text": "Remember explicitly stated future preferences where supported and authorized."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "今後の訂正はどう扱いますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "訂正は今回の依頼だけに適用。"
+          },
+          {
+            "id": "B",
+            "text": "繰り返す好みを承認候補として提案。"
+          },
+          {
+            "id": "C",
+            "text": "対応環境で許可がある場合、明示された将来の好みを記憶。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "P1",
+      "title": "Color palette / 配色",
+      "en": {
+        "prompt": "What color palette should this presentation use?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Corporate blue."
+          },
+          {
+            "id": "B",
+            "text": "Muted or Morandi-inspired colors."
+          },
+          {
+            "id": "C",
+            "text": "Choose automatically based on the topic."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "この資料の配色はどうしますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "コーポレートブルー。"
+          },
+          {
+            "id": "B",
+            "text": "落ち着いた色・モランディ調。"
+          },
+          {
+            "id": "C",
+            "text": "テーマに合わせておまかせ。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "P2",
+      "title": "Presentation design / デザイン",
+      "en": {
+        "prompt": "What presentation design do you prefer?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Academic and evidence-driven."
+          },
+          {
+            "id": "B",
+            "text": "Business and executive."
+          },
+          {
+            "id": "C",
+            "text": "Conference and storytelling."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "資料のデザインはどうしますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "学術的で根拠を重視。"
+          },
+          {
+            "id": "B",
+            "text": "ビジネス・経営層向け。"
+          },
+          {
+            "id": "C",
+            "text": "カンファレンス・ストーリーテリング。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "P3",
+      "title": "Slide information density / 情報量",
+      "en": {
+        "prompt": "How much information should each slide contain?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Minimal."
+          },
+          {
+            "id": "B",
+            "text": "Balanced."
+          },
+          {
+            "id": "C",
+            "text": "Detailed."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "各スライドの情報量はどうしますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "最小限。"
+          },
+          {
+            "id": "B",
+            "text": "バランスよく。"
+          },
+          {
+            "id": "C",
+            "text": "詳しく。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "P4",
+      "title": "Preference reuse / 再利用",
+      "en": {
+        "prompt": "How should presentation preferences be reused?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Current presentation only."
+          },
+          {
+            "id": "B",
+            "text": "Remember as my default."
+          },
+          {
+            "id": "C",
+            "text": "Ask for each new presentation."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "資料の設定をどう再利用しますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "今回の資料だけ。"
+          },
+          {
+            "id": "B",
+            "text": "自分の既定値として記憶。"
+          },
+          {
+            "id": "C",
+            "text": "新しい資料ごとに確認。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "V1",
+      "title": "Writing sample source / 文例の提供",
+      "en": {
+        "prompt": "How would you like to provide writing samples?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Public article URL."
+          },
+          {
+            "id": "B",
+            "text": "Document or pasted text."
+          },
+          {
+            "id": "C",
+            "text": "Authorized existing writing examples."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "文例をどのように提供しますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "公開記事のURL。"
+          },
+          {
+            "id": "B",
+            "text": "文書または貼り付けた文章。"
+          },
+          {
+            "id": "C",
+            "text": "取得を許可した既存の文例。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "V2",
+      "title": "Voice approval / 文体の承認",
+      "en": {
+        "prompt": "Does this reflect your writing style?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Save these preferences."
+          },
+          {
+            "id": "B",
+            "text": "Adjust individual preferences."
+          },
+          {
+            "id": "C",
+            "text": "Use for this request only."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "この内容はご自身の文体を表していますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "この設定を保存。"
+          },
+          {
+            "id": "B",
+            "text": "個別の設定を調整。"
+          },
+          {
+            "id": "C",
+            "text": "今回の依頼だけに使用。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "V3",
+      "title": "Existing source approval / 既存資料の取得許可",
+      "en": {
+        "prompt": "May I retrieve the named writing examples within the stated scope?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Retrieve only the named examples."
+          },
+          {
+            "id": "B",
+            "text": "I will supply text or documents instead."
+          },
+          {
+            "id": "C",
+            "text": "Continue without retrieving examples."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "指定された範囲で、名前を挙げた文例を取得してよいですか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "名前を挙げた文例だけを取得。"
+          },
+          {
+            "id": "B",
+            "text": "代わりに文章や文書を提供する。"
+          },
+          {
+            "id": "C",
+            "text": "文例を取得せずに進める。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    },
+    {
+      "id": "M1",
+      "title": "Candidate approval / 設定候補の承認",
+      "en": {
+        "prompt": "How should this proposed preference be handled?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Approve this preference for the stated future scope."
+          },
+          {
+            "id": "B",
+            "text": "Edit its value or scope."
+          },
+          {
+            "id": "C",
+            "text": "Reject this suggestion."
+          }
+        ],
+        "custom_response": "You can also type a custom answer."
+      },
+      "ja": {
+        "prompt": "提案した設定をどう扱いますか？",
+        "choices": [
+          {
+            "id": "A",
+            "text": "示された将来の範囲で承認。"
+          },
+          {
+            "id": "B",
+            "text": "値または範囲を編集。"
+          },
+          {
+            "id": "C",
+            "text": "この提案を拒否。"
+          }
+        ],
+        "custom_response": "自由記述でも回答できます。"
+      }
+    }
+  ]
+}
