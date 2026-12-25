@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "evaluation_status": "POST-FIX REGRESSION ACCEPTED FOR IDENTIFIED SNAPSHOT; INTEGRATION/FINAL REVIEW AND COMMITS STILL GATED",
+  "authoritative_brief_sha256": "9a6b3b9af91df6428d082cdd8771bb97f60081eb2dc87e12d6038d73b81aa2f3",
+  "counts": {
+    "article": {
+      "PASS": 55,
+      "FAIL": 0,
+      "UNVERIFIED": 0
+    },
+    "preference_contract": {
+      "PASS": 44,
+      "FAIL": 0,
+      "UNVERIFIED": 0
+    },
+    "onboarding_catalog_shape": {
+      "PASS": 36,
+      "FAIL": 0,
+      "UNVERIFIED": 0
+    },
+    "post_fix_boundary": {
+      "PASS": 7,
+      "FAIL": 0,
+      "UNVERIFIED": 0
+    },
+    "semantic_manual": {
+      "UNEXECUTED": 18
+    },
+    "onboarding_host_behavior": {
+      "UNVERIFIED": 25
+    }
+  },
+  "interpretation": "Automated case PASS means expected validator/API behavior, including intentionally expected FAIL/WARN/UNVERIFIED, not that every supplied article is valid. Catalog checks prove only shape. Semantic cases are not counted as automated passes.",
+  "findings": [
+    {
+      "id": "EVAL-001",
+      "severity": "MEDIUM",
+      "category": "false validation PASS for declared unsupported Markdown",
+      "status": "RESOLVED FOR VERIFIED POST-FIX SNAPSHOT; ORIGINAL EXPECTATION UNCHANGED",
+      "fixture": "article_cases.json:unsupported-nested-fence",
+      "minimal_request": {
+        "original": "- sample\n  ```text\n  x\n  ```\n",
+        "revised": "- sample\n  ```text\n  x\n  ```\n",
+        "config": {
+          "schema_version": 1
+        }
+      },
+      "expected": {
+        "status": "UNVERIFIED",
+        "exit": 3
+      },
+      "actual": {
+        "status": "PASS",
+        "exit": 0
+      },
+      "basis": "Brief §11 requires malformed/unsupported syntax handled explicitly and required unavailable checks exit 3; staged quality-gate.md explicitly excludes container-nested fences.",
+      "source_sha256": "beea8455aaabd1688431612a9dbb5209ad8c4d71e6fea437878e1e7c898d1851",
+      "reproduction": "Invoke quality validate_revision.py --stdin --format json with minimal_request JSON as standard input; or run run_evaluation.py against identified snapshots and inspect this case.",
+      "impact": "A required deterministic gate claims supported verification for a parser subset it documents as unsupported. No data exposure or code execution observed.",
+      "next_step": "Integrate identified implementation and unchanged regression fixture, then rerun against integrated head; final independent security review remains separate.",
+      "pre_fix_status": "OPEN; reported privately to implementation lead",
+      "post_fix_actual": {
+        "status": "UNVERIFIED",
+        "exit": 3,
+        "checks": {
+          "code": "UNVERIFIED",
+          "links": "UNVERIFIED",
+          "length": "UNVERIFIED"
+        }
+      },
+      "post_fix_source_sha256": "adfb1d5b4e1dff32cf32dfd64a29084b48b31c75cfab3dee43f8a04ade462f52"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python3 -B tests/evaluation/run_evaluation.py --foundation-root /path/to/pipefish --quality-root /path/to/gulper --onboarding-root /path/to/mola",
+      "exit": 1,
+      "result": "54/55 article assertions met, 44/44 preference assertions met, 36/36 catalog assertions met; all selected source hashes unchanged during run."
+    },
+    {
+      "command": "Default-root harness invocation via runpy with stdout capture",
+      "exit": 3,
+      "result": "Integrated implementation is absent here: 55 article, 44 preference and 32 required catalog checks report UNVERIFIED, zero false PASS; 13 source files unavailable."
+    },
+    {
+      "command": "scripts/check.sh after git add -- tests/evaluation",
+      "exit": 1,
+      "result": "Blocked: .blocklist missing. No blocklist created, no bypass, no commit attempted."
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit": 0,
+      "result": "No staged whitespace errors."
+    },
+    {
+      "command": "stdlib JSON parsing, Python AST parse, and bounded credential/private-key/email pattern scan",
+      "exit": 0,
+      "result": "Seven JSON assets parsed; Python AST valid; zero matches. This additional scan does not replace the blocked repository gate."
+    },
+    {
+      "command": "shasum -a 256 <quality-root>/skills/technical-blog-editor/scripts/validate_revision.py",
+      "result": "Matched assigned SHA256 adfb1d5b4e1dff32cf32dfd64a29084b48b31c75cfab3dee43f8a04ade462f52 before evaluation.",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B tests/evaluation/run_evaluation.py --foundation-root <foundation-root> --quality-root <quality-root> --onboarding-root <onboarding-root>",
+      "root_mapping": {
+        "foundation_root": "sibling pipefish worktree",
+        "quality_root": "sibling gulper worktree",
+        "onboarding_root": "sibling mola worktree"
+      },
+      "exit": 0,
+      "result": "Executed once with original 135 automated expectations: 55 article + 44 preference + 36 catalog cases PASS, zero FAIL or UNVERIFIED. Only results snapshot replaced; original fixture/expected data untouched.",
+      "reproducible_from_evaluation_worktree": "python3 -B tests/evaluation/run_evaluation.py --foundation-root ../pipefish --quality-root ../gulper --onboarding-root ../mola"
+    },
+    {
+      "command": "python3 -B tests/evaluation/run_evaluation.py --post-fix-probes --foundation-root <foundation-root> --quality-root <quality-root> --onboarding-root <onboarding-root>",
+      "exit": 0,
+      "result": "One original regression plus six independent list/nesting/blank-line/dedent probes PASS; five fresh known CLI processes all PASS with byte-identical stdout and no stderr.",
+      "reproducible_from_evaluation_worktree": "python3 -B tests/evaluation/run_evaluation.py --post-fix-probes --foundation-root ../pipefish --quality-root ../gulper --onboarding-root ../mola"
+    }
+  ],
+  "performance": {
+    "full_suite_post_fix_in_process_max_ms": 2.098,
+    "fresh_process": {
+      "all_expected_pass": true,
+      "all_under_one_second": true,
+      "article_codepoints": 3495,
+      "article_utf8_bytes": 3495,
+      "command": [
+        "python3",
+        "-B",
+        "<quality-root>/skills/technical-blog-editor/scripts/validate_revision.py",
+        "--stdin",
+        "--format",
+        "json"
+      ],
+      "deterministic_stdout": true,
+      "effects_limit": "Fresh child processes are not instrumented by the in-process guards or an OS network sandbox; no article files are created.",
+      "max_ms": 41.048,
+      "mean_ms": 40.109,
+      "min_ms": 39.126,
+      "request_sha256": "fa203423bb3e9b0b2dd2f790cd6b6f3165ee75499aad0498f8a6f202100a8bb9",
+      "request_unchanged": true,
+      "runs": [
+        {
+          "elapsed_ms": 40.386,
+          "exit": 0,
+          "run": 1,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 39.612,
+          "exit": 0,
+          "run": 2,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 39.126,
+          "exit": 0,
+          "run": 3,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 41.048,
+          "exit": 0,
+          "run": 4,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 40.374,
+          "exit": 0,
+          "run": 5,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        }
+      ],
+      "scope": "Five sequential fresh local Python CLI processes including startup and pipe I/O; synthetic ordinary article only."
+    },
+    "pre_fix_measurements": "Preserved only as historical evidence in pre_fix_performance; not used for post-fix acceptance."
+  },
+  "integrity": {
+    "selected_source_fingerprints_unchanged": true,
+    "guarded_network_or_process_attempts": 0,
+    "articles_created_on_disk": 0,
+    "private_or_real_data_used": false,
+    "new_dependencies_installed": false,
+    "implementation_source_edits": false,
+    "limitations": "Selected source hashes and listed stdlib guards are not a complete OS audit."
+  },
+  "commit_prerequisites": {
+    "effective_author_name_configured": true,
+    "effective_author_email_configured": true,
+    "verification_commands": [
+      "git config --get user.name >/dev/null",
+      "git config --get user.email >/dev/null",
+      "test -r .blocklist"
+    ],
+    "verification_exits": [
+      0,
+      0,
+      0
+    ],
+    "raw_identity_or_blocklist_content_recorded": false,
+    "blocklist": "Readable and provisioned by policy owner; evaluator did not create or modify it.",
+    "commit": "NOT ATTEMPTED; coordinator explicitly keeps feature commits gated pending security history policy implementation/review.",
+    "repository_check": "Not rerun during this follow-up: policy implementation/review remains gated; prior missing-blocklist result is historical.",
+    "draft_pr": "NOT CREATED",
+    "push": "NOT ATTEMPTED"
+  },
+  "handoff": "Eight evaluation assets remain staged. Identified fix satisfies original 135 checks plus seven explicit boundary probes; all 18 semantic and 25 native-host behavior scenarios remain unexecuted/unverified. Integration, actual host/semantic assessment, final security review and commit authorization are separate.",
+  "pre_fix_counts": {
+    "article": {
+      "PASS": 54,
+      "FAIL": 1,
+      "UNVERIFIED": 0
+    },
+    "preference_contract": {
+      "PASS": 44,
+      "FAIL": 0,
+      "UNVERIFIED": 0
+    },
+    "onboarding_catalog_shape": {
+      "PASS": 36,
+      "FAIL": 0,
+      "UNVERIFIED": 0
+    },
+    "semantic_manual": {
+      "UNEXECUTED": 18
+    },
+    "onboarding_host_behavior": {
+      "UNVERIFIED": 25
+    }
+  },
+  "post_fix_evaluation": {
+    "boundary_cases": [
+      {
+        "basis": "Brief §11 and §13: independent synthetic protection/validation example.",
+        "config": {
+          "schema_version": 1
+        },
+        "expected": {
+          "checks": {},
+          "exit": 3,
+          "status": "UNVERIFIED"
+        },
+        "id": "unsupported-nested-fence",
+        "original": "- sample\n  ```text\n  x\n  ```\n",
+        "revised": "- sample\n  ```text\n  x\n  ```\n"
+      },
+      {
+        "config": {
+          "schema_version": 1
+        },
+        "expected": {
+          "checks": {},
+          "exit": 3,
+          "status": "UNVERIFIED"
+        },
+        "id": "nested-list-blankline",
+        "original": "- sample\n\n  ```text\n  x\n  ```\n",
+        "revised": "- sample\n\n  ```text\n  x\n  ```\n"
+      },
+      {
+        "config": {
+          "schema_version": 1
+        },
+        "expected": {
+          "checks": {},
+          "exit": 3,
+          "status": "UNVERIFIED"
+        },
+        "id": "nested-list-tilde",
+        "original": "- sample\n  ~~~text\n  x\n  ~~~\n",
+        "revised": "- sample\n  ~~~text\n  x\n  ~~~\n"
+      },
+      {
+        "config": {
+          "schema_version": 1
+        },
+        "expected": {
+          "checks": {},
+          "exit": 3,
+          "status": "UNVERIFIED"
+        },
+        "id": "ordered-list-nested",
+        "original": "1. sample\n   ```text\n   x\n   ```\n",
+        "revised": "1. sample\n   ```text\n   x\n   ```\n"
+      },
+      {
+        "config": {
+          "schema_version": 1
+        },
+        "expected": {
+          "checks": {},
+          "exit": 0,
+          "status": "PASS"
+        },
+        "id": "dedented-backtick-fence",
+        "original": "- sample\n\n```text\nx\n```\n",
+        "revised": "- sample\n\n```text\nx\n```\n"
+      },
+      {
+        "config": {
+          "schema_version": 1
+        },
+        "expected": {
+          "checks": {},
+          "exit": 0,
+          "status": "PASS"
+        },
+        "id": "dedented-paragraph-reset",
+        "original": "- sample\n\nParagraph outside the list.\n\n  ```text\n  x\n  ```\n",
+        "revised": "- sample\n\nParagraph outside the list.\n\n  ```text\n  x\n  ```\n"
+      },
+      {
+        "config": {
+          "schema_version": 1
+        },
+        "expected": {
+          "checks": {},
+          "exit": 0,
+          "status": "PASS"
+        },
+        "id": "dedented-tilde-fence",
+        "original": "- sample\n\nParagraph outside.\n\n~~~text\nx\n~~~\n",
+        "revised": "- sample\n\nParagraph outside.\n\n~~~text\nx\n~~~\n"
+      }
+    ],
+    "boundary_counts": {
+      "FAIL": 0,
+      "PASS": 7,
+      "UNVERIFIED": 0
+    },
+    "boundary_guarded_effect_attempts": 0,
+    "boundary_results": [
+      {
+        "actual_status": "UNVERIFIED",
+        "deterministic": true,
+        "duration_ms": 1.478,
+        "exit": 3,
+        "group": "post_fix_boundary",
+        "id": "unsupported-nested-fence",
+        "input_unchanged": true,
+        "outcome": "PASS"
+      },
+      {
+        "actual_status": "UNVERIFIED",
+        "deterministic": true,
+        "duration_ms": 0.791,
+        "exit": 3,
+        "group": "post_fix_boundary",
+        "id": "nested-list-blankline",
+        "input_unchanged": true,
+        "outcome": "PASS"
+      },
+      {
+        "actual_status": "UNVERIFIED",
+        "deterministic": true,
+        "duration_ms": 0.793,
+        "exit": 3,
+        "group": "post_fix_boundary",
+        "id": "nested-list-tilde",
+        "input_unchanged": true,
+        "outcome": "PASS"
+      },
+      {
+        "actual_status": "UNVERIFIED",
+        "deterministic": true,
+        "duration_ms": 0.719,
+        "exit": 3,
+        "group": "post_fix_boundary",
+        "id": "ordered-list-nested",
+        "input_unchanged": true,
+        "outcome": "PASS"
+      },
+      {
+        "actual_status": "PASS",
+        "deterministic": true,
+        "duration_ms": 1.26,
+        "exit": 0,
+        "group": "post_fix_boundary",
+        "id": "dedented-backtick-fence",
+        "input_unchanged": true,
+        "outcome": "PASS"
+      },
+      {
+        "actual_status": "PASS",
+        "deterministic": true,
+        "duration_ms": 1.06,
+        "exit": 0,
+        "group": "post_fix_boundary",
+        "id": "dedented-paragraph-reset",
+        "input_unchanged": true,
+        "outcome": "PASS"
+      },
+      {
+        "actual_status": "PASS",
+        "deterministic": true,
+        "duration_ms": 1.096,
+        "exit": 0,
+        "group": "post_fix_boundary",
+        "id": "dedented-tilde-fence",
+        "input_unchanged": true,
+        "outcome": "PASS"
+      }
+    ],
+    "fresh_process_performance": {
+      "all_expected_pass": true,
+      "all_under_one_second": true,
+      "article_codepoints": 3495,
+      "article_utf8_bytes": 3495,
+      "command": [
+        "python3",
+        "-B",
+        "<quality-root>/skills/technical-blog-editor/scripts/validate_revision.py",
+        "--stdin",
+        "--format",
+        "json"
+      ],
+      "deterministic_stdout": true,
+      "effects_limit": "Fresh child processes are not instrumented by the in-process guards or an OS network sandbox; no article files are created.",
+      "max_ms": 41.048,
+      "mean_ms": 40.109,
+      "min_ms": 39.126,
+      "request_sha256": "fa203423bb3e9b0b2dd2f790cd6b6f3165ee75499aad0498f8a6f202100a8bb9",
+      "request_unchanged": true,
+      "runs": [
+        {
+          "elapsed_ms": 40.386,
+          "exit": 0,
+          "run": 1,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 39.612,
+          "exit": 0,
+          "run": 2,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 39.126,
+          "exit": 0,
+          "run": 3,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 41.048,
+          "exit": 0,
+          "run": 4,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        },
+        {
+          "elapsed_ms": 40.374,
+          "exit": 0,
+          "run": 5,
+          "status": "PASS",
+          "stderr_empty": true,
+          "stdout_sha256": "b5cff82ce255e0354dadf665d065d6b9864e5cd9f7d16fdb1566f2ce96a2049e"
+        }
+      ],
+      "scope": "Five sequential fresh local Python CLI processes including startup and pipe I/O; synthetic ordinary article only."
+    },
+    "onboarding_host_behavior": {
+      "cases": 25,
+      "host_invocations": 0,
+      "status": "UNVERIFIED"
+    },
+    "original_fixture_sha256": "c33aed5a4ce90343d78ad9435a27cdc520247da3c513fda408e512c5938f618b",
+    "original_fixture_unchanged": true,
+    "quality_source_sha256": "adfb1d5b4e1dff32cf32dfd64a29084b48b31c75cfab3dee43f8a04ade462f52",
+    "schema_version": 1,
+    "semantic_manual": {
+      "assessed": 0,
+      "cases": 18,
+      "status": "SEMANTIC MANUAL UNEXECUTED"
+    },
+    "source_fingerprints_unchanged": true,
+    "source_sha256": {
+      "foundation:skills/aws-technical-content-studio/schemas/article-brief.schema.json": "26dff6041eb071a30ffe0b4f7f5b3c93ad98ccf3574a8b92ed1cd02e3fbc7fca",
+      "foundation:skills/aws-technical-content-studio/schemas/author-profile.schema.json": "3fbb7519723d31d00d758cfa620e23465801a3d6886d192ea6ad0bc85ecbe6be",
+      "foundation:skills/aws-technical-content-studio/schemas/editorial-memory.schema.json": "d5e799be563a72bba47043926c9f3cc41a0a67cb566aac5953cf3c43c5296d34",
+      "foundation:skills/aws-technical-content-studio/scripts/personalization.py": "c25a9968f442a8c716eae1f96fb9e139111cd1fbaf123982de09c9a05e75ad5a",
+      "foundation:skills/aws-technical-content-studio/scripts/resolve_preferences.py": "6208829be67871b8b1ad0e9a7de3993b87a996af231bef980b98d806e7e508a1",
+      "foundation:skills/aws-technical-content-studio/scripts/validate_profile.py": "f38db6caee8ef69edbb991ff9631ad588facf93acca5aeea61cd22f26ef6138e",
+      "foundation:tests/personalization/CONTRACT.md": "a873d3bd33c63d4582c30fab27e9252628fae1b5739658a747aa8581aeff4c94",
+      "onboarding:skills/aws-technical-content-studio/examples/onboarding-questions.json": "2022cbab21f2edd292622f2357ec3766ae1923396dffb3b9f75817d52ad2bd56",
+      "onboarding:skills/aws-technical-content-studio/references/onboarding.md": "35df66fc8d066f063f9d6f92b09ceb2b5e5eb346f6ea618557ede88fcefa908b",
+      "quality:skills/technical-blog-editor/references/quality-gate.md": "90271a5d45c5ef09cd5ec0395b0e1187a7e05d9fb63e89259e41032deb7fdcf3",
+      "quality:skills/technical-blog-editor/schemas/revision-config.schema.json": "bf3f436c210f816363d702de61a0617c90103e9307ccfca14670c15856580387",
+      "quality:skills/technical-blog-editor/schemas/validation-result.schema.json": "4504339ccfa20e196c791423f27183c7cc1010e65d29b58a5dd90f95a49f29b0",
+      "quality:skills/technical-blog-editor/scripts/validate_revision.py": "adfb1d5b4e1dff32cf32dfd64a29084b48b31c75cfab3dee43f8a04ade462f52"
+    }
+  },
+  "pre_fix_performance": {
+    "max_article_ms_including_two_cli_calls_and_success_stdin_parity": 2.462,
+    "all_under_one_second": true,
+    "scope": "Measured local synthetic inputs only; not process startup or full host workflow."
+  }
+}

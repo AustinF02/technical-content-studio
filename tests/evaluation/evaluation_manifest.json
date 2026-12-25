@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "EVALUATION GROUNDWORK; INTEGRATION AND FINAL SECURITY REVIEW PENDING",
+  "scope": "Only tests/evaluation; independent synthetic regression assets. No implementation rules or dependencies altered.",
+  "non_goals": [
+    "No primary SKILL/README/manifests/security/blocklist edits",
+    "No author profile, real biography, private history, production, publication or external API",
+    "No claim of host execution, author voice satisfaction or factual correctness"
+  ],
+  "files": {
+    "article_cases.json": "55 actual original/revised text pairs with machine-readable expected statuses, check IDs and exit codes.",
+    "preference_cases.json": "44 independently designed API/CLI contract scenarios.",
+    "semantic_cases.json": "18 reproducible prompts, negative cases, common rubric, all SEMANTIC MANUAL UNEXECUTED.",
+    "onboarding_behavior_cases.json": "25 real-host behavior prompts; UNVERIFIED without host invocation.",
+    "run_evaluation.py": "stdlib read-only snapshot loader, known entrypoints only; optional explicitly authorized private JSON storage tests in disposable temp directories. --post-fix-probes adds six list-boundary cases, repeats the original regression, and measures five sequential fresh known validator CLI processes with article/config supplied only as stdin data.",
+    "results.snapshot.json": "Measured snapshot results and nonprivate source SHA256 identifiers; evidence for these exact sources only."
+  },
+  "integration": {
+    "default_command": "python3 -B tests/evaluation/run_evaluation.py",
+    "environment": "TCS_IMPLEMENTATION_ROOT selects a trusted implementation repository; defaults to this repository.",
+    "snapshot_command": "python3 -B tests/evaluation/run_evaluation.py --foundation-root /path/to/pipefish --quality-root /path/to/gulper --onboarding-root /path/to/mola",
+    "root_flags": "--implementation-root applies to all components, with optional --foundation-root/--quality-root/--onboarding-root read-only overrides. Supply only trusted implementation roots, never imported article/profile paths.",
+    "result": "JSON is written only to stdout. Run and retain evidence in an authorized destination. Harness exit 0=all automated assertions satisfied, 1=assertion/implementation failures, 3=required implementation missing or unstable. Harness exit is distinct from validator expected exits 0/1/2/3.",
+    "missing_implementation": "Missing modules, schemas or catalog checks report UNVERIFIED; a moving source fingerprint invalidates all results. The source set need not be committed to be fingerprinted.",
+    "merge": "Integrate tests/evaluation only; rerun against integrated repository and actual CI head. Do not copy implementation from snapshot worktrees.",
+    "commit_gate": "No commit or draft PR until security history policy implementation and independent review gates are cleared. Effective identity and readable blocklist are now provisioned by the policy owner; verify effective git config --get without logging raw values. Evaluator never creates a blocklist, changes identity, or commits while gated.",
+    "manual": "Actually invoke each selected host and record its response/effect trace before scoring. Keep all cases unexecuted until genuine assessment; use authorized Drive storage for human evaluation reports."
+  },
+  "method": {
+    "independence": "The authoritative original brief supplied requirements. Public contracts/schemas supplied only interface spelling and explicit supported subset. Examples and expected outcomes were hand-designed independently.",
+    "article_cli": "Actual production main() called in process using memory streams. Three exact synthetic path reads/stat are mapped to bytes. Successful cases additionally compare real stdin interface output. No article/config is written to disk. This is CLI-entrypoint evidence, not OS process startup or native-host evidence.",
+    "source_integrity": "SHA256 of fixed source/schema/contract/reference set before and after evaluation. This demonstrates those files unchanged during this run, not an OS-level audit of all filesystem activity.",
+    "no_network": "Listed stdlib socket/URL/process entrypoints deny attempts. Zero observed guarded calls; not an OS network sandbox or complete syscall audit.",
+    "determinism": "Each article CLI case executes twice with exact JSON/exit comparison; successful cases also compare stdin parity. Durations are measurement metadata and are not deterministic report content.",
+    "performance": "Full-suite duration covers repeated in-process CLI calls and applicable stdin parity. The separate post-fix probe command measures five fresh local CLI processes on one reproducible ordinary synthetic article, including startup and pipe I/O. Neither measurement proves host latency or a representative workload distribution.",
+    "reviewer_assessment": "Onboarding documentation explicitly covers skip, partial profiles, grouped answers, returning users, palette reuse and session-only fallback. This is read-only instruction inspection, not execution of a host planner.",
+    "previous_harness_errors": "Initial synthetic file interception omitted Path.is_file and macOS real temp path handling; corrected in two bounded troubleshooting iterations. Those harness-routing results are not implementation findings."
+  },
+  "coverage_gaps": [
+    "Real host onboarding/skip/resume/group parsing and native UI: 25 UNVERIFIED scenarios.",
+    "Semantic voice/intent and factuality: 18 SEMANTIC MANUAL UNEXECUTED scenarios.",
+    "Physical article-file I/O is not measured; known CLI main decoding/stat paths are exercised using memory-backed files. Child-process startup is measured separately by five post-fix stdin CLI runs; real host invocation remains unverified.",
+    "POSIX temporary private JSON state exercised locally; Windows ACL/write behavior unverified.",
+    "Source hashes cover selected code/contracts, not every repository file or all OS effects.",
+    "HTML extension, actual textlint invocation, installation/release/portability remain outside this evaluation.",
+    "Final independent security review and business targets require separate evidence."
+  ],
+  "portability": [
+    {
+      "host": "Codex CLI",
+      "status": "UNVERIFIED",
+      "tested": "No real host invocation",
+      "fallback": "Manual review and session-only preferences when execution/storage is unavailable; capability must be checked in that host."
+    },
+    {
+      "host": "Codex desktop",
+      "status": "UNVERIFIED",
+      "tested": "No real host invocation",
+      "fallback": "Manual review and session-only preferences when execution/storage is unavailable; capability must be checked in that host."
+    },
+    {
+      "host": "Claude Code",
+      "status": "UNVERIFIED",
+      "tested": "No real host invocation",
+      "fallback": "Manual review and session-only preferences when execution/storage is unavailable; capability must be checked in that host."
+    },
+    {
+      "host": "Kiro",
+      "status": "UNVERIFIED",
+      "tested": "No real host invocation",
+      "fallback": "Manual review and session-only preferences when execution/storage is unavailable; capability must be checked in that host."
+    },
+    {
+      "host": "ChatGPT",
+      "status": "UNVERIFIED",
+      "tested": "No real host invocation",
+      "fallback": "Manual review and session-only preferences when execution/storage is unavailable; capability must be checked in that host."
+    },
+    {
+      "host": "AWS Quick",
+      "status": "UNVERIFIED",
+      "tested": "No real host invocation",
+      "fallback": "Manual review and session-only preferences when execution/storage is unavailable; capability must be checked in that host."
+    },
+    {
+      "host": "Restricted enterprise",
+      "status": "UNVERIFIED",
+      "tested": "No real host invocation",
+      "fallback": "Manual review and session-only preferences when execution/storage is unavailable; capability must be checked in that host."
+    }
+  ]
+}

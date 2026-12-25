@@ -3,7 +3,7 @@
   "author": {
     "name": "Contributors"
   },
-  "description": "AWS technical writing and editor-in-chief review, with Japanese Hatena HTML/CSS, Qiita Markdown, American English Medium Markdown, and requested presentation conversion.",
+  "description": "AWS technical writing and editor-in-chief review, with Japanese Hatena HTML/CSS, Qiita Markdown, American English Medium Markdown, and requested presentation conversion. Shared private author preferences, progressive onboarding and offline Markdown revision checks with manual fallback.",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -20,7 +20,7 @@
         "developerName": "Contributors",
         "displayName": "AWS Technical Content Studio",
         "logo": "./assets/icon.svg",
-        "longDescription": "AWS 公式情報を調べ、初稿完成後に技術レビュー、校閲・修正、最終確認と機密チェックを行います。チャットに本文、校閲結果、タグ5個、理由付きタイトル3案を分けて出力します。はてな HTML、Qiita・Medium Markdown、単独校閲、発表資料の構成案、希望の配色を確認して作成する PowerPoint 資料、LT 原稿に対応します。",
+        "longDescription": "AWS 公式情報を調べ、初稿完成後に技術レビュー、校閲・修正、最終確認と機密チェックを行います。チャットに本文、校閲結果、タグ5個、理由付きタイトル3案を分けて出力します。はてな HTML、Qiita・Medium Markdown、単独校閲、発表資料の構成案、希望の配色を確認して作成する PowerPoint 資料、LT 原稿に対応します。 両スキルで私的な著者設定と承認済み編集メモリを共有し、必要な初期設定と最終Markdownのオフライン検証を行います。利用不能な検査は未確認として扱います。",
         "shortDescription": "AWS記事の執筆・公式調査・校閲"
       }
     }
