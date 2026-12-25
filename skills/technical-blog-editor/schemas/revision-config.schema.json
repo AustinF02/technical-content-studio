@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Editorial revision configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "input_format": {"type": "string", "enum": ["markdown"]},
+    "code": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"}, "required": {"type": "boolean"},
+        "authorized_changes": {
+          "type": "array", "maxItems": 100,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["original_index", "revised_index"],
+            "properties": {
+              "original_index": {"type": ["integer", "null"], "minimum": 1},
+              "revised_index": {"type": ["integer", "null"], "minimum": 1}
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"}, "required": {"type": "boolean"},
+        "required_urls": {"type": "array", "maxItems": 1000, "items": {"type": "string", "minLength": 1, "maxLength": 4096}},
+        "replacements": {
+          "type": "array", "maxItems": 100,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["from", "to"],
+            "properties": {
+              "from": {"type": "string", "minLength": 1, "maxLength": 4096},
+              "to": {"type": "string", "minLength": 1, "maxLength": 4096}
+            }
+          }
+        }
+      }
+    },
+    "length": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"}, "required": {"type": "boolean"},
+        "measure": {"type": "string", "enum": ["visible_codepoints", "prose_codepoints", "english_words"]},
+        "tolerance": {"type": "number", "minimum": 0, "maximum": 1},
+        "min_ratio": {"type": "number", "minimum": 0, "maximum": 10},
+        "max_ratio": {"type": "number", "minimum": 0, "maximum": 10},
+        "authorized": {"type": "boolean"}
+      }
+    },
+    "tags": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"}, "required": {"type": "boolean"},
+        "values": {"type": ["array", "string"], "maxLength": 4096, "maxItems": 100, "items": {"type": "string", "maxLength": 200}},
+        "count": {"type": "integer", "minimum": 0, "maximum": 100},
+        "separator": {"type": "string", "enum": [" ", ",", ", "]}
+      }
+    },
+    "phrases": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"}, "required": {"type": "boolean"},
+        "rules": {
+          "type": "array", "maxItems": 100,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["text", "kind"],
+            "properties": {
+              "text": {"type": "string", "minLength": 1, "maxLength": 500},
+              "kind": {"type": "string", "enum": ["required", "excluded"]},
+              "severity": {"type": "string", "enum": ["warning", "error"]},
+              "scope": {"type": "string", "enum": ["all", "headings", "body"]},
+              "match": {"type": "string", "enum": ["literal", "word"]}
+            }
+          }
+        }
+      }
+    },
+    "patterns": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"}, "required": {"type": "boolean"},
+        "threshold": {"type": "integer", "minimum": 2, "maximum": 1000},
+        "repeated_headings": {"type": "boolean"}, "sentence_endings": {"type": "boolean"},
+        "expressions": {
+          "type": "array", "maxItems": 100,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["text"],
+            "properties": {
+              "text": {"type": "string", "minLength": 1, "maxLength": 500},
+              "scope": {"type": "string", "enum": ["all", "sentence_start", "article_start"]},
+              "threshold": {"type": "integer", "minimum": 1, "maximum": 1000}
+            }
+          }
+        }
+      }
+    },
+    "textlint": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"enabled": {"type": "boolean"}, "required": {"type": "boolean"}}
+    }
+  }
+}
