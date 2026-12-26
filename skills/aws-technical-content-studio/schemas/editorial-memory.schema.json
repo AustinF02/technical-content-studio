@@ -1,0 +1,512 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "stable_preference",
+              "language_preference",
+              "platform_preference",
+              "project_preference"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "platform": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              }
+            },
+            "additionalProperties": false
+          },
+          "key": {
+            "type": "string",
+            "enum": [
+              "language",
+              "content_type",
+              "audience",
+              "tone",
+              "first_person",
+              "experience",
+              "editing_intensity",
+              "structure",
+              "emoji",
+              "platform",
+              "citations",
+              "formatting",
+              "presentation",
+              "memory",
+              "required_expressions",
+              "excluded_expressions",
+              "protected_terms"
+            ]
+          },
+          "value": {},
+          "state": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "candidate",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "occurrence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "maxItems": 1000,
+            "uniqueItems": true
+          },
+          "suggestion_due": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "scope",
+          "key",
+          "value",
+          "state",
+          "occurrence_ids",
+          "suggestion_due"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "language"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/language"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "content_type"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/content_type"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "audience"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/audience"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "tone"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/tone"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "first_person"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/first_person"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "experience"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/experience"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "editing_intensity"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/editing_intensity"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "structure"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/structure"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "emoji"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/emoji"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "platform"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/platform"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "citations"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/citations"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "formatting"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/formatting"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "presentation"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/presentation"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "memory"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/memory"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "required_expressions"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/required_expressions"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "excluded_expressions"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/excluded_expressions"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "key": {
+                  "const": "protected_terms"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "author-profile.schema.json#/$defs/preferences/properties/protected_terms"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "stable_preference"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false,
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "language_preference"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "language": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "language"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "platform_preference"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "platform"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "project_preference"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "project": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "project"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "maxItems": 1000
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "candidate_threshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "approval_prompt_threshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "candidate_threshold",
+        "approval_prompt_threshold"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "entries",
+    "settings"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Additional runtime invariants: entry IDs unique, candidate threshold does not exceed suggestion threshold. No imported state grants storage authorization."
+}

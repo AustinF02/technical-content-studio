@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "entries": [],
+  "settings": {"candidate_threshold": 2, "approval_prompt_threshold": 3}
+}

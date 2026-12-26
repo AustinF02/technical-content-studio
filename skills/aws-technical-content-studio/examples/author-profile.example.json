@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "defaults": {"tone": "professional", "audience": "practicing engineers"},
+  "languages": {"ja": {"first_person": "私"}},
+  "platforms": {"qiita": {"citations": "both"}},
+  "projects": {"sample-tutorial": {"editing_intensity": "light"}},
+  "samples": []
+}
