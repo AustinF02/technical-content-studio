@@ -11,8 +11,10 @@ import subprocess
 import sys
 
 BASELINE = "scripts/security/metadata-baseline.json"
+MERGE_EXCEPTION = "scripts/security/merge-metadata-exception.json"
+MERGE_EXCEPTION_SHA256 = "08dac3132855b75f0a3a5513ae2cdecc3f7f4e60cbac3ed5635666d7ed7e633a"
 POLICY_FILES = ("scripts/check.sh", "scripts/security_gate.py", "scripts/guarded_push.py",
-                "scripts/security-hooks/pre-push", BASELINE)
+                "scripts/security-hooks/pre-push", BASELINE, MERGE_EXCEPTION)
 FIELDS = ("AUTHOR_NAME", "AUTHOR_EMAIL", "COMMITTER_NAME", "COMMITTER_EMAIL")
 COUNTS = {"AUTHOR_NAME": 7, "AUTHOR_EMAIL": 2, "COMMITTER_NAME": 3, "COMMITTER_EMAIL": 2}
 OID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
@@ -147,6 +149,19 @@ def parse_baseline(raw):
     return data, entries
 
 
+def parse_merge_exception(raw):
+    # This immutable control needs a newly reviewed external policy anchor.
+    # Neither bootstrap input nor a candidate-selected digest can extend it.
+    if hashlib.sha256(raw).hexdigest() != MERGE_EXCEPTION_SHA256:
+        raise Rejected("merge-exception-bytes-differ-from-approval")
+    return json.loads(raw, object_pairs_hook=unique_object)
+
+
+def owner_acknowledged(finding):
+    approved = parse_merge_exception(Path(MERGE_EXCEPTION).read_bytes())
+    return all(finding.get(key) == value for key, value in approved.items())
+
+
 def policy_trust(require_policy=False):
     """Authority comes from the trusted caller, never candidate configuration."""
     trusted = os.environ.get("TCS_TRUSTED_POLICY", "")
@@ -157,6 +172,8 @@ def policy_trust(require_policy=False):
         raw_commit = git("cat-file", "commit", trusted)
         if git("hash-object", "-t", "commit", "--stdin", input=raw_commit).decode().strip() != trusted:
             raise Rejected("trusted-commit-object-mismatch")
+        if Path(__file__).read_bytes() != git("show", f"{trusted}:scripts/security_gate.py"):
+            raise Rejected("runtime-scanner-differs-from-trusted-commit")
         for name in POLICY_FILES:
             expected = git("show", f"{trusted}:{name}")
             path = Path(name)
@@ -188,6 +205,13 @@ def policy_trust(require_policy=False):
         staged_data, _ = parse_baseline(staged)
         if hashlib.sha256(canonical(staged_data)).hexdigest() != expected_digest:
             raise Rejected("staged-baseline-differs-from-external-approval")
+    path = Path(MERGE_EXCEPTION)
+    if path.is_symlink() or not path.is_file():
+        raise Rejected("merge-exception-must-be-regular-file")
+    parse_merge_exception(path.read_bytes())
+    staged_exception = git("show", f":{MERGE_EXCEPTION}", optional=True)
+    if staged_exception is not None:
+        parse_merge_exception(staged_exception)
     return entries
 
 
@@ -355,6 +379,20 @@ def reachable(refs):
     return set(commits) | tags
 
 
+def verify_merge(oid, base, head, tree):
+    if not all(OID.fullmatch(value) for value in (oid, base, head, tree)):
+        raise Rejected("merge-approval-requires-exact-object-ids")
+    headers, _ = structured_object(oid, "commit")
+    parents = [value.decode("ascii") for key, value in headers if key == b"parent"]
+    trees = [value.decode("ascii") for key, value in headers if key == b"tree"]
+    if parents != [base, head] or trees != [tree] or base == head:
+        raise Rejected("merge-parents-or-tree-differ-from-approval")
+    # Compute the result independently of the candidate's recorded tree.
+    computed = git("merge-tree", "--write-tree", base, head).splitlines()[0].decode("ascii")
+    if computed != tree:
+        raise Rejected("merge-result-tree-differs-from-computation")
+
+
 def run(mode="check"):
     os.chdir(git("rev-parse", "--show-toplevel").decode().strip())
     if git("rev-parse", "--is-shallow-repository").strip() != b"false":
@@ -369,17 +407,30 @@ def run(mode="check"):
         publish_refs.append("HEAD")
     additional = []
     if mode == "pre-push":
+        updates = []
         for line in sys.stdin:
             parts = line.split()
             if len(parts) != 4:
                 raise Rejected("malformed-pre-push-input")
             source, oid, dest, old = parts
+            updates.append(parts)
             if source.startswith("refs/orca/") or dest.startswith("refs/orca/"):
                 raise Rejected("orca-ref-publication-forbidden")
             if not OID.fullmatch(oid) or not OID.fullmatch(old):
                 raise Rejected("invalid-push-object")
             if set(oid) != {"0"}:
                 additional.append(oid)
+        approval = os.environ.get("TCS_REVIEWED_MERGE", "")
+        if approval:
+            merge = json.loads(approval, object_pairs_hook=unique_object)
+            if (set(merge) != {"oid", "base", "head", "tree", "dest"}
+                    or len(updates) != 1
+                    or updates[0] != [merge["oid"], merge["oid"], merge["dest"], merge["base"]]):
+                raise Rejected("actual-push-differs-from-approved-merge")
+            verify_merge(merge["oid"], merge["base"], merge["head"], merge["tree"])
+        elif any(dest == "refs/heads/main" and set(old) != {"0"}
+                 for source, oid, dest, old in updates):
+            raise Rejected("existing-main-requires-exact-merge-approval")
     published = reachable(publish_refs + additional)
     host = reachable([ref for ref in refs if ref.startswith("refs/orca/")]) - published
     scanner = Scanner(baseline)
@@ -387,7 +438,7 @@ def run(mode="check"):
     current = scanner.current()
     for finding in current:
         emit(**finding, disposition="blocking")
-    blocking, inherited, host_findings = len(current), 0, 0
+    blocking, inherited, acknowledged, host_findings = len(current), 0, 0, 0
     for scope, commits in (("publish", published), ("host-only", host)):
         for oid in sorted(commits):
             for finding in scanner.object(oid):
@@ -399,13 +450,17 @@ def run(mode="check"):
                 elif accepted:
                     inherited += 1
                     disposition = "approved-inherited-metadata"
+                elif owner_acknowledged(finding):
+                    acknowledged += 1
+                    disposition = "owner-acknowledged-unresolved-metadata"
                 else:
                     blocking += 1
                     disposition = "blocking"
                 emit(**finding, scope=scope, disposition=disposition)
-    unresolved = blocking + inherited + host_findings
+    unresolved = blocking + inherited + acknowledged + host_findings
     emit(result="blocked" if blocking or (mode == "audit" and unresolved) else "publish-gate-passed",
          blocking=blocking, inherited_metadata=inherited, host_only_findings=host_findings,
+         owner_acknowledged_findings=acknowledged,
          all_history="unresolved" if unresolved else "no-findings",
          published_commits=len(published - scanner.tags.keys()), published_tags=len(published & scanner.tags.keys()),
          host_only_commits=len(host - scanner.tags.keys()), host_only_tags=len(host & scanner.tags.keys()), mode=mode)
