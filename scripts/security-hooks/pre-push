@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+test -n "${TCS_REVIEWED_GATE:-}" || exit 1
+test -n "${TCS_TRUSTED_POLICY:-}" || exit 1
+exec python3 "$TCS_REVIEWED_GATE" pre-push
