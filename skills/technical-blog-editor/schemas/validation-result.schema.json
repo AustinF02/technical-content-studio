@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Editorial validation result v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "status", "checks", "disabled_checks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["PASS", "WARN", "FAIL", "UNVERIFIED"]},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["rule_id", "status", "issues"],
+        "properties": {
+          "rule_id": {"enum": ["input", "code", "links", "length", "tags", "phrases", "patterns", "textlint"]},
+          "status": {"enum": ["PASS", "WARN", "FAIL", "UNVERIFIED"]},
+          "metrics": {
+            "type": "object", "additionalProperties": false,
+            "required": ["measure", "original", "revised", "percentage_change"],
+            "properties": {
+              "measure": {"enum": ["visible_codepoints", "prose_codepoints", "english_words"]},
+              "original": {"type": "integer", "minimum": 0},
+              "revised": {"type": "integer", "minimum": 0},
+              "percentage_change": {"type": ["number", "null"]}
+            }
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["rule_id", "severity", "location", "explanation", "recovery"],
+              "properties": {
+                "rule_id": {"type": "string"}, "severity": {"enum": ["warning", "error"]},
+                "explanation": {"type": "string"}, "recovery": {"type": "string"},
+                "location": {
+                  "type": "object", "additionalProperties": false, "required": ["source"],
+                  "properties": {
+                    "source": {"enum": ["original", "revised"]},
+                    "line": {"type": "integer", "minimum": 1},
+                    "block_index": {"type": "integer", "minimum": 1}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "disabled_checks": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["rule_id", "reason"],
+        "properties": {"rule_id": {"type": "string"}, "reason": {"type": "string"}}
+      }
+    }
+  }
+}
