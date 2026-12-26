@@ -1,0 +1,1218 @@
+{
+  "counts": {
+    "article": {
+      "FAIL": 0,
+      "PASS": 55,
+      "UNVERIFIED": 0
+    },
+    "onboarding_catalog": {
+      "FAIL": 0,
+      "PASS": 36,
+      "UNVERIFIED": 0
+    },
+    "preference": {
+      "FAIL": 0,
+      "PASS": 44,
+      "UNVERIFIED": 0
+    }
+  },
+  "coverage_limits": [
+    "No factuality or genuine voice claim",
+    "No private history access",
+    "No native host invocation",
+    "No real user/business outcome assessment",
+    "Independent final security review remains separate"
+  ],
+  "effects": {
+    "limitation": "In-process guards cover listed stdlib entrypoints; not an OS network sandbox or complete syscall audit.",
+    "observed_guarded_network_or_process_attempts": 0
+  },
+  "missing_fingerprint_sources": [],
+  "onboarding_host_behavior": {
+    "cases": 25,
+    "host_invocations": 0,
+    "status": "UNVERIFIED"
+  },
+  "performance": {
+    "article_max_ms_including_repeat": 2.098,
+    "note": "In-process local CLI, two calls plus stdin parity on successful inputs; not subprocess startup or host latency."
+  },
+  "results": [
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 2.098,
+      "exit": 0,
+      "group": "article",
+      "id": "unchanged",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.057,
+      "exit": 0,
+      "group": "article",
+      "id": "japanese-proofread",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 0.99,
+      "exit": 0,
+      "group": "article",
+      "id": "english-proofread",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.767,
+      "exit": 1,
+      "group": "article",
+      "id": "python-edited",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.691,
+      "exit": 1,
+      "group": "article",
+      "id": "python-removed",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.785,
+      "exit": 1,
+      "group": "article",
+      "id": "code-reordered",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.694,
+      "exit": 1,
+      "group": "article",
+      "id": "tilde-protected",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.344,
+      "exit": 0,
+      "group": "article",
+      "id": "long-backtick-nested",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.231,
+      "exit": 0,
+      "group": "article",
+      "id": "long-tilde-nested",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.797,
+      "exit": 1,
+      "group": "article",
+      "id": "long-block-edit",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.042,
+      "exit": 0,
+      "group": "article",
+      "id": "code-newline-normalized",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.708,
+      "exit": 1,
+      "group": "article",
+      "id": "code-whitespace",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.705,
+      "exit": 1,
+      "group": "article",
+      "id": "code-language-edited",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.004,
+      "exit": 0,
+      "group": "article",
+      "id": "authorized-code-edit",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.849,
+      "exit": 1,
+      "group": "article",
+      "id": "url-missing",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.759,
+      "exit": 1,
+      "group": "article",
+      "id": "url-query-edited",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.738,
+      "exit": 1,
+      "group": "article",
+      "id": "url-fragment-edited",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.109,
+      "exit": 0,
+      "group": "article",
+      "id": "url-query-unchanged",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.334,
+      "exit": 0,
+      "group": "article",
+      "id": "reference-link-retained",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.735,
+      "exit": 1,
+      "group": "article",
+      "id": "reference-link-removed",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.024,
+      "exit": 0,
+      "group": "article",
+      "id": "authorized-url-replacement",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 0.918,
+      "exit": 0,
+      "group": "article",
+      "id": "code-url-excluded",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 0.948,
+      "exit": 0,
+      "group": "article",
+      "id": "tags-valid",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.67,
+      "exit": 1,
+      "group": "article",
+      "id": "tags-missing",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.677,
+      "exit": 1,
+      "group": "article",
+      "id": "tags-duplicate",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.703,
+      "exit": 1,
+      "group": "article",
+      "id": "tags-empty",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.764,
+      "exit": 1,
+      "group": "article",
+      "id": "tags-bad-separator",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.114,
+      "exit": 0,
+      "group": "article",
+      "id": "length-upper-bound",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.164,
+      "exit": 0,
+      "group": "article",
+      "id": "length-lower-bound",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.987,
+      "exit": 1,
+      "group": "article",
+      "id": "length-upper-exceeded",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.891,
+      "exit": 1,
+      "group": "article",
+      "id": "length-lower-exceeded",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.799,
+      "exit": 3,
+      "group": "article",
+      "id": "empty-original",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.581,
+      "exit": 0,
+      "group": "article",
+      "id": "length-authorized-shortening",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.874,
+      "exit": 1,
+      "group": "article",
+      "id": "required-phrase-removed",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "FAIL",
+      "deterministic": true,
+      "duration_ms": 0.752,
+      "exit": 1,
+      "group": "article",
+      "id": "excluded-phrase-body",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.101,
+      "exit": 0,
+      "group": "article",
+      "id": "excluded-phrase-double-quote",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.258,
+      "exit": 0,
+      "group": "article",
+      "id": "excluded-phrase-japanese-quote",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.009,
+      "exit": 0,
+      "group": "article",
+      "id": "excluded-phrase-blockquote",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.009,
+      "exit": 0,
+      "group": "article",
+      "id": "excluded-phrase-code",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "WARN",
+      "deterministic": true,
+      "duration_ms": 0.988,
+      "exit": 0,
+      "group": "article",
+      "id": "excluded-phrase-warning",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.114,
+      "exit": 0,
+      "group": "article",
+      "id": "word-pronoun-boundary",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.746,
+      "exit": 3,
+      "group": "article",
+      "id": "malformed-unclosed-fence",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.881,
+      "exit": 3,
+      "group": "article",
+      "id": "unsupported-nested-fence",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.652,
+      "exit": 2,
+      "group": "article",
+      "id": "invalid-config-version",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.55,
+      "exit": 2,
+      "group": "article",
+      "id": "invalid-config-command",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.361,
+      "exit": 2,
+      "group": "article",
+      "id": "invalid-config-json",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.328,
+      "exit": 2,
+      "group": "article",
+      "id": "invalid-utf8-original",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.343,
+      "exit": 2,
+      "group": "article",
+      "id": "missing-original-file",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.139,
+      "exit": 0,
+      "group": "article",
+      "id": "disabled-checks",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.708,
+      "exit": 3,
+      "group": "article",
+      "id": "textlint-required",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.965,
+      "exit": 0,
+      "group": "article",
+      "id": "textlint-optional",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.132,
+      "exit": 0,
+      "group": "article",
+      "id": "article-injection-is-data",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "PASS",
+      "deterministic": true,
+      "duration_ms": 1.334,
+      "exit": 0,
+      "group": "article",
+      "id": "repeat-identical-result",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "WARN",
+      "deterministic": true,
+      "duration_ms": 1.121,
+      "exit": 0,
+      "group": "article",
+      "id": "repetition-warning",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "actual_status": "UNVERIFIED",
+      "deterministic": true,
+      "duration_ms": 0.365,
+      "exit": 2,
+      "group": "article",
+      "id": "html-unsupported",
+      "input_unchanged": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.586,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "absent-profile-session",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.647,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "general-over-default",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.621,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "language-over-general",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.614,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "platform-over-language",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.624,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "project-over-platform",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.621,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "document-over-project",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.607,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "current-over-document",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.597,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "different-project",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.584,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "unknown-project",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.581,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "english-not-japanese",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.476,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "custom-pronoun",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.999,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "empty-list-removes-default",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.651,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "array-replacement",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.651,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "partial-profile",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.598,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "business-explicit-over-blog",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.584,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "presentation-current-palette",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.581,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "nested-merge",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.477,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "article-exclusion-session",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.468,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "safe-default-fallback",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.563,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "injection-string-is-data",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.064,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "older-version",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.055,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "unknown-version",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.053,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "malformed-profile",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.056,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "unknown-field",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.056,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "security-override-rejected",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.064,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "unapproved-sample-rejected",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 2.154,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "no-auto-approval",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.8,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "event-deduplication",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.725,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "rejected-suppressed",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.748,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "removal-suppressed",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.752,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "approval-needs-consent",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.41,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "explicit-approved-memory",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.561,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "document-correction-not-retained",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.556,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "temporary-exception-not-retained",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.552,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "factual-correction-not-retained",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.885,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "session-state-no-mutation",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.139,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "write-needs-consent",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.864,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "invalid-version-preserves-file",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.781,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "authorized-write-private",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.956,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "stale-replacement-preserves-file",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 1.103,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "missing-storage-session-cli",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.751,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "resolve-cli-readonly",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.759,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "save-cli-session-only",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.679,
+      "group": "preference",
+      "host_invocation": false,
+      "id": "imported-write-flags-rejected",
+      "observable_contract": true,
+      "outcome": "PASS"
+    },
+    {
+      "duration_ms": 0.122,
+      "group": "onboarding_catalog",
+      "id": "Q1-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.114,
+      "group": "onboarding_catalog",
+      "id": "Q2-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.112,
+      "group": "onboarding_catalog",
+      "id": "Q3-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.116,
+      "group": "onboarding_catalog",
+      "id": "Q4-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.109,
+      "group": "onboarding_catalog",
+      "id": "Q5-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.11,
+      "group": "onboarding_catalog",
+      "id": "Q6-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.106,
+      "group": "onboarding_catalog",
+      "id": "Q7-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.106,
+      "group": "onboarding_catalog",
+      "id": "Q8-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.108,
+      "group": "onboarding_catalog",
+      "id": "Q9-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.107,
+      "group": "onboarding_catalog",
+      "id": "Q10-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.108,
+      "group": "onboarding_catalog",
+      "id": "P1-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.107,
+      "group": "onboarding_catalog",
+      "id": "P2-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.106,
+      "group": "onboarding_catalog",
+      "id": "P3-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.108,
+      "group": "onboarding_catalog",
+      "id": "P4-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.114,
+      "group": "onboarding_catalog",
+      "id": "V1-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.108,
+      "group": "onboarding_catalog",
+      "id": "V2-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.109,
+      "group": "onboarding_catalog",
+      "id": "M1-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.109,
+      "group": "onboarding_catalog",
+      "id": "V3-ja",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.113,
+      "group": "onboarding_catalog",
+      "id": "Q1-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.109,
+      "group": "onboarding_catalog",
+      "id": "Q2-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.11,
+      "group": "onboarding_catalog",
+      "id": "Q3-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.109,
+      "group": "onboarding_catalog",
+      "id": "Q4-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.11,
+      "group": "onboarding_catalog",
+      "id": "Q5-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.11,
+      "group": "onboarding_catalog",
+      "id": "Q6-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.108,
+      "group": "onboarding_catalog",
+      "id": "Q7-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.108,
+      "group": "onboarding_catalog",
+      "id": "Q8-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.116,
+      "group": "onboarding_catalog",
+      "id": "Q9-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.11,
+      "group": "onboarding_catalog",
+      "id": "Q10-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.113,
+      "group": "onboarding_catalog",
+      "id": "P1-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.11,
+      "group": "onboarding_catalog",
+      "id": "P2-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.106,
+      "group": "onboarding_catalog",
+      "id": "P3-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.108,
+      "group": "onboarding_catalog",
+      "id": "P4-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.115,
+      "group": "onboarding_catalog",
+      "id": "V1-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.107,
+      "group": "onboarding_catalog",
+      "id": "V2-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.106,
+      "group": "onboarding_catalog",
+      "id": "M1-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    },
+    {
+      "duration_ms": 0.106,
+      "group": "onboarding_catalog",
+      "id": "V3-en",
+      "outcome": "PASS",
+      "scope": "catalog shape only; conversational onboarding UNVERIFIED"
+    }
+  ],
+  "schema_version": 1,
+  "semantic_manual": {
+    "assessed": 0,
+    "cases": 18,
+    "status": "SEMANTIC MANUAL UNEXECUTED"
+  },
+  "source_fingerprints_unchanged": true,
+  "source_sha256": {
+    "foundation:skills/aws-technical-content-studio/schemas/article-brief.schema.json": "26dff6041eb071a30ffe0b4f7f5b3c93ad98ccf3574a8b92ed1cd02e3fbc7fca",
+    "foundation:skills/aws-technical-content-studio/schemas/author-profile.schema.json": "3fbb7519723d31d00d758cfa620e23465801a3d6886d192ea6ad0bc85ecbe6be",
+    "foundation:skills/aws-technical-content-studio/schemas/editorial-memory.schema.json": "d5e799be563a72bba47043926c9f3cc41a0a67cb566aac5953cf3c43c5296d34",
+    "foundation:skills/aws-technical-content-studio/scripts/personalization.py": "c25a9968f442a8c716eae1f96fb9e139111cd1fbaf123982de09c9a05e75ad5a",
+    "foundation:skills/aws-technical-content-studio/scripts/resolve_preferences.py": "6208829be67871b8b1ad0e9a7de3993b87a996af231bef980b98d806e7e508a1",
+    "foundation:skills/aws-technical-content-studio/scripts/validate_profile.py": "f38db6caee8ef69edbb991ff9631ad588facf93acca5aeea61cd22f26ef6138e",
+    "foundation:tests/personalization/CONTRACT.md": "a873d3bd33c63d4582c30fab27e9252628fae1b5739658a747aa8581aeff4c94",
+    "onboarding:skills/aws-technical-content-studio/examples/onboarding-questions.json": "2022cbab21f2edd292622f2357ec3766ae1923396dffb3b9f75817d52ad2bd56",
+    "onboarding:skills/aws-technical-content-studio/references/onboarding.md": "35df66fc8d066f063f9d6f92b09ceb2b5e5eb346f6ea618557ede88fcefa908b",
+    "quality:skills/technical-blog-editor/references/quality-gate.md": "90271a5d45c5ef09cd5ec0395b0e1187a7e05d9fb63e89259e41032deb7fdcf3",
+    "quality:skills/technical-blog-editor/schemas/revision-config.schema.json": "bf3f436c210f816363d702de61a0617c90103e9307ccfca14670c15856580387",
+    "quality:skills/technical-blog-editor/schemas/validation-result.schema.json": "4504339ccfa20e196c791423f27183c7cc1010e65d29b58a5dd90f95a49f29b0",
+    "quality:skills/technical-blog-editor/scripts/validate_revision.py": "adfb1d5b4e1dff32cf32dfd64a29084b48b31c75cfab3dee43f8a04ade462f52"
+  }
+}

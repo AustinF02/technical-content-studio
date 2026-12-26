@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "skills/aws-technical-content-studio/agents/openai.yaml",
+      "sha256": "df7e5719db20ce465e0805ebcdf0861061a06149ab5cef619c82e023a3da1b23"
+    },
+    {
+      "path": "skills/aws-technical-content-studio/assets/hatena-style.html",
+      "sha256": "2cb499f6245df6463e466f20d63044d686afa7abca4debcd26418a5d65b589ee"
+    },
+    {
+      "path": "skills/aws-technical-content-studio/assets/icon.svg",
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "skills/aws-technical-content-studio/references/editorial-preferences.md",
+      "sha256": "1fa67482bbd84538d2570c8b60ea62760e5516801933196bc2b7da0831293608"
+    },
+    {
+      "path": "skills/aws-technical-content-studio/references/platforms.md",
+      "sha256": "1c1564144166cf6433c81c3f5534962626e4c1c109afcde62a8ea8e8177ee9d8"
+    },
+    {
+      "path": "skills/aws-technical-content-studio/references/publication-hygiene.md",
+      "sha256": "833a23195140ee2508d1fe640c416ea37b0d586e831e585e0921ffb55e227234"
+    },
+    {
+      "path": "skills/aws-technical-content-studio/references/references-policy.md",
+      "sha256": "e3f93eee0bb483943bfba376b618bb191e69b4be8a983bc39bc0df4c906f743e"
+    },
+    {
+      "path": "skills/aws-technical-content-studio/scripts/check_content.py",
+      "sha256": "3927874b0c1f6bddc5aab0407b8550c959afe9cc8c96cf18f570ac8430724c3d"
+    },
+    {
+      "path": "skills/technical-blog-editor/agents/openai.yaml",
+      "sha256": "5fff0ee3ddb57863b8c51a73942fe4c5317462cf3ce99faa71c3b66cd6bb443c"
+    },
+    {
+      "path": "skills/technical-blog-editor/lint/.textlintrc.en.json",
+      "sha256": "3fc2a0021204084a4f3ceee3f3c33c4edcf9b7806950f3c6c01a27f8c303f92b"
+    },
+    {
+      "path": "skills/technical-blog-editor/lint/.textlintrc.ja.json",
+      "sha256": "9dae239d74cac82d963e3e92d9b08c0653daf29194a468460de17aee556bdaf4"
+    },
+    {
+      "path": "skills/technical-blog-editor/lint/README.md",
+      "sha256": "5cc26ede61c87481ae3288c6ab24a812e56a78eceb85a320527977e376bd7ae8"
+    },
+    {
+      "path": "skills/technical-blog-editor/lint/check-style.mjs",
+      "sha256": "0a72440b558ba25ae64eb565281faa945e4b0a59b6ad54ac59dd8db9e547883b"
+    },
+    {
+      "path": "skills/technical-blog-editor/lint/dictionaries/aws-prh.yml",
+      "sha256": "8321d48681a0e4eb11f6d7c4f7e7aef4f712ed298553991851241e9ab7ca8968"
+    },
+    {
+      "path": "skills/technical-blog-editor/lint/dictionaries/aws-terms.json",
+      "sha256": "31220e4331f187149ba03f1445b81ac75650d35fad84a78949e10b9cab78b255"
+    },
+    {
+      "path": "skills/technical-blog-editor/lint/package.json",
+      "sha256": "074ffa5df053064397176d74e6b8ef84d8a43484d11db1fe3b07f7b68a338b57"
+    },
+    {
+      "path": "skills/technical-blog-editor/scripts/run_textlint.sh",
+      "sha256": "87680d902c977ff64eb97dd9bca03fb65f79a88e4780917b2b910c991401d5fe"
+    }
+  ]
+}

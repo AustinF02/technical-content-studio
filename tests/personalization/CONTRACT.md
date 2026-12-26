@@ -109,3 +109,30 @@ preferences; it never claims persistence. No actual owner profile is included.
 All fixtures are synthetic. Tests use temporary private directories only for
 application JSON state; no local article/report artifacts are generated.
 Independent onboarding/voice/quality-gate evaluation remains separate.
+
+## Authorized normal bootstrap extension
+
+Existing explicit APIs remain unchanged. bootstrap_preferences(topic='', current=None,
+document=None, host_context=None, profile_access=True) computes the single canonical
+profile path, performs POSIX ownership/private-permission/symlink/regular-file
+checks, validates v1, derives language/platform from explicit current/document or
+declared host context then approved defaults, and calls the existing resolver.
+No schemas changed. It returns resolved/sources plus profile_state, issues,
+host_memory=unavailable, topic and onboarding questions. This output is private
+writer/editor context. Public diagnostics must exclude values and topic.
+
+CLI --operation bootstrap --input-json - accepts topic/current/document/host_context
+only; --session-only disables discovery. No imported profile/path/authorization is
+accepted. Optional profile failures return UNVERIFIED but exit0 because session
+work remains possible; malformed CLI requests retain exit2, unavailable required
+explicit files retain exit3. Existing resolve behavior/exits are unchanged.
+--operation save-profile --save-default --authorize-write prepares only the app
+directory under an existing trusted config root after consent. No automatic
+profile writes, host-memory claims or arbitrary sample/history retrieval.
+Windows private discovery is unsupported until equivalent ownership/ACL checks
+exist; use session-only fallback.
+
+Tests isolate XDG_CONFIG_HOME in synthetic child-process environments only.
+The first normal process onboards, an explicitly consented save persists, a fresh
+second process receives only a new non-S3 topic and loads applicable preferences.
+This demonstrates process persistence/handoff data, not fresh-model editorial UAT.

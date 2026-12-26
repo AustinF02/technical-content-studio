@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "normalization": "whitespace and parenthesized relative destination directories only",
+  "rules": [
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "# AWS Technical Content Studio",
+      "rule_sha256": "bb186a413fc0fcdb8e30af7d8577c9057d8c9f229ff57398cd59a8ac00bf5b26",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Routing and output",
+      "rule_sha256": "4591e081b86c3e0e1fe7dbd09d6b28eeba76dae0d36e940adc305b389796ea8f",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Routing and output",
+      "rule_sha256": "e39f98ab4a30d0321e0487ebb3f6ea0d56bd1fd1039dc43f31a932ad9f8eb7c4",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Routing and output",
+      "rule_sha256": "3c78f5fd8180692608d5cf45b16350e45f1b632ec63bd307b890921c787bf737",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Three-subagent article workflow",
+      "rule_sha256": "02899a1d347d94ebec8e2bf0d2e8ce4499437e15bcac595ef4e510da26d9e65f",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Three-subagent article workflow",
+      "rule_sha256": "6f98e8ad6ce23e2c963eb7fc2db03bbccac2353ce9741c7f33c4703e2abb1739",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Three-subagent article workflow",
+      "rule_sha256": "d399b73c6b350f90820009e576b39db0c24b08c76daed43cff5b390941ada3c3",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Three-subagent article workflow",
+      "rule_sha256": "bb47a4d1be67d8264c0f700892d98ec6072ec2d280580d23ee525fc5fdaafb0d",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Three-subagent article workflow",
+      "rule_sha256": "ccffe445e2619ceae2f084a79688d8f56d2c433dcc5f1e4e7cce2f23f15ef9dd",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Three-subagent article workflow",
+      "rule_sha256": "e0ab940276ce39868c8f31c759cee5c1b7686085707d1765d9eeb0a5145debfd",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Three-subagent article workflow",
+      "rule_sha256": "4fdf40369214064d17e9b752151242650d30c1b8e3f1ca64f6dab0ecbdb4b350",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "b4bade8f55dc9e1b608f3e15ef2caba8e34712ff42af1cec6143ccfd1fd6b3d1",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "b2f978377b3b6e36058fedf8eb8b4f0eb0ccc3a198293c60d94aaf45f4f34c3a",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "3d49b7284ff206efbeda8dd6e2c6d40f30e62809e9d282e773ecd6070575660b",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "167fd51e92f99f315e5969d1f99f4d1945488f90b81a81407f6ee5dbe3a8b784",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "18f024dea08449b1465aa6f07a05c9f05d5b1285699c2b44274a0736f1945aaf",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "6f559485c544f19b0483b506bd6220a2bd759205adbcba568fcfdd7bedfd509d",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "07ee28ba396548a4c89ebf76618b95e469577c26454d338c0561ee77e2193dac",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "1e736766c0987eec9fdc7ccbcbe1439ad5315bbc321a198a8c8186093dae5403",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "cb052b0a68e2b26204885effd2715252a8a44f0e1a280db9c49cffaea9ca8ea1",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "671c4c948c4bc559c1aaf04f79e03f897137b423408c8fe1eb7bb7852f17cb91",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Research and accuracy",
+      "rule_sha256": "93e9d72801662d14a16c62fcf87721c11c1c075064ea45895af882c6a555ecaa",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Writing and checks",
+      "rule_sha256": "05f438d77de9e747d655b961edf134004963fd7b71cb9e7d7fdbead9ad543312",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Writing and checks",
+      "rule_sha256": "2c0937c19a6cb9e3bc73e2fc957d09c6a7d4e1937f740c22159f66df412a8ab8",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Writing and checks",
+      "rule_sha256": "c6b2f6b9f2aac203cceb576f935ec8bf33bd3ee23044db5111591b0c36a98056",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Writing and checks",
+      "rule_sha256": "4522b699ce45ebc5714586f257618b3288e8e7655dabf0dca196b91b93d2f182",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/aws-technical-content-studio/SKILL.md",
+      "original_heading": "## Presentations",
+      "rule_sha256": "c5424b880dcf9b769d30f9db4066578f1e71f6d5e2b9ed2f2aed2a8c7f830408",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "# Technical Blog Editor",
+      "rule_sha256": "86d6b594f4c78936dd1792e0fe8cd3d30a5d7df7b39b20241bbc239513fa1ea9",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Output modes",
+      "rule_sha256": "2f8ddf1380ee386de0bf643e849f43fcc5527f12498f67e2052799bda313730c",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Output modes",
+      "rule_sha256": "3666f2ca8abd43d8118858d4ec9809984ef2c8991478578491dd0acb1c478714",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Edit and verify",
+      "rule_sha256": "3b1d737168491b982f646de748d7f6ed6bc5bd12894797037822e8263a44f1e5",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Automated language checks",
+      "rule_sha256": "bbfd88f0552f48984ae91f874270aa145d5c260805c744089286b1dad1776c0a",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Automated language checks",
+      "rule_sha256": "7c04256d6b98b6870514ca5a5dfb42ebecfcb6e41df9b59aaaeaab482eb2b1b9",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Length guard",
+      "rule_sha256": "64c6b468c2e9b8cc00b10bd7f8f15f9a4e7a88cb367a0d80b648aabf67aa9a80",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Length guard",
+      "rule_sha256": "a3459ad506b4b9284bd141b6e62f74695a37b0877f554889e1d4065585eb4728",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Length guard",
+      "rule_sha256": "0b0754c0077d4ad707d4a0c3202fa109940947b2322ec6835da3e90b06bd41ac",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Code protection",
+      "rule_sha256": "2cf836b77e34d6ccb63cf6ce28945bbf1d2ade367de91c927cb597615d83f8d4",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Standalone delivery",
+      "rule_sha256": "ccdac38504a3368c60a1b0e74261727e0e531a6d79a634976b0e6db19d36825b",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Standalone delivery",
+      "rule_sha256": "26ff11b6bbfff2bb9c691994a519b6ecf3f8b6b26d18504c04727161d297f918",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Standalone delivery",
+      "rule_sha256": "b974d85303b44d09c1e5a20db611b4aaa52ea34d01364f967c15b427693e507e",
+      "status": "preserved",
+      "material_change": null
+    },
+    {
+      "original_file": "skills/technical-blog-editor/SKILL.md",
+      "original_heading": "## Paired studio workflow",
+      "rule_sha256": "00b5ceada0a408d24ccfb5f96016b7e4b074fdbe543e7eba2b80f0efb4e22db3",
+      "status": "preserved",
+      "material_change": null
+    }
+  ]
+}

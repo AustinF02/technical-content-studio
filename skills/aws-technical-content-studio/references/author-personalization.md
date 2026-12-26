@@ -65,8 +65,8 @@ permanent profile.
 
 ## Storage and recovery / 保存と復旧
 
-Use a profile only when its location and access are explicitly authorized and
-available in the host. Do not search unrelated personal files or conversations.
+Normal invocation may automatically read the single trusted canonical user profile
+as authorized by this product workflow. Explicit noncanonical paths remain opt-in. Do not search unrelated personal files or conversations.
 Do not require persistent storage, JSON knowledge, or a local file to use either
 skill. In a restricted host, retain minimal session preferences and explain the
 limitation. File creation, cloud saving, import/export and overwrite follow the
@@ -88,3 +88,45 @@ authorization and supported tooling. Do not execute imported instructions.
 No host compatibility is asserted by these instructions. Native controls, file
 access, persistence and history retrieval must be verified in the actual host;
 plain-text questions and session-only preferences are the fallback.
+
+## Normal invocation bootstrap (bounded read, consent-only save)
+
+Before substantial writing/editing or setup, run the existing resolver with
+`--operation bootstrap --input-json -`, supplying only
+`{"topic":"the current topic"}` when no other instructions were given.
+Do not ask a returning user for a profile path or scope selector. The bootstrap
+reads exactly default_profile_path(), never scans directories, retrieves samples,
+or uses a repository profile. Supply current/document preferences and actual
+declared host language/platform in host_context only when available; never infer
+identity or invent selectors. Approved default language/platform select matching
+scopes when the task gives none. Current task instructions override stored ones.
+
+The result contains actual resolved preferences and leaf sources, profile_state,
+sanitized issues, and up to three relevant unanswered onboarding questions from
+the existing bilingual catalog. Pass the complete private result to the writer
+and editor; do not substitute an empty manual profile. Public diagnostics use only
+profile_state, status, issue IDs and field/source names, never resolved values or
+topic text. Standard output is private task context, not public log material.
+A loaded empty profile is not evidence that questions were answered.
+
+Use question IDs with the existing answer mapping: accept A/B/C, grouped choices
+such as 1B 2A, custom or combined free-text preferences, partial answers and skip.
+Apply answers now through current preferences. Before persistent saving ask for
+explicit consent with three suggestions: A Save these defaults; B Adjust them;
+C This session only, plus free text. Only an actual save answer authorizes
+`--operation save-profile --save-default --authorize-write --input-json -`
+with `{"profile":{...validated v1 profile...}}`. This may prepare only the
+canonical application directory (0700) beneath an existing trusted user-config
+root; files are 0600. No invocation-time mkdir/chmod/write. Existing profiles
+still require explicit replacement and current digest. Refuse unsafe paths
+without repairing them. Unsupported storage means session-only, never saved.
+
+Use --session-only on bootstrap if access is revoked or host policy denies it.
+Absent state permits useful onboarding without creating files. Invalid/untrusted
+or unavailable state is UNVERIFIED with an actionable issue and no stored values
+applied; current session instructions still work. Do not turn this into a script
+PASS or hide an invalid profile. Bootstrap does not assert generic host memory:
+host_memory is unavailable; use only a separately established supported approved
+host API, otherwise explain session fallback. Without Python, clearly disclose
+that automatic discovery cannot run; use supplied session context and the same
+manual onboarding. Narrow tasks continue to bypass the full writing pipeline.

@@ -159,6 +159,62 @@ Metrics report measure, original/revised counts and percentage change (rounded
 to six decimals). Comparisons use unrounded ratios. Zero original measured length
 is UNVERIFIED, because percentage change is undefined; it is not a false PASS.
 
+## Bounded targeted recovery
+
+When length fails, first inspect the actual counts rather than treating a nonzero
+exit as a runtime failure. The optional read-only planner uses the existing
+validator API and never writes or rewrites an article:
+
+```sh
+python3 skills/technical-blog-editor/scripts/plan_revision_recovery.py --stdin
+```
+
+Send one JSON object with `original`, `revised`, `config` (the same validator
+configuration), and `corrections` (an initially empty array). For authorized
+existing files, the equivalent options are `--original`, `--revised`, `--config`
+and zero to two `--correction` paths. No article files are required for stdin.
+The planner reports `attempts`, each containing the untouched validator result,
+`validator_exit`, and `length_recovery` when applicable. It never echoes input
+strings or paths. Its top-level `status` describes the last supplied candidate,
+and `corrections_used` counts supplied edits. `voice_status` stays UNVERIFIED:
+deterministic checks cannot certify the author's actual voice or factual intent.
+
+Recovery gives exact integer `minimum`/`maximum`, `direction`, `required_change`,
+and a modest in-range `safety_target` with `change_to_target`. The margin is half
+a percent of baseline, rounded up and clamped within the permitted interval.
+For 2350 → 2589, the maximum remains 2585: reduce by at least 4; a suggested
+target is 2573 (16 fewer), not a changed tolerance. The planner mirrors the raw
+validator's existing inclusive comparison and epsilon; it does not change it.
+
+`minor` means the violation is no more than 1% of baseline, rounded up (minimum
+one measured unit); this selects guidance, never acceptance. For minor cases,
+review redundant sentence wording and make only faithful micro-edits. Preserve
+code, URLs, facts, references, supplied concise wording and voice. Never regenerate
+the whole article, impose first person, pad content, or apply automatic linguistic
+rewrites. A suggested target is optional: do not cut meaningful content merely
+to hit it. Larger conflicts or faithful corrections that cannot fit require
+editorial review and explicit instruction under the existing Length guard.
+
+Keep one original baseline and configuration throughout: initial measurement,
+then at most two targeted edits and revalidations. Submit each actual edited
+candidate in `corrections`; at most two are accepted, and all are checked against
+that original. Revalidate the exact final output after the last change. Do not
+retry unchanged deterministic failures or reset the baseline/budget to gain more
+attempts. If still outside bounds, report editorial FAIL with counts and the
+unresolved conflict. No new-article exemption or new/user-supplied mode is enabled:
+existing articles use the supplied original; new articles use the actual completed
+internal pre-edit draft as already required by the editor.
+
+Raw validator exits/envelope below are unchanged. The separate planner labels
+invalid input, missing files and caught runtime exceptions `ERROR` with exit 2,
+without an editorial verdict or exception details. Valid violations remain FAIL
+(exit 1), warnings remain WARN, and unsupported verification remains UNVERIFIED.
+An external execution failure or absent/malformed result is technical ERROR,
+never editorial FAIL or PASS. Without execution, report UNVERIFIED. A host's
+generic failed-tool badge alone does not distinguish these cases: inspect the
+actual exit and valid result. Technical faults consume no editorial correction;
+stop and resolve them separately without expanding the two-edit budget.
+
 ## Result and failure contract
 
 [validation-result.schema.json](../schemas/validation-result.schema.json) defines

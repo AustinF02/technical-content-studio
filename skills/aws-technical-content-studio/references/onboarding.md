@@ -102,3 +102,8 @@ For complete profiles or instructions: perform the work with no setup prompt.
 For unavailable storage: explain once that answers apply to this session only;
 do not interrupt every task with the same warning. See
 [manual host evaluation](../../../tests/onboarding_unit/README.md).
+
+Normal invocations use the [canonical bootstrap](author-personalization.md#normal-invocation-bootstrap-bounded-read-consent-only-save).
+Use its actual resolved values to skip answered questions, not a manually empty
+profile. First-session answers need explicit save consent; a fresh later session
+can discover that trusted approved profile with a topic-only request.

@@ -74,6 +74,118 @@ https://github.com/AustinF02/technical-content-studio を一時ディレクト�
 - コピー後に、2つのスキルが使える状態か確認してください。確認できなければ「未確認」と報告し、Quick の再起動を案内してください。
 ```
 
+### 著者設定を始める・再開する
+
+インストールや clone だけでは初期設定も保存も実行しません。チャットで
+「著者設定を始めたい」「初期設定を再開」「今回はスキップ」と伝えてください。
+最初の本格的な執筆では、結果に関係する未回答項目を最初は最大3問だけ確認します。
+各質問は3つの候補と別の自由記述欄です。`1B 2A` の一括回答も可能です。
+タグだけ・軽微な校正・十分な指示がある翻訳には設定を挟みません。
+既存の回答や今回の明示指示は再質問しません。保存できない環境ではセッション内だけに適用します。
+
+> ユーザー: 日本語の技術ブログ向けに設定したい。文体は客観的に。
+> スキル: 主な読者は？ A. 初学者。B. 実務に携わるエンジニア。
+> C. 経験豊富な専門家・アーキテクト。自由記述、スキップもできます。
+> ユーザー: B。今回は保存せず、この会話だけで使って。
+
+共有の[設定契約](tests/personalization/CONTRACT.md)と
+[初期設定](skills/aws-technical-content-studio/references/onboarding.md)を両スキルが使います。
+`schema_version: 1` の設定範囲は `defaults` / `languages` / `platforms` / `projects`。
+優先順位は今回の明示指示 → 文書固有 → 承認済みプロジェクト → 媒体 → 言語 → 全般 →
+既存の既定値です。安全性・機密性・事実の正確さを設定で無効にできません。
+
+### 私的プロフィール・文例・フィードバック
+
+ユーザーが許可した私的な保存先だけを使います。公開リポジトリへ実データを置かず、
+無関係な履歴を探索せず、人格や属性を推測しません。通常は XDG_CONFIG_HOME または
+ユーザー設定領域内の `technical-content-studio` にある既定プロフィール1件だけを、通常の本格的な依頼で自動読み取りします。ディレクトリ探索や呼び出し時の作成・書き込みはしません。保存先を毎回指定する必要はありません。読み取りを拒否する場合は `--session-only` でセッション内に限定できます。保存は明示同意後だけで、対応するローカルPOSIX環境では承認された設定ディレクトリを0700、ファイルを0600で扱います。無効・危険・利用不能なプロフィールは原本を保ち、UNVERIFIED として今回の明示指示へ戻ります。ホストメモリの汎用連携は未対応です。
+Windows のパス計算はテスト対象、実機 ACL と書き込みは未確認です。
+Python が使える場合の読み取り専用例（`PRIVATE_PROFILE_PATH` は許可済みの保存先を指定）:
+
+```sh
+python3 -B skills/aws-technical-content-studio/scripts/validate_profile.py --profile "$PRIVATE_PROFILE_PATH"
+python3 -B skills/aws-technical-content-studio/scripts/resolve_preferences.py --profile "$PRIVATE_PROFILE_PATH" --language ja --platform qiita
+```
+
+この設定CLIの出力は私的なアプリデータになり得るため、公開ログへ貼り付けないでください。
+「自分の文章に合わせて」と頼む場合は、公開URL・貼り付けた文面/文書・許可した既存文例の
+3候補から選べます。観察・推定・承認済み・不確かを区別し、提案を確認するまで推定を保存しません。
+未承認の AI 原稿、公式資料、第三者の文章は本人の文体や経歴の根拠にしません。
+
+訂正は今回だけの修正、事実訂正、一時例外、将来の設定候補などに分類します。
+独立した2回で候補、3回で承認提案が既定ですが、候補は自動承認されません。
+同じ事象を重複加算せず、拒否した候補を繰り返し提案しません。
+「この設定を確認・承認・拒否・編集・除去」と範囲を指定できます。
+保存には明示許可と実際の成功が必要です。詳しくは[編集メモリ](skills/aws-technical-content-studio/references/editorial-memory.md)。
+
+インポート/エクスポートは、指定した私的なコピーを検証し、内容と範囲を確認してから行います。
+既存状態の置換には現在の SHA-256 と明示許可が必要です。CLI の `save-profile` / `record` /
+`approve` / `reject` / `edit` / `remove`、`--authorize-change`、`--authorize-write` は契約を参照してください。
+既定ではセッション内処理だけです。リセットは選択した設定だけを除去し、ファイル削除や
+全データ初期化は行いません。不正な設定・旧スキーマは原本を保持し、自動移行しません。
+復旧は検証した私的コピーと新しいダイジェストで許可された置換を行います。
+自動バックアップはありません。保存不能なら保存済みとは言わず、セッション内に戻します。
+
+### 最終成果物の Quality Gate
+
+Python標準ライブラリだけで Markdown のコード、リンク、既存の長さ、指定したタグ・表現を検査します。
+最後の変更後の本文を入力し、途中稿の合格を最終稿へ流用しません。元の記事を変更しません。
+次の例は標準入力だけを使い、記事ファイルを作りません。
+
+```sh
+printf '%s' '{"original":"# Note\nObserved behavior.","revised":"# Note\nObserved behavior.","config":{"schema_version":1}}' | python3 -B skills/technical-blog-editor/scripts/validate_revision.py --stdin --format json
+```
+
+この例の結果は `status: PASS`、終了コード0です。結果には `checks` と `disabled_checks` が含まれます。
+PASS/WARN/FAIL/UNVERIFIED と終了コード0（ブロックなし）/1（違反）/2（入力・設定エラー）/
+3（必須確認不能）を区別します。無効化した検査は別表示です。
+既定の ±10% は従来どおり表示コードも含む非空白文字数です。別の測り方は明示許可が必要です。
+HTML、完全な CommonMark、事実の根拠、本人らしさ、機密性は自動合格を保証しません。
+textlint は従来の任意の別工程です。Quality Gate 内で有効にすると UNVERIFIED となり、
+実際の textlint 実行結果とは別です。Pythonなしでは手動で比較し、未完了は未確認と報告します。
+[対応範囲と設定](skills/technical-blog-editor/references/quality-gate.md)・
+[最終検証](skills/technical-blog-editor/references/final-verification.md)を参照してください。
+
+### ホストの対応状況と移行
+
+公式資料の確認日: **2026-12-26**。公式の機能説明、リポジトリの導入例、実行証拠を区別します。
+上記のコピー用プロンプトはリポジトリの案内であり、全ホストでの導入成功を示しません。
+
+| 環境 | 公式に文書化された機能・出典 | この変更で実際に検証した範囲 | 想定フォールバック・未確認/未対応 |
+|---|---|---|---|
+| Codex CLI / IDE / desktop | [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills): SKILL.md、補助資料、任意スクリプト、明示/自動呼び出し | このローカル Orca セッションの Python CLI・合成回帰のみ | 各製品への導入、対になった `../` 参照、3候補ネイティブUI、私的設定の永続化は UNVERIFIED。実行不可ならテキスト質問・手動検査・セッション設定 |
+| Claude Code ローカル | [Claude Code Skills](https://code.claude.com/docs/en/skills): 個人/プロジェクトのスキル。Cowork・cloud はローカルの `~/.claude/skills/` を読まない | 本変更の実ホスト実行なし | 上記コピー例はローカル向け。Cowork/cloud へ同じ導入方法を適用しない。ペア参照・UI・保存は UNVERIFIED |
+| Kiro IDE / CLI と Web / mobile | [Kiro Agent Skills](https://kiro.dev/docs/skills/): workspace は全4面、global は IDE/CLI のみ。クラウド設定へのアップロードは別経路 | 本変更の実ホスト実行なし | `~/.kiro/skills/` のコピー例は IDE/CLI 向け。Web/mobile の共有配置・実行・保存は UNVERIFIED |
+| ChatGPT | [Build skills](https://learn.chatgpt.com/docs/build-skills)・[Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt): standalone と plugin で利用面が異なり、対象プラン・製品提供状況・管理者設定に依存 | 本変更の実ホスト実行なし | インポート可否、対の `../` 配置、3候補ネイティブUI、Python、私的プロフィール保存は UNVERIFIED。権限不足なら自動導入せず手動/セッション利用 |
+| AWS Quick Web / desktop | [Skills](https://docs.aws.amazon.com/quick/latest/userguide/working-with-skills.html): Skills → Create → From file（.md/.zip）または From folder（SKILL.md と参照）で確認後保存 | 旧Web体験の記録は維持。本変更の取り込み/実行なし | UIインポートは手動コピーの代案。両スキルの参照解決・私的設定・3候補UIは UNVERIFIED。下記実行権限の差を確認 |
+| 制限された企業環境 | 組織ポリシーと実ホストで機能を確認 | 実ホスト検証なし | Python/保存禁止なら自動検査/永続化は利用不可。許可範囲で手動検査・セッション設定 |
+
+[Quick のセキュリティ資料](https://docs.aws.amazon.com/quick/latest/userguide/ai-and-agent-security.html)
+では、Webのコードはインターネットなし・会話終了で消えるサービス管理サンドボックス、
+desktop はローカルOSサンドボックスで、フォルダ権限と実行権限の制御を受けます。
+desktop のパッケージ追加は非対応で、会話内の変数は実行間で残ります。
+ホストのメモリ機能は、このリポジトリの承認済みプロフィール保存の実装証拠ではありません。
+どのホストも導入だけでファイル作成・保存・公開を許可しません。チャット優先を維持します。
+
+Quick の既存手動取り込みでは、新しい `schemas/` と汎用 `examples/` も必要な参照として保存し、
+参照を名前で解決してください。スクリプトを省いた場合は手動検査となり、自動検査済みとは報告できません。
+更新時は両フォルダを一緒に扱い、私的設定を公開側へコピーせず、既存フォルダの上書きは確認してください。
+版1以外の設定は変換しません。旧ルール保持の一覧は[統合チェックリスト](tests/integration/README.md)。
+復帰するときは以前のスキル版へ戻し、私的プロフィールは変更せず保管します。
+
+### ローカル検証
+
+```sh
+python3 -B scripts/verify_offline.py
+```
+
+このコマンドは構文、相対参照、旧規則保持、基盤31件・品質45件・選択肢2件、独立回帰135件を実行します。
+ラウンド1では現ホストの意味評価18件の実応答をレビュー担当モデルが記録し、暫定採点しました（各4/4）。人による評価と隔離ホスト手順は未確認で、別ホスト対話25件も UNVERIFIED です。自動テストの合格数に加えません。
+通常記事の別プロセス計測は `python3 -B tests/evaluation/run_evaluation.py --post-fix-probes`。
+公開CIのオフライン検証は個人の `.blocklist` を生成せず、機密検査の代替でもありません。
+履歴セキュリティ方針の独立レビューが済むまで、コミット・公開ゲートは別途保留です。
+ビジネス効果・本人らしさの満足度・実ホスト互換性は今後の実利用で評価します。
+
 ### 2つのスキルの使い分け
 
 | スキル | こんなときに | 主な作業 |
@@ -283,6 +395,125 @@ Clone https://github.com/AustinF02/technical-content-studio into a temporary dir
 - Do not write credentials or personal information into any file.
 - After copying, check that both skills are available. If you cannot confirm it, report it as "unverified" and tell me to restart Quick.
 ```
+
+### Start or resume author setup
+
+Cloning and installation do not run onboarding or write preferences. Say “start author setup”,
+“resume setup” or “skip setup”. A substantial task asks only consequential unanswered
+questions, at most three initially. Each offers exactly three suggestions and separate free
+text; grouped answers such as `1B 2A` work. Tags, small corrections and sufficiently specified
+translations skip setup. Returning users and current explicit answers are respected.
+
+> User: Set up my technical blog preferences. Keep the tone objective.
+> Skill: Primary audience? A. Beginners. B. Practicing engineers.
+> C. Experienced professionals and architects. You can type a custom answer or skip setup.
+> User: B. Apply this to this conversation only.
+
+Both skills share the [v1 contract](tests/personalization/CONTRACT.md) and
+[onboarding](skills/aws-technical-content-studio/references/onboarding.md).
+Profile scopes are `defaults`, `languages`, `platforms`, `projects`; precedence is current >
+document > approved project > platform > language > global > skill defaults.
+Preferences cannot waive security, confidentiality or factual integrity.
+
+### Private profiles, samples and feedback
+
+Use only an explicitly authorized private location outside this public repository. The host
+may propose its user configuration directory / `technical-content-studio`, including XDG
+configuration where available. Normal substantial requests automatically read exactly the canonical default profile, without directory searches, invocation-time creation or writes, or repeated path questions. Use bootstrap `--session-only` to revoke profile access. Saving requires explicit consent; supported local POSIX storage uses a 0700 application directory and 0600 files. Invalid, unsafe or unavailable state remains intact and UNVERIFIED, with current session instructions available. Generic host-memory integration is unsupported. Windows
+path calculation is tested; native Windows writes/ACLs are unverified. Without storage,
+preferences remain session-only. Do not search unrelated history or infer identity.
+
+Read-only CLI examples (`PRIVATE_PROFILE_PATH` selects an authorized private location):
+
+```sh
+python3 -B skills/aws-technical-content-studio/scripts/validate_profile.py --profile "$PRIVATE_PROFILE_PATH"
+python3 -B skills/aws-technical-content-studio/scripts/resolve_preferences.py --profile "$PRIVATE_PROFILE_PATH" --language en --platform medium
+```
+
+Resolver output may contain private application data; keep it out of public logs.
+“Match my writing” offers a public URL, pasted text/document, or authorized existing samples.
+Analysis separates observed, inferred, approved and uncertain characteristics. Inferences
+are not saved without approval. Unapproved AI drafts, documentation and third-party writing
+are not evidence of the author's voice or biography. Private samples are not uploaded to a
+style service without explicit authorization.
+
+Feedback is classified before retention: document/factual corrections and temporary exceptions
+stay scoped. The defaults are two independent occurrences for a candidate and three for an
+approval suggestion; neither approves automatically. Duplicate events are not counted twice,
+and rejected candidates stay suppressed. Request review, approval, rejection, editing or removal
+of a specific preference. See [editorial memory](skills/aws-technical-content-studio/references/editorial-memory.md).
+
+Import/export uses a requested private copy, validation and scope review. Replacement requires
+explicit authorization and the current SHA-256. The contract documents CLI operations
+`save-profile`, `record`, `approve`, `reject`, `edit`, `remove`, `--authorize-change`,
+`--authorize-write`, `--output`, `--replace` and `--expected-digest`. Without an output target,
+operations are session-only. Reset only the selected preferences; do not delete profile files
+or unrelated data. Invalid/older schemas are preserved, never silently migrated. Restore from
+a validated private copy with authorization and a fresh digest; no automatic backups exist.
+Storage failure must report session-only behavior rather than successful persistence.
+
+### Quality Gate on the final output
+
+The stdlib-only read-only Markdown validator checks protected code, references, legacy visible
+length and configured metadata/expressions. Validate the exact final body after the last edit,
+not an intermediate draft. This example needs no article files:
+
+```sh
+printf '%s' '{"original":"# Note\nObserved behavior.","revised":"# Note\nObserved behavior.","config":{"schema_version":1}}' | python3 -B skills/technical-blog-editor/scripts/validate_revision.py --stdin --format json
+```
+
+The example returns `status: PASS`, exit 0, with `checks` and `disabled_checks` arrays.
+Statuses are PASS/WARN/FAIL/UNVERIFIED; exits are 0=no blocking violation, 1=violation,
+2=invalid input/config/execution, 3=required verification unavailable. Disabled checks are separate.
+The ±10% default counts displayed code and non-whitespace visible characters; alternate measures
+require explicit authorization. No HTML/full CommonMark, factuality, voice or confidentiality
+certification is claimed. textlint remains a separate optional workflow; enabling it inside the
+Python validator reports UNVERIFIED, separately from an actual textlint run. Without Python,
+compare manually and report unfinished checks as unverified. See the
+[supported subset](skills/technical-blog-editor/references/quality-gate.md) and
+[final verification](skills/technical-blog-editor/references/final-verification.md).
+
+### Host evidence, updates and recovery
+
+Official documentation checked **2026-12-26**. Product documentation, repository setup guidance
+and executed evidence are separate. The existing copy prompts are repository guidance, not
+proof of successful installation on every host.
+
+| Environment | Official documented capability and source | Actually tested for this change | Expected fallback; unverified/unsupported |
+|---|---|---|---|
+| Codex CLI / IDE / desktop | [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills): SKILL.md, resources, optional scripts, explicit/automatic invocation | Local Python CLI and synthetic regressions in this Orca session only | Installation, paired `../` references, native three-choice controls and private persistence UNVERIFIED. Use text questions/manual review/session settings if execution is unavailable |
+| Local Claude Code | [Claude Code Skills](https://code.claude.com/docs/en/skills): personal/project skills; Cowork/cloud do not read local `~/.claude/skills/` | No real-host run of this change | Copy example is local-only; do not apply it to Cowork/cloud. Paired layout, controls and persistence UNVERIFIED |
+| Kiro IDE / CLI versus Web / mobile | [Kiro Agent Skills](https://kiro.dev/docs/skills/): workspace skills on all four surfaces; global skills only IDE/CLI; cloud upload is separate | No real-host run | Global-folder copy targets IDE/CLI. Shared layout, execution and persistence on Web/mobile UNVERIFIED |
+| ChatGPT | [Build skills](https://learn.chatgpt.com/docs/build-skills) and [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt): standalone/plugin surfaces differ; availability depends on eligible plan, surface and administrator settings | No real-host run | Import, paired `../` layout, native three-choice UI, Python and private profile persistence UNVERIFIED. Use permitted manual/session fallback when unavailable |
+| AWS Quick Web / desktop | [Skills](https://docs.aws.amazon.com/quick/latest/userguide/working-with-skills.html): Skills → Create → From file (.md/.zip) or From folder (SKILL.md/resources), review then save | Historical web account retained; no new integration run | UI import is an alternative to manual copying. Paired references, private profiles and native three-choice UI UNVERIFIED; check execution differences below |
+| Restricted enterprise | Check organization policy and actual host | No host run | Python/storage prohibited means automated checks/persistence unavailable; use permitted manual/session fallback |
+
+[Quick security documentation](https://docs.aws.amazon.com/quick/latest/userguide/ai-and-agent-security.html)
+distinguishes the web's service-managed, no-internet, conversation-lifetime sandbox from
+desktop's local OS sandbox governed by folder and execution permissions. Desktop does not
+support package installation; its variable namespace persists within the conversation.
+Host memory is not evidence that this repository's approved private-profile storage works.
+Installation alone authorizes no file creation, persistence or publication. Chat-first delivery remains.
+
+For the existing manual Quick import, also retain needed `schemas/` and generic `examples/`
+references and resolve cross-skill references by name. Omitting scripts means manual review,
+not automated PASS. Update both skill folders together; confirm overwrites and keep private
+profiles separate. Non-v1 schemas have no automatic migration. See the
+[preservation checklist](tests/integration/README.md). To roll back, restore the previous skill
+version while retaining private profiles unchanged.
+
+### Local verification
+
+```sh
+python3 -B scripts/verify_offline.py
+```
+
+This runs syntax/reference/rule-preservation checks, 31 foundation tests, 45 quality tests,
+2 catalog tests and 135 independent regression assertions. Round-one evidence records 18 actual current-host responses provisionally scored 4/4 by the reviewer model; human ratings and the isolated-host protocol remain unverified, as do the 25 other-host cases. These are never counted as automated passes. Measure ordinary
+article latency with `python3 -B tests/evaluation/run_evaluation.py --post-fix-probes`.
+Public offline CI does not create a private `.blocklist` or replace security review. The
+commit/publication gate remains separate pending independently reviewed history policy.
+Business outcomes, genuine voice satisfaction and real-host compatibility need future user evidence.
 
 ### Which skill should I use?
 

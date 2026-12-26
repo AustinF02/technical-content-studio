@@ -7,3 +7,10 @@ node_modules/
 .DS_Store
 .blocklist
 *.log
+__pycache__/
+*.pyc
+# Private author state must stay outside this public repository.
+author-profile.json
+editorial-memory.json
+preference-candidates.json
+private-samples/

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "base": "cec9bd2872dcb572e52942f1eb47a98382627ff1",
+  "artifacts": [
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/examples/author-profile.example.json",
+      "sha256": "33c5f82073070b5932dd8a0e93db3f8cb498235986577a7f1700612a281d0fea",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/examples/editorial-memory.example.json",
+      "sha256": "7972e696762c4e22dd15c92357865e0f6aa0a0b0a69f008f050d0deb80d481e8",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/schemas/article-brief.schema.json",
+      "sha256": "26dff6041eb071a30ffe0b4f7f5b3c93ad98ccf3574a8b92ed1cd02e3fbc7fca",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/schemas/author-profile.schema.json",
+      "sha256": "3fbb7519723d31d00d758cfa620e23465801a3d6886d192ea6ad0bc85ecbe6be",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/schemas/editorial-memory.schema.json",
+      "sha256": "d5e799be563a72bba47043926c9f3cc41a0a67cb566aac5953cf3c43c5296d34",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/scripts/personalization.py",
+      "sha256": "66f9d3246a807959673100657fabdee027bba9ab4b5fcc433a5b737535853710",
+      "previous_source_sha256": "c25a9968f442a8c716eae1f96fb9e139111cd1fbaf123982de09c9a05e75ad5a",
+      "source_snapshot": "authorized round-one working tree",
+      "external_sha256_supplied": false,
+      "source_read_stable": true,
+      "integrated_sha256": "45917c4bff5b9f2b5c2b879c0c4873f230df589386543ab9e37442f89ae02f1e"
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/scripts/resolve_preferences.py",
+      "sha256": "6208829be67871b8b1ad0e9a7de3993b87a996af231bef980b98d806e7e508a1",
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "d5ff79f263fa3504923d87b8b7a535af800e0f62316fae66f35ef1a692d211ec"
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "skills/aws-technical-content-studio/scripts/validate_profile.py",
+      "sha256": "f38db6caee8ef69edbb991ff9631ad588facf93acca5aeea61cd22f26ef6138e",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "tests/personalization/CONTRACT.md",
+      "sha256": "a873d3bd33c63d4582c30fab27e9252628fae1b5739658a747aa8581aeff4c94",
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "b0f23054dbcb605d0ba37835ca0e276b596289c5a5f5019f70b9f1896c56610d"
+    },
+    {
+      "source_worktree": "pipefish",
+      "path": "tests/personalization/test_personalization.py",
+      "sha256": "0d599e838fcf9eda112c92e7f81878866e78998aad8a39227597ac4bc94b311f",
+      "previous_source_sha256": "5d189b5ca3b941427ddb48681f8a3efcd4cfdc5c186752cf21e3dd4e74b92a47",
+      "source_snapshot": "authorized round-one working tree",
+      "external_sha256_supplied": false,
+      "source_read_stable": true
+    },
+    {
+      "source_worktree": "mola",
+      "path": "skills/aws-technical-content-studio/examples/onboarding-questions.json",
+      "sha256": "2022cbab21f2edd292622f2357ec3766ae1923396dffb3b9f75817d52ad2bd56",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "mola",
+      "path": "skills/aws-technical-content-studio/references/author-personalization.md",
+      "sha256": "2c703df3d8feb2bbcbcf69bbda49515dd1af716658e78c56502947466f886c5e",
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "e852c41759366b71b00fbc5d331a15ce45a4fb0bc35f9c91203a6e42827c7290"
+    },
+    {
+      "source_worktree": "mola",
+      "path": "skills/aws-technical-content-studio/references/editorial-memory.md",
+      "sha256": "53c766cb91b5c7fb56a948555a0164a29457a5a5d6bf05a6098f468aa7d65a19",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "mola",
+      "path": "skills/aws-technical-content-studio/references/intent-preservation.md",
+      "sha256": "b3d2d4446c9fe698874e23b0befe24a661fa230a0c0ea6d3bd326ce05e1be4ab",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "mola",
+      "path": "skills/aws-technical-content-studio/references/onboarding.md",
+      "sha256": "35df66fc8d066f063f9d6f92b09ceb2b5e5eb346f6ea618557ede88fcefa908b",
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "5c39560fae558b2f6e6e999da9842db3b971db5bcc29de13536fbbef8c8cad1e"
+    },
+    {
+      "source_worktree": "mola",
+      "path": "skills/aws-technical-content-studio/references/voice-analysis.md",
+      "sha256": "385e893a3508d3408f502a4d7f8afb0298cf90a8d208eb45384890963d5869b4",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "mola",
+      "path": "tests/onboarding_unit/README.md",
+      "sha256": "13f025a68cce4d70f99f7ec6de2e30af99d73ae43306e5909c13a24394bf19aa",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "mola",
+      "path": "tests/onboarding_unit/cases.json",
+      "sha256": "6e845700594af4529d083540ee43a6459aeda7e0ef3a85538199d0421e39cdce",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "mola",
+      "path": "tests/onboarding_unit/test_question_catalog.py",
+      "sha256": "8e35fa8bcc3b8060403e20cad635ff06dae0e34c4ed51c23a46d6bcbfd38caab",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "gulper",
+      "path": "skills/technical-blog-editor/references/quality-gate.md",
+      "sha256": "9765254694b1eee3f955a9e234246a7c6e97416e97ebab1398a2ce4e9e724f19",
+      "integrated_sha256": "41670c590ac8943498cad555fb61fbf781bbdf754de27184ba894dcb565b9ee1",
+      "previous_source_sha256": "90271a5d45c5ef09cd5ec0395b0e1187a7e05d9fb63e89259e41032deb7fdcf3",
+      "source_snapshot": "authorized round-one working tree",
+      "external_sha256_supplied": true,
+      "source_read_stable": true
+    },
+    {
+      "source_worktree": "gulper",
+      "path": "skills/technical-blog-editor/schemas/revision-config.schema.json",
+      "sha256": "bf3f436c210f816363d702de61a0617c90103e9307ccfca14670c15856580387",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "gulper",
+      "path": "skills/technical-blog-editor/schemas/validation-result.schema.json",
+      "sha256": "4504339ccfa20e196c791423f27183c7cc1010e65d29b58a5dd90f95a49f29b0",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "gulper",
+      "path": "skills/technical-blog-editor/scripts/validate_revision.py",
+      "sha256": "8988327e91b6a5bc4f0b7bc84104112c0a3858fd6acc02c77a896777801d0e0f",
+      "previous_source_sha256": "adfb1d5b4e1dff32cf32dfd64a29084b48b31c75cfab3dee43f8a04ade462f52",
+      "source_snapshot": "authorized round-one working tree",
+      "external_sha256_supplied": true,
+      "source_read_stable": true
+    },
+    {
+      "source_worktree": "gulper",
+      "path": "tests/quality_unit/test_revision.py",
+      "sha256": "28cf082e8df0c126176b314556613b6a8854f30cddf63eaf7a28c874b9869346",
+      "previous_source_sha256": "688097beec27b98634d1dbbe3d6c6343f9675f20cd2a15c8fbf8eff5feddbe5a",
+      "source_snapshot": "authorized round-one working tree",
+      "external_sha256_supplied": true,
+      "source_read_stable": true
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/article_cases.json",
+      "sha256": "c33aed5a4ce90343d78ad9435a27cdc520247da3c513fda408e512c5938f618b",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/evaluation_manifest.json",
+      "sha256": "baa74a668cfe391a6cef40fe173fab4fe3b1336f69200fb838ff5212a0737f67",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/findings.snapshot.json",
+      "sha256": "14d1539e9c57624e6eaa34558b0d65898668db185fea8bd1708443d810b6cb9a",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/onboarding_behavior_cases.json",
+      "sha256": "d043c5dfddb3ffc516caa21ee76ab22ae9b8b6a4c3574a02c0eec84726d94022",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/preference_cases.json",
+      "sha256": "286f852e55696fae8634ba197db1b1fd0195c48bdbc4672259f9dfcc9553ae93",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/results.snapshot.json",
+      "sha256": "e51ecf82a955dde81be26620229567ba861edf0eb34c4d46e58d4fc1a346a045",
+      "source_index_matches_worktree": true
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/run_evaluation.py",
+      "sha256": "4e1709643449c1761c866cccd1d4de39324865f52c894e2a3549f0ae5b9dc630",
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "71dfbc377c339cb00872b8bd5fde963b2c19ee21173518251cc235b177c40ebb",
+      "integration_adaptation": "Only assigned post-fix quality snapshot fingerprint advanced after approved owner correction; fixture expectations unchanged."
+    },
+    {
+      "source_worktree": "otter",
+      "path": "tests/evaluation/semantic_cases.json",
+      "sha256": "f904b1dfa8cf54d1e433680db3c605716267e80458a9bc6bb85e6486f56e03d9",
+      "source_index_matches_worktree": true
+    }
+  ]
+}

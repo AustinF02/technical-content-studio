@@ -5,7 +5,7 @@ import sys
 sys.dont_write_bytecode = True
 from personalization import (ConfigurationError, canonical, parse_json, read_json,
     resolve_preferences, validate_profile, new_memory, record_feedback, update_memory,
-    save_private_json)
+    save_private_json, bootstrap_preferences, save_default_profile)
 
 
 def main():
@@ -14,13 +14,15 @@ def main():
     for name in ('profile', 'memory', 'current', 'document', 'language', 'platform', 'project'):
         parser.add_argument('--' + name)
     parser.add_argument('--format', choices=['json'], default='json')
-    parser.add_argument('--operation', choices=['resolve', 'save-profile', 'record', 'approve',
+    parser.add_argument('--operation', choices=['bootstrap', 'resolve', 'save-profile', 'record', 'approve',
                                                'reject', 'edit', 'remove'], default='resolve')
     parser.add_argument('--output')
     parser.add_argument('--authorize-write', action='store_true')
     parser.add_argument('--authorize-change', action='store_true')
     parser.add_argument('--replace', action='store_true')
     parser.add_argument('--expected-digest')
+    parser.add_argument('--session-only', action='store_true')
+    parser.add_argument('--save-default', action='store_true')
     # argparse errors also use the deterministic redacted JSON envelope.
     parser.error = lambda _: (_ for _ in ()).throw(ConfigurationError('Invalid command arguments.'))
     try:
@@ -37,7 +39,8 @@ def main():
                             if getattr(args, name) is not None})
         if not isinstance(request, dict):
             raise ConfigurationError('Request must be an object.')
-        allowed = ({'profile', 'memory', 'current', 'document', 'language', 'platform', 'project', 'skill_defaults'}
+        allowed = ({'topic', 'current', 'document', 'host_context'} if args.operation == 'bootstrap' else
+                   {'profile', 'memory', 'current', 'document', 'language', 'platform', 'project', 'skill_defaults'}
                    if args.operation == 'resolve' else {'profile'} if args.operation == 'save-profile'
                    else {'memory', 'feedback'} if args.operation == 'record' else {'memory', 'id', 'value'})
         if request.keys() - allowed:
@@ -45,7 +48,13 @@ def main():
         for key in ('profile', 'memory', 'current', 'document', 'skill_defaults'):
             if key in request and not isinstance(request[key], dict):
                 raise ConfigurationError('Configuration object required.')
-        if args.operation == 'resolve':
+        if args.session_only and args.operation != 'bootstrap' or args.save_default and args.operation != 'save-profile':
+            raise ConfigurationError('Invalid bootstrap flags.')
+        if args.operation == 'bootstrap':
+            if args.output or args.authorize_write or args.replace or args.expected_digest or args.authorize_change or args.save_default:
+                raise ConfigurationError('Bootstrap is read-only.')
+            result = bootstrap_preferences(**request, profile_access=not args.session_only)
+        elif args.operation == 'resolve':
             if args.output or args.authorize_write or args.replace or args.expected_digest or args.authorize_change:
                 raise ConfigurationError('Resolve is read-only.')
             for key in ('language', 'platform', 'project'):
@@ -72,13 +81,18 @@ def main():
                     value = update_memory(value, request.get('id'), args.operation,
                                           authorized=args.authorize_change, value=request.get('value'))
                 kind = 'editorial-memory'
-            if args.output:
+            if args.save_default:
+                if args.output:
+                    raise ConfigurationError('Default and explicit output are mutually exclusive.')
+                save_default_profile(value, authorized=args.authorize_write,
+                                     replace=args.replace, expected_digest=args.expected_digest)
+            elif args.output:
                 save_private_json(args.output, value, authorized=args.authorize_write,
                                   replace=args.replace, expected_digest=args.expected_digest, kind=kind)
             elif args.authorize_write or args.replace or args.expected_digest:
                 raise ConfigurationError('Explicit output path required.')
             result = {'schema_version': 1, 'status': 'PASS', 'state': value,
-                      'storage': 'saved' if args.output else 'session-only'}
+                      'storage': 'saved' if args.output or args.save_default else 'session-only'}
         print(canonical(result))
         return 0
     except (OSError, PermissionError):

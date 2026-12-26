@@ -20,8 +20,8 @@ Use the following workflow for requested decks and slide redesigns, including te
 
 Before designing a new deck or redesigning slides, confirm the color scheme for this request. There is no fixed palette. If the user explicitly chose colors, requested a template or asked to keep the existing theme, honor that choice without asking again. Otherwise ask once in the user's language and wait for an answer before styling or generating slides. Do not infer consent from silence or carry over another user's palette.
 
-- Japanese example: 「スライドの配色はどうしますか？ コーポレートカラー、既存のテンプレート、好きな色（カラーコードも可）、おまかせから選べます。」
-- English example: “What colors should I use for the slides? You can share brand colors, a template, specific colors or hex codes, or let me choose.”
+- Use P1 in [onboarding-questions.json](../examples/onboarding-questions.json): exactly three suggestions (corporate blue, muted/Morandi-inspired, topic-based automatic choice), plus a separate free-text invitation for HEX colors, brand guidelines or a supplied template. Use the question's Japanese or English wording. Do not add a fourth option.
+- The default remains confirmation for each new deck. An explicit authorized preference to reuse a palette answers that question for its intended scope; do not infer reuse from an unrelated saved color or silence. See [onboarding](onboarding.md#presentations--プレゼンテーション) for P2–P4 and supported persistence.
 - If the user delegates the choice, select a readable palette suited to the audience. If a requested brand guide or template is missing, ask for it or the relevant colors. Reuse the confirmed choice for revisions to this deck unless the user changes it.
 - Skip the color question for outlines, scripts, reviews and content-only edits that preserve the design.
 
@@ -47,6 +47,13 @@ For a Japanese three-minute script, target 750–950 characters in the spoken bo
 Use natural professional spoken Japanese for an internal audience and concise spoken English when asked. Explain acronyms once, limit new concepts, and end with a concrete learning or requested action. Include the user's requested QR-code prompt, acknowledgements, or actual participation plans if supplied. Do not invent future attendance, company funding, results, event dates, or event benefits. Keep stage directions outside the spoken body.
 
 Write the script to a temporary UTF-8 file containing only spoken text and run:
+
+For chat-only delivery, do not create a file merely to count text. With available
+execution, count the exact final spoken string in memory using the same
+non-whitespace Unicode count and scaled bounds specified above. Report the count
+and method without claiming `check_content.py` ran. Without execution, disclose
+that automated counting is unverified; never invent a measured result. The file
+command below applies only when an authorized file workflow is already in use.
 
 `python scripts/check_content.py script.txt --kind script --minutes 3`
 
