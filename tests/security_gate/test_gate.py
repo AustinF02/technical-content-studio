@@ -57,12 +57,25 @@ class GateTests(unittest.TestCase):
         self.install_policy()
 
     def install_policy(self):
-        for name in ("security_gate.py", "guarded_push.py", "security-hooks/pre-push", "check.sh"):
+        for name in ("security_gate.py", "guarded_push.py", "security-hooks/pre-push", "check.sh",
+                     "security/merge-metadata-exception.json"):
             src = SOURCE / "scripts" / name
             if src.exists():
                 dst = self.root / "scripts" / name
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
+
+    def test_exception_missing_modified_and_staged_tampering_fail(self):
+        path = self.root / "scripts/security/merge-metadata-exception.json"
+        original = path.read_bytes()
+        for raw in (original + b"\n", b"{}"):
+            path.write_bytes(raw)
+            self.assert_gate(1)
+        self.git("add", "scripts/security/merge-metadata-exception.json")
+        path.write_bytes(original)
+        self.assert_gate(1)
+        path.unlink()
+        self.assert_gate(1)
 
     def git(self, *args, env=None, ok=True, input=None):
         p = subprocess.run(["git", *args], cwd=self.root, env={**self.env, **(env or {})},
@@ -447,6 +460,167 @@ class GateTests(unittest.TestCase):
                                         and f.get("disposition") == "blocking" for f in findings))
                 refs = self.git("--git-dir", str(remote), "for-each-ref", "--format=%(refname)").stdout
                 self.assertEqual(refs, b"")
+
+    def merge_fixture(self):
+        """Real local --no-ff merge; no owner identity or network is involved."""
+        remote = Path(self.tmp.name) / "merge-receiver.git"
+        self.git("init", "--bare", "-q", str(remote))
+        self.git("remote", "add", "receiver", str(remote))
+        trust = self.freeze()
+        base = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        seeded = self.push("receiver", "refs/heads/main:refs/heads/main", trust=trust)
+        self.assertEqual(seeded.returncode, 0, seeded.stdout.decode())
+        self.git("switch", "-c", "feature")
+        (self.root / "feature.txt").write_text("synthetic feature\n")
+        self.git("add", "feature.txt")
+        head = self.commit("synthetic feature")
+        self.git("switch", "main")
+        self.git("merge", "--no-ff", "--no-edit", "feature")
+        merged = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        tree = self.git("merge-tree", "--write-tree", base, head).stdout.splitlines()[0].decode()
+        return remote, trust, base, head, tree, merged
+
+    def receiver_refs(self, remote):
+        return self.git("--git-dir", str(remote), "for-each-ref",
+                        "--format=%(refname) %(objectname)").stdout
+
+    def merge_push(self, trust, base, head, tree):
+        return self.push("--merge", base, head, tree, "receiver",
+                         "refs/heads/main:refs/heads/main", trust=trust)
+
+    def test_future_no_ff_merge_published_to_disposable_receiver(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        self.assert_gate(0, trust=trust)
+        # Local caller checks precede publication. Hosted CI is a separate gate.
+        self.git("diff", "--check", base, head)
+        result = self.merge_push(trust, base, head, tree)
+        self.assertEqual(result.returncode, 0, result.stdout.decode())
+        self.assertEqual(self.receiver_refs(remote), f"refs/heads/main {merged}\n".encode())
+
+    def test_merge_wrong_head_base_tree_and_parents_leave_receiver_unchanged(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        before = self.receiver_refs(remote)
+        old_tree = self.git("rev-parse", base + "^{tree}").stdout.decode().strip()
+        for approval in ((base, base, tree), (head, head, tree), (base, head, old_tree)):
+            self.assertNotEqual(self.merge_push(trust, *approval).returncode, 0)
+            self.assertEqual(self.receiver_refs(remote), before)
+        raw = self.git("cat-file", "commit", merged).stdout
+        changed = re.sub(rb"^tree .*?$", b"tree " + old_tree.encode(), raw, flags=re.M)
+        oid = self.git("hash-object", "-t", "commit", "-w", "--stdin",
+                       input=changed).stdout.decode().strip()
+        self.git("update-ref", "refs/heads/main", oid)
+        self.assertNotEqual(self.merge_push(trust, base, head, old_tree).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
+        for parents in ((head, base), (base,), (base, head, base)):
+            changed = re.sub(rb"^parent .*\n", b"", raw, flags=re.M)
+            changed = changed.replace(b"\nauthor ", b"\n" + b"".join(
+                b"parent " + p.encode() + b"\n" for p in parents) + b"author ", 1)
+            oid = self.git("hash-object", "-t", "commit", "-w", "--stdin",
+                           input=changed).stdout.decode().strip()
+            self.git("update-ref", "refs/heads/main", oid)
+            self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+            self.assertEqual(self.receiver_refs(remote), before)
+
+    def test_merge_actual_pre_push_oid_is_bound_to_approval(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        before = self.receiver_refs(remote)
+        hooks = Path(self.tmp.name) / "merge-hooks"
+        hooks.mkdir(mode=0o700)
+        scanner = hooks / "security_gate.py"
+        scanner.write_bytes(GATE.read_bytes())
+        hook = hooks / "pre-push"
+        hook.write_bytes((SOURCE / "scripts/security-hooks/pre-push").read_bytes())
+        hook.chmod(0o700)
+        approval = dict(oid=merged, base=base, head=head, tree=tree, dest="refs/heads/main")
+        env = {**trust, "TCS_REVIEWED_GATE": str(scanner), "TCS_REVIEWED_MERGE": json.dumps(approval)}
+        result = self.git("-c", f"core.hooksPath={hooks}", "push", "receiver",
+                          head + ":refs/heads/main", env=env, ok=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"actual-push-differs-from-approved-merge", result.stdout)
+        self.assertEqual(self.receiver_refs(remote), before)
+
+    def test_merge_existing_main_requires_approval_and_stale_remote_fails(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        before = self.receiver_refs(remote)
+        self.assertNotEqual(self.push("receiver", "refs/heads/main:refs/heads/main",
+                                     trust=trust).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
+        self.git("--git-dir", str(remote), "update-ref", "refs/heads/main", base + "^")
+        before = self.receiver_refs(remote)
+        self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
+
+    def test_merge_concurrent_remote_update_rejected_by_actual_pre_push(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        # Transfer the clean feature object without changing receiver main.
+        result = self.push("receiver", "refs/heads/feature:refs/heads/feature", trust=trust)
+        self.assertEqual(result.returncode, 0)
+        wrapper_dir = Path(self.tmp.name) / "race-bin"
+        wrapper_dir.mkdir()
+        real_git = shutil.which("git", path=self.env.get("PATH"))
+        wrapper = wrapper_dir / "git"
+        wrapper.write_text("#!/bin/sh\n" +
+                           '"' + real_git + '" "$@"\nresult=$?\n' +
+                           'if [ "$1" = "--no-replace-objects" ] && [ "$2" = "ls-remote" ]; then\n' +
+                           '  "' + real_git + '" --git-dir "' + str(remote)
+                           + '" update-ref refs/heads/main ' + head + ' ' + base + '\nfi\nexit "$result"\n')
+        wrapper.chmod(0o700)
+        self.env["PATH"] = str(wrapper_dir) + os.pathsep + self.env["PATH"]
+        result = self.merge_push(trust, base, head, tree)
+        self.assertNotEqual(result.returncode, 0)
+        # The concurrent actor's head survives; the candidate was never published.
+        expected = f"refs/heads/feature {head}\nrefs/heads/main {head}\n".encode()
+        self.assertEqual(self.receiver_refs(remote), expected)
+
+    def test_merge_new_metadata_blocks_receiver(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        before = self.receiver_refs(remote)
+        raw = self.git("cat-file", "commit", merged).stdout
+        raw = re.sub(rb"^author .*?$", b"author restricted-marker <fixture.invalid> 978307200 +0000",
+                     raw, flags=re.M)
+        oid = self.git("hash-object", "-t", "commit", "-w", "--stdin", input=raw).stdout.decode().strip()
+        self.git("update-ref", "refs/heads/main", oid)
+        self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
+
+    def test_merge_new_credential_and_policy_tampering_block_receiver(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        before = self.receiver_refs(remote)
+        path = self.root / "feature.txt"
+        original = path.read_bytes()
+        path.write_bytes(b"api_" + b"key=" + b"z" * 20)
+        self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
+        path.write_bytes(original)
+        for name in ("security_gate.py", "guarded_push.py", "security/metadata-baseline.json",
+                     "security/merge-metadata-exception.json", "check.sh", "security-hooks/pre-push"):
+            path = self.root / "scripts" / name
+            original = path.read_bytes()
+            path.write_bytes(original + b"\n")
+            self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+            self.assertEqual(self.receiver_refs(remote), before)
+            self.git("add", str(path))
+            path.write_bytes(original)
+            self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+            self.assertEqual(self.receiver_refs(remote), before)
+            self.git("add", str(path))
+
+    def test_merge_tag_raw_header_and_checkpoint_findings_block_receiver(self):
+        remote, trust, base, head, tree, merged = self.merge_fixture()
+        before = self.receiver_refs(remote)
+        self.crafted_commit(b"custom restricted-marker")
+        self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
+        self.git("update-ref", "refs/heads/crafted", merged)
+        tag = self.raw_tag(merged, "blocked", message=b"restricted-marker")
+        self.git("update-ref", "refs/tags/blocked", tag)
+        self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
+        self.git("update-ref", "refs/tags/blocked", self.raw_tag(merged, "clean"))
+        checkpoint = self.checkpoint()
+        self.git("branch", "export", checkpoint)
+        self.assertNotEqual(self.merge_push(trust, base, head, tree).returncode, 0)
+        self.assertEqual(self.receiver_refs(remote), before)
 
 
 if __name__ == "__main__":

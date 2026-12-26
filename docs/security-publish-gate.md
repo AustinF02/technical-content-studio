@@ -1,7 +1,7 @@
 # Scoped publication security prerequisite
 
-Material delta pending renewed independent review: account-number classification
-distinguishes interior decimal runs in exact 64-hex SHA256 values. Only explicitly
+The reviewed account-number classification distinguishes interior decimal runs
+in exact 64-hex SHA256 values. Only explicitly
 typed `sha256`/`*_sha256` values and whole-line scalar digests qualify, with at
 least one hexadecimal letter. Near-length, untyped and ambiguous values retain
 the original account rule. Only numeric runs fully inside the recognized value
@@ -9,9 +9,14 @@ are classified as digest bytes; every other account run and all credential and
 blocklist patterns still scan the original line. No path/content exception or
 baseline change is introduced. This is lexical classification, not proof that
 arbitrary bytes labelled SHA256 are authentic; concealed data remains a review
-risk. The prior trusted policy remains immutable until independent delta review
-and explicit selection of a new full policy SHA. No publication uses this delta
-before that selection.
+risk. The reviewed policy anchor is
+`6ec7c3e7b6a2f5f5531e5aadabcfac8584170a1d`.
+
+The merge metadata delta below is pending independent review and explicit owner
+final authorization. Its local checks and disposable publication tests grant no
+production publication authority. Real main publication and PRs 6 through 9 stay
+on HOLD. A new externally selected full policy commit is required before using
+the delta for publication; neither the candidate nor its environment selects it.
 
 Owner item 78 approved ten mandatory conditions for this repository only. The
 exception accepts an independently classified set of nine already-public commits
@@ -75,8 +80,8 @@ sets, with no original values. A finding fingerprint is SHA256 of UTF-8
 is verified, so a changed metadata value changes the commit fingerprint. There
 are 14 field matches: AUTHOR_NAME 7, AUTHOR_EMAIL 2, COMMITTER_NAME 3,
 COMMITTER_EMAIL 2. The nine redacted entries are in
-`scripts/security/metadata-baseline.json`; this file is the complete exception
-set, not a template to regenerate from findings.
+`scripts/security/metadata-baseline.json`; this file is the original inherited
+exception set, not a template to regenerate from findings. Its bytes stay unchanged.
 
 | Commit prefix (full ID in baseline) | Approved fields |
 | --- | --- |
@@ -105,6 +110,29 @@ or trailing-newline edit fails, including staged edits with a restored worktree.
 Each baseline commit must still be remote-ref reachable and reclassify as exactly
 the approved metadata fields, with zero blocked message/content/pattern findings.
 Remote reachability is a local consistency check, not fresh proof of server state.
+
+### Separate owner-acknowledged merge metadata finding
+
+`scripts/security/merge-metadata-exception.json` is a separate immutable control.
+It accepts only commit `9fe3555febe7efd4f292dbd595c5a76d34b1f907`, field
+`AUTHOR_NAME`, category `blocklist`, fingerprint
+`582c40e051e2748fa60b5f35a13a6ec5ab38ec290fc524ed70d2a3b8b77d1976`.
+Its exact raw SHA256 is
+`08dac3132855b75f0a3a5513ae2cdecc3f7f4e60cbac3ed5635666d7ed7e633a`.
+The scanner pins these bytes and includes the control in working/index/trusted
+policy equality checks. Missing, reformatted, extended or changed controls fail;
+there is no exception-digest environment input. The externally reviewed policy
+must pin the scanner, guard, hook, check, original baseline and this new control.
+Running candidate code with its own chosen policy SHA does not establish trust.
+
+Every real commit read still verifies raw Git object hashes. The predicate needs
+all four values together: another commit, field, category or reused fingerprint
+is blocking. Credentials and every other finding in the approved field remain
+blocking. Tests of this exact predicate use finding dictionaries, never fabricated
+Git objects bearing the approved ID or new exceptions for synthetic commits.
+The finding is emitted as `owner-acknowledged-unresolved-metadata`, counted
+separately from `blocking` and `inherited_metadata`. Full history remains explicitly
+UNRESOLVED; `audit` still fails. No raw identity or blocklist value is stored here.
 
 Initial bootstrap sequence, authorized by item 78:
 
@@ -158,6 +186,32 @@ actual update list is rechecked in pre-push, including source/destination Orca
 refs and every actual source object's full reachable history. The hook also
 rejects mirror/explicit updates trying to publish Orca refs. Network/server
 messages are suppressed to avoid leaking remote URLs or private diagnostics.
+
+Updating existing `refs/heads/main` additionally requires the bounded merge form:
+
+```sh
+python3 scripts/guarded_push.py --merge "$APPROVED_BASE" "$APPROVED_FEATURE_HEAD" "$APPROVED_RESULT_TREE" origin refs/heads/local-merge:refs/heads/main
+```
+
+These are full object IDs selected by the trusted caller after independent review
+and owner final authorization. Before invoking the guard, that caller must verify
+the exact feature head/base against the approval and require all applicable checks
+and hosted CI gates to pass for that exact head; missing or pending evidence means
+HOLD. The guard does not query hosted CI or confer owner authorization. Local
+synthetic checks do not demonstrate hosted CI status.
+
+The guard verifies the hash of the merge object, exactly two ordered parents
+`[approved base, approved feature head]`, its recorded tree, and the independently
+computed `git merge-tree --write-tree` result. Conflicts fail closed. It preserves
+the existing explicit main refspec support, freezes the candidate OID, runs the
+publication scanner, then rechecks the advertised remote main head against the
+approved base. Pinned runtime scanner/guard bytes and working/index policy controls
+must agree; these checks detect tampering, not a malicious replacement launcher.
+The private temporary hook receives only the frozen object IDs and rechecks the
+actual pre-push OID, destination, advertised old OID, parents and computed tree.
+The transport remains a normal non-force push. A concurrent remote update is
+rejected; a concurrent actor's update is preserved rather than rolled back.
+No persistent hook, configuration, remote or workflow is installed.
 
 This is an explicit local task guard, not an absolute server security boundary.
 Users can bypass it with another Git executable/invocation, `--no-verify`, a
