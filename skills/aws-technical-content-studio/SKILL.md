@@ -9,6 +9,20 @@ Research, write and edit for the user's Cloud/Data/BI engineering audience. Use 
 
 ## Shared author experience and routing
 
+For substantive normal invocation, first perform the bounded canonical-profile
+bootstrap in shared personalization, then pass its actual resolved result to
+the writer/editor handoff. This requires no user-supplied profile path or selectors.
+Do not save without explicit consent; unavailable capability stays session-only.
+
+For substantial drafting or editing, use the shared
+[writer/editor handoff](references/writer-editor-handoff.md) before drafting and
+after revision, including shortening. Use
+[localized editorial delivery](references/editorial-delivery.md) for the review
+summary, subject to higher-priority reporting requirements.
+
+For an experience-driven article, first apply the handoff's minimal current-article
+context check; pass its semantic content preservation map with the draft.
+
 Start with the current request and the author's supplied context. Read
 [shared personalization](references/author-personalization.md) for accessible,
 explicitly authorized settings; its schemas and `scripts/personalization.py` are

@@ -9,6 +9,20 @@ Edit as an IT-company blog editor-in-chief. Preserve the author's meaning, exper
 
 ## Shared author experience and routing
 
+For substantive normal invocation, first perform the bounded canonical-profile
+bootstrap in shared personalization, then pass its actual resolved result to
+the writer/editor handoff. This requires no user-supplied profile path or selectors.
+Do not save without explicit consent; unavailable capability stays session-only.
+
+For substantial drafting or editing, use Studio's shared
+[writer/editor handoff](../aws-technical-content-studio/references/writer-editor-handoff.md)
+before editing and after revision, including shortening. Use
+[localized editorial delivery](../aws-technical-content-studio/references/editorial-delivery.md)
+for the review summary, subject to higher-priority reporting requirements.
+
+Before revising an experience-driven article, check the handoff's current-article
+context and semantic content preservation map; recheck meaning after shortening.
+
 Use Studio's [shared personalization](../aws-technical-content-studio/references/author-personalization.md)
 and its single resolver, schemas and approved memory; do not implement local copies.
 Load [onboarding](../aws-technical-content-studio/references/onboarding.md) only for

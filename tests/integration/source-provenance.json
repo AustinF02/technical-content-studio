@@ -39,13 +39,15 @@
       "previous_source_sha256": "c25a9968f442a8c716eae1f96fb9e139111cd1fbaf123982de09c9a05e75ad5a",
       "source_snapshot": "authorized round-one working tree",
       "external_sha256_supplied": false,
-      "source_read_stable": true
+      "source_read_stable": true,
+      "integrated_sha256": "45917c4bff5b9f2b5c2b879c0c4873f230df589386543ab9e37442f89ae02f1e"
     },
     {
       "source_worktree": "pipefish",
       "path": "skills/aws-technical-content-studio/scripts/resolve_preferences.py",
       "sha256": "6208829be67871b8b1ad0e9a7de3993b87a996af231bef980b98d806e7e508a1",
-      "source_index_matches_worktree": true
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "d5ff79f263fa3504923d87b8b7a535af800e0f62316fae66f35ef1a692d211ec"
     },
     {
       "source_worktree": "pipefish",
@@ -57,7 +59,8 @@
       "source_worktree": "pipefish",
       "path": "tests/personalization/CONTRACT.md",
       "sha256": "a873d3bd33c63d4582c30fab27e9252628fae1b5739658a747aa8581aeff4c94",
-      "source_index_matches_worktree": true
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "b0f23054dbcb605d0ba37835ca0e276b596289c5a5f5019f70b9f1896c56610d"
     },
     {
       "source_worktree": "pipefish",
@@ -78,7 +81,8 @@
       "source_worktree": "mola",
       "path": "skills/aws-technical-content-studio/references/author-personalization.md",
       "sha256": "2c703df3d8feb2bbcbcf69bbda49515dd1af716658e78c56502947466f886c5e",
-      "source_index_matches_worktree": true
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "e852c41759366b71b00fbc5d331a15ce45a4fb0bc35f9c91203a6e42827c7290"
     },
     {
       "source_worktree": "mola",
@@ -96,7 +100,8 @@
       "source_worktree": "mola",
       "path": "skills/aws-technical-content-studio/references/onboarding.md",
       "sha256": "35df66fc8d066f063f9d6f92b09ceb2b5e5eb346f6ea618557ede88fcefa908b",
-      "source_index_matches_worktree": true
+      "source_index_matches_worktree": true,
+      "integrated_sha256": "5c39560fae558b2f6e6e999da9842db3b971db5bcc29de13536fbbef8c8cad1e"
     },
     {
       "source_worktree": "mola",
@@ -126,6 +131,7 @@
       "source_worktree": "gulper",
       "path": "skills/technical-blog-editor/references/quality-gate.md",
       "sha256": "9765254694b1eee3f955a9e234246a7c6e97416e97ebab1398a2ce4e9e724f19",
+      "integrated_sha256": "41670c590ac8943498cad555fb61fbf781bbdf754de27184ba894dcb565b9ee1",
       "previous_source_sha256": "90271a5d45c5ef09cd5ec0395b0e1187a7e05d9fb63e89259e41032deb7fdcf3",
       "source_snapshot": "authorized round-one working tree",
       "external_sha256_supplied": true,

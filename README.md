@@ -224,7 +224,7 @@ scripts/check.sh                  コミット前の検査(秘密情報、禁止
 
 ユーザーが許可した私的な保存先だけを使います。公開リポジトリへ実データを置かず、
 無関係な履歴を探索せず、人格や属性を推測しません。通常は XDG_CONFIG_HOME または
-ユーザー設定領域内の `technical-content-studio` を候補にできますが、自動探索・自動作成はしません。
+ユーザー設定領域内の `technical-content-studio` にある既定プロフィール1件だけを、通常の本格的な依頼で自動読み取りします。ディレクトリ探索や呼び出し時の作成・書き込みはしません。保存先を毎回指定する必要はありません。読み取りを拒否する場合は `--session-only` でセッション内に限定できます。保存は明示同意後だけで、対応するローカルPOSIX環境では承認された設定ディレクトリを0700、ファイルを0600で扱います。無効・危険・利用不能なプロフィールは原本を保ち、UNVERIFIED として今回の明示指示へ戻ります。ホストメモリの汎用連携は未対応です。
 Windows のパス計算はテスト対象、実機 ACL と書き込みは未確認です。
 Python が使える場合の読み取り専用例（`PRIVATE_PROFILE_PATH` は許可済みの保存先を指定）:
 
@@ -305,7 +305,7 @@ Quick の既存手動取り込みでは、新しい `schemas/` と汎用 `exampl
 python3 -B scripts/verify_offline.py
 ```
 
-このコマンドは構文、相対参照、旧規則保持、基盤25件・品質38件・選択肢2件、独立回帰135件を実行します。
+このコマンドは構文、相対参照、旧規則保持、基盤31件・品質45件・選択肢2件、独立回帰135件を実行します。
 ラウンド1では現ホストの意味評価18件の実応答をレビュー担当モデルが記録し、暫定採点しました（各4/4）。人による評価と隔離ホスト手順は未確認で、別ホスト対話25件も UNVERIFIED です。自動テストの合格数に加えません。
 通常記事の別プロセス計測は `python3 -B tests/evaluation/run_evaluation.py --post-fix-probes`。
 公開CIのオフライン検証は個人の `.blocklist` を生成せず、機密検査の代替でもありません。
@@ -545,7 +545,7 @@ Preferences cannot waive security, confidentiality or factual integrity.
 
 Use only an explicitly authorized private location outside this public repository. The host
 may propose its user configuration directory / `technical-content-studio`, including XDG
-configuration where available; there is no automatic lookup or directory creation. Windows
+configuration where available. Normal substantial requests automatically read exactly the canonical default profile, without directory searches, invocation-time creation or writes, or repeated path questions. Use bootstrap `--session-only` to revoke profile access. Saving requires explicit consent; supported local POSIX storage uses a 0700 application directory and 0600 files. Invalid, unsafe or unavailable state remains intact and UNVERIFIED, with current session instructions available. Generic host-memory integration is unsupported. Windows
 path calculation is tested; native Windows writes/ACLs are unverified. Without storage,
 preferences remain session-only. Do not search unrelated history or infer identity.
 
@@ -634,7 +634,7 @@ version while retaining private profiles unchanged.
 python3 -B scripts/verify_offline.py
 ```
 
-This runs syntax/reference/rule-preservation checks, 25 foundation tests, 38 quality tests,
+This runs syntax/reference/rule-preservation checks, 31 foundation tests, 45 quality tests,
 2 catalog tests and 135 independent regression assertions. Round-one evidence records 18 actual current-host responses provisionally scored 4/4 by the reviewer model; human ratings and the isolated-host protocol remain unverified, as do the 25 other-host cases. These are never counted as automated passes. Measure ordinary
 article latency with `python3 -B tests/evaluation/run_evaluation.py --post-fix-probes`.
 Public offline CI does not create a private `.blocklist` or replace security review. The

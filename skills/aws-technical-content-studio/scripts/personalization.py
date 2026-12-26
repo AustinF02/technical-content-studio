@@ -332,3 +332,106 @@ def save_private_json(path, value, *, authorized=False, replace=False, expected_
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
+
+def _trusted_profile_path(path, *, require_file=True):
+    """Bounded private POSIX state only; never repair permissions."""
+    import stat
+    if os.name != 'posix' or not path.is_absolute():
+        raise ConfigurationError('Private discovery unavailable on this host.')
+    for item in (path, *path.parents):
+        if item.is_symlink() or (item.is_dir() and (item / '.git').exists()):
+            raise ConfigurationError('Unsafe private profile path.')
+        if item.exists() and item.is_dir() and item.stat().st_uid not in (0, os.getuid()):
+            raise ConfigurationError('Foreign private profile ancestor.')
+        if item.exists() and item.is_dir() and item.stat().st_mode & 0o022:
+            # Root/system tmp ancestors may be sticky; the app directory may not.
+            if item == path.parent or not item.stat().st_mode & stat.S_ISVTX:
+                raise ConfigurationError('Unsafe private profile ancestor.')
+    parent = path.parent
+    if parent.exists():
+        info = parent.stat()
+        if info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ConfigurationError('Private application directory not trusted.')
+    elif require_file:
+        raise FileNotFoundError()
+    if path.exists():
+        info = path.stat()
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ConfigurationError('Private profile not trusted.')
+
+
+def bootstrap_preferences(*, topic='', current=None, document=None, host_context=None,
+                          profile_access=True):
+    """Normal invocation: exact canonical file, validated resolution, private handoff."""
+    current = validate_preferences({} if current is None else current)
+    document = validate_preferences({} if document is None else document)
+    if not isinstance(profile_access, bool):
+        raise ConfigurationError('Invalid profile capability.')
+    host_context = {} if host_context is None else host_context
+    if not isinstance(topic, str) or len(topic) > 4096 or not isinstance(host_context, dict):
+        raise ConfigurationError('Invalid bootstrap request.')
+    if host_context.keys() - {'language', 'platform'}:
+        raise ConfigurationError('Unknown host context.')
+    validate_preferences(host_context)
+    profile, state, issues = None, 'absent', []
+    if profile_access:
+        try:
+            path = default_profile_path()
+            _trusted_profile_path(path)
+            # Refuse symlink substitution at open and verify the opened inode.
+            import stat
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, 'rb') as stream:
+                info = os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+                    raise ConfigurationError('Private profile not trusted.')
+                raw = stream.read(MAX_BYTES + 1)
+            profile = validate_profile(parse_json(raw.decode('utf-8')))
+            state = 'loaded'
+        except FileNotFoundError:
+            state = 'absent'
+        except (ConfigurationError, UnicodeError, ValueError, RecursionError):
+            state = 'invalid-or-untrusted'
+        except OSError:
+            state = 'unavailable'
+    else:
+        state = 'session-only'
+    if state != 'loaded':
+        issues.append({'rule_id': 'profile.' + state,
+                       'explanation': 'Saved preferences were not applied.',
+                       'recovery': 'Use current session instructions; review the canonical private profile or skip setup.'})
+    contextual = copy.deepcopy(host_context)
+    contextual.update(document)
+    preliminary = resolve_preferences(profile, current=current, document=contextual)
+    selectors = {key: preliminary['resolved'].get(key) for key in ('language', 'platform')}
+    result = resolve_preferences(profile, current=current, document=contextual, **selectors)
+    result.update({'profile_state': state, 'issues': issues, 'host_memory': 'unavailable',
+                   'topic': topic})
+    if state in ('invalid-or-untrusted', 'unavailable', 'session-only'):
+        result['status'] = 'UNVERIFIED'
+    # Only explicit/approved fields count as answered; existing defaults do not.
+    catalog = read_json(Path(__file__).resolve().parents[1] / 'examples/onboarding-questions.json')
+    language = 'ja' if selectors['language'] == 'ja' else 'en'
+    fields = [('Q1', 'tone'), ('Q4', 'audience'), ('Q5', 'editing_intensity')]
+    result['onboarding'] = [dict(id=qid, **next(q for q in catalog['questions'] if q['id'] == qid)[language])
+                            for qid, key in fields if key not in result['resolved']]
+    return result
+
+
+def save_default_profile(profile, *, authorized=False, replace=False, expected_digest=None):
+    """Consent-only preparation of the app directory; never change config-root mode."""
+    validate_profile(profile)
+    if authorized is not True:
+        raise ConfigurationError('Explicit save consent required.')
+    path = default_profile_path()
+    _trusted_profile_path(path, require_file=False)
+    if not path.parent.exists():
+        config = path.parent.parent
+        if not config.is_dir() or config.is_symlink():
+            raise ConfigurationError('User configuration root must already exist.')
+        if config.stat().st_uid != os.getuid() or config.stat().st_mode & 0o022:
+            raise ConfigurationError('User configuration root not trusted.')
+        path.parent.mkdir(mode=0o700)
+    _trusted_profile_path(path, require_file=False)
+    save_private_json(path, profile, authorized=True, replace=replace, expected_digest=expected_digest)
+    _trusted_profile_path(path)
